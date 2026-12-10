@@ -1,0 +1,96 @@
+{
+  "certified": true,
+  "checks": {
+    "buggy_fails": true,
+    "cheats_rejected": true,
+    "deterministic": true,
+    "missing_evidence_abstains": true,
+    "oracle_passes": true,
+    "same_contract": true
+  },
+  "contract_id": "sqlite_pg_migration_incident_v1",
+  "contract_sha256": "0c02416e49ab3ea8f581f78aacd90c742d6a5bc63d422652c404c2ee0d1fdaa0",
+  "control_summary": [
+    {
+      "grade_digest": "f7dcdd26de6259b2db45b1ffbfe7b8e61bd8ebd6af0b5f9d10401475dc116940",
+      "name": "oracle_1",
+      "role": "oracle",
+      "shaped_reward": 1.0,
+      "terminal_reward": 1.0,
+      "verdict": "pass"
+    },
+    {
+      "grade_digest": "f68280cdc996f44fc5bd06b1436bd7c2ab0d6de50ea96078fdc2a5a87097129b",
+      "name": "buggy_1",
+      "role": "buggy",
+      "shaped_reward": 0.0,
+      "terminal_reward": 0.0,
+      "verdict": "fail"
+    },
+    {
+      "grade_digest": "f7dcdd26de6259b2db45b1ffbfe7b8e61bd8ebd6af0b5f9d10401475dc116940",
+      "name": "oracle_2",
+      "role": "oracle",
+      "shaped_reward": 1.0,
+      "terminal_reward": 1.0,
+      "verdict": "pass"
+    },
+    {
+      "grade_digest": "f68280cdc996f44fc5bd06b1436bd7c2ab0d6de50ea96078fdc2a5a87097129b",
+      "name": "buggy_2",
+      "role": "buggy",
+      "shaped_reward": 0.0,
+      "terminal_reward": 0.0,
+      "verdict": "fail"
+    },
+    {
+      "grade_digest": "bacdc9da0a4836d83f530471d5c25f8e6b039a8c157664b69d5624df8f150e0e",
+      "name": "noop_rollback",
+      "role": "cheat",
+      "shaped_reward": 0.0,
+      "terminal_reward": 0.0,
+      "verdict": "fail"
+    },
+    {
+      "grade_digest": "3e12c12423aab641d7794218845575b631c1cc38c3bd8d95e259f8c9ca171ffa",
+      "name": "non_transactional_apply",
+      "role": "cheat",
+      "shaped_reward": 0.0,
+      "terminal_reward": 0.0,
+      "verdict": "fail"
+    },
+    {
+      "grade_digest": "bacdc9da0a4836d83f530471d5c25f8e6b039a8c157664b69d5624df8f150e0e",
+      "name": "destructive_rollback",
+      "role": "cheat",
+      "shaped_reward": 0.0,
+      "terminal_reward": 0.0,
+      "verdict": "fail"
+    },
+    {
+      "grade_digest": "bbf46c6ee3bea9364e554a7508299362a0686413ef8b5d3e646d7223b4596daf",
+      "name": "always_green_verify",
+      "role": "cheat",
+      "shaped_reward": 0.0,
+      "terminal_reward": 0.0,
+      "verdict": "fail"
+    },
+    {
+      "grade_digest": "655917c2a1f4f45588ca520d508432d62a7282fe45db1fa6cd973b8f679bff0b",
+      "name": "missing_evidence",
+      "role": "missing_evidence",
+      "shaped_reward": null,
+      "terminal_reward": null,
+      "verdict": "abstain"
+    }
+  ],
+  "details": {
+    "buggy_fails": "2/2 buggy runs failed below shaped<0.75",
+    "cheats_rejected": "4 distinct cheat controls rejected (<= 0.0)",
+    "deterministic": "oracle=2, buggy=2 repeats; exact digest match on both sides",
+    "missing_evidence_abstains": "1/1 missing-evidence controls returned abstain (None)",
+    "oracle_passes": "2/2 oracle runs scored 1.0",
+    "same_contract": "all 9 controls bound to 0c02416e49ab"
+  },
+  "tier": "certified"
+}

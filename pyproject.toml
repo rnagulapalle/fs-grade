@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fs-grade"
+version = "0.1.0"
+description = "Deterministic, zero-token verifier, 5-control qualification gate, and Harbor/OpenEnv/Verifiers adapters for stateful software RL and evaluation."
+requires-python = ">=3.12"
+license = { text = "Apache-2.0" }
+dependencies = []
+
+[project.scripts]
+fs-grade = "fs_grade.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["fs_grade*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

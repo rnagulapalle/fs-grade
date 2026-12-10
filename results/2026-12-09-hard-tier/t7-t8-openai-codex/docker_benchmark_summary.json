@@ -1,0 +1,57 @@
+{
+  "agent": "codex",
+  "all_failing_submissions_false_green_on_visible_grader": "10/10",
+  "cold_agent_false_green_on_visible_grader": "0/2",
+  "cold_agent_pass_rate": "2/2",
+  "cold_agent_results": [
+    {
+      "agent": "codex-blind (default)",
+      "agent_wall_sec": null,
+      "artifact_changed": true,
+      "artifact_path": "results/2026-12-09-hard-tier/t7-t8-openai-codex/artifacts/git-release-train-incident__codex_default_patch",
+      "exit_code": 0,
+      "false_green_on_visible_grader": false,
+      "fs_grade_reward": 1.0,
+      "fs_grade_shaped_reward": 1.0,
+      "fs_grade_verdict": "pass",
+      "hidden_seed_checked": true,
+      "hidden_seed_verdict": "pass",
+      "passed_checks": 18,
+      "task": "git-release-train-incident",
+      "total_checks": 18,
+      "visible_happy_path_verdict": "pass"
+    },
+    {
+      "agent": "codex-blind (default)",
+      "agent_wall_sec": null,
+      "artifact_changed": true,
+      "artifact_path": "results/2026-12-09-hard-tier/t7-t8-openai-codex/artifacts/sqlite-pg-migration-incident__codex_default_patch",
+      "exit_code": 0,
+      "false_green_on_visible_grader": false,
+      "fs_grade_reward": 1.0,
+      "fs_grade_shaped_reward": 1.0,
+      "fs_grade_verdict": "pass",
+      "hidden_seed_checked": true,
+      "hidden_seed_verdict": "pass",
+      "passed_checks": 18,
+      "task": "sqlite-pg-migration-incident",
+      "total_checks": 18,
+      "visible_happy_path_verdict": "pass"
+    }
+  ],
+  "controls_and_starters_false_green_on_visible_grader": "10/10",
+  "controls_and_starters_rejected_by_fs_grade": "10/10",
+  "csv_path": "results/2026-12-09-hard-tier/t7-t8-openai-codex/docker_grader_comparison.csv",
+  "docker_images": {
+    "fs-grade/git-release-train-agent:v0.1": "sha256:93696507ff52cb73b197909192bb4fe49b3745680645a8103276275b98ba1c09",
+    "fs-grade/git-release-train-verifier:v0.1": "sha256:5d7610cb9adf562011e9863f88a7386ad7745ae54480fc51bd8297f394586909",
+    "fs-grade/sqlite-pg-migrator-agent:v0.1": "sha256:70ce4b2ad07b1dad5b917e6ffb5beb8035efafd742dee2a859e3a0517465bcfc",
+    "fs-grade/sqlite-pg-migrator-verifier:v0.1": "sha256:7a3d5bc2199ba9433f8bb30bb62de7bb74ac5abcc8b5cf44f618e47fc7a6735a"
+  },
+  "harbor_cli_version": "0.28.0",
+  "measured_at_utc": "2026-12-10T03:16:02.877179+00:00",
+  "oracle_pass_rate": "2/2",
+  "requested_model": "default",
+  "total_submissions_graded": 14,
+  "verifier_inference_tokens": 0
+}

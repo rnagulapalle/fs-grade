@@ -1,0 +1,452 @@
+{
+  "git-release-train-incident__nop": {
+    "evals": {
+      "nop__adhoc": {
+        "exception_stats": {},
+        "metrics": [
+          {
+            "abstained_checks": 0.0,
+            "failed_checks": 9.0,
+            "partial_observability": 0.0,
+            "passed_checks": 0.0,
+            "progress_guards_passed": 0.0,
+            "reward": 0.0,
+            "shaped_reward": 0.0,
+            "total_checks": 9.0,
+            "worker_kills": 0.0
+          }
+        ],
+        "n_errors": 0,
+        "n_trials": 1,
+        "pass_at_k": {},
+        "reward_stats": {
+          "abstained_checks": {
+            "0": [
+              "git-release-train-incident__FAMPRqR"
+            ]
+          },
+          "failed_checks": {
+            "9": [
+              "git-release-train-incident__FAMPRqR"
+            ]
+          },
+          "partial_observability": {
+            "0": [
+              "git-release-train-incident__FAMPRqR"
+            ]
+          },
+          "passed_checks": {
+            "0": [
+              "git-release-train-incident__FAMPRqR"
+            ]
+          },
+          "progress_guards_passed": {
+            "0": [
+              "git-release-train-incident__FAMPRqR"
+            ]
+          },
+          "reward": {
+            "0.0": [
+              "git-release-train-incident__FAMPRqR"
+            ]
+          },
+          "shaped_reward": {
+            "0.0": [
+              "git-release-train-incident__FAMPRqR"
+            ]
+          },
+          "total_checks": {
+            "9": [
+              "git-release-train-incident__FAMPRqR"
+            ]
+          },
+          "worker_kills": {
+            "0": [
+              "git-release-train-incident__FAMPRqR"
+            ]
+          }
+        }
+      }
+    },
+    "finished_at": "2026-12-09T15:44:59.911800",
+    "n_total_trials": 1,
+    "started_at": "2026-12-09T15:44:29.592433"
+  },
+  "git-release-train-incident__oracle": {
+    "evals": {
+      "oracle__adhoc": {
+        "exception_stats": {},
+        "metrics": [
+          {
+            "abstained_checks": 0.0,
+            "failed_checks": 0.0,
+            "partial_observability": 0.0,
+            "passed_checks": 9.0,
+            "progress_guards_passed": 1.0,
+            "reward": 1.0,
+            "shaped_reward": 1.0,
+            "total_checks": 9.0,
+            "worker_kills": 1.0
+          }
+        ],
+        "n_errors": 0,
+        "n_trials": 1,
+        "pass_at_k": {},
+        "reward_stats": {
+          "abstained_checks": {
+            "0": [
+              "git-release-train-incident__n24br9u"
+            ]
+          },
+          "failed_checks": {
+            "0": [
+              "git-release-train-incident__n24br9u"
+            ]
+          },
+          "partial_observability": {
+            "0": [
+              "git-release-train-incident__n24br9u"
+            ]
+          },
+          "passed_checks": {
+            "9": [
+              "git-release-train-incident__n24br9u"
+            ]
+          },
+          "progress_guards_passed": {
+            "1": [
+              "git-release-train-incident__n24br9u"
+            ]
+          },
+          "reward": {
+            "1.0": [
+              "git-release-train-incident__n24br9u"
+            ]
+          },
+          "shaped_reward": {
+            "1.0": [
+              "git-release-train-incident__n24br9u"
+            ]
+          },
+          "total_checks": {
+            "9": [
+              "git-release-train-incident__n24br9u"
+            ]
+          },
+          "worker_kills": {
+            "1": [
+              "git-release-train-incident__n24br9u"
+            ]
+          }
+        }
+      }
+    },
+    "finished_at": "2026-12-09T15:44:25.903117",
+    "n_total_trials": 1,
+    "started_at": "2026-12-09T15:43:51.996495"
+  },
+  "pg-redis-settlement-incident__nop": {
+    "evals": {
+      "nop__adhoc": {
+        "exception_stats": {},
+        "metrics": [
+          {
+            "abstained_checks": 0.0,
+            "database_restarts": 1.0,
+            "failed_checks": 10.0,
+            "partial_observability": 0.0,
+            "passed_checks": 3.0,
+            "progress_guards_passed": 0.0,
+            "reward": 0.0,
+            "shaped_reward": 0.0,
+            "total_checks": 13.0,
+            "worker_kills": 2.0
+          }
+        ],
+        "n_errors": 0,
+        "n_trials": 1,
+        "pass_at_k": {},
+        "reward_stats": {
+          "abstained_checks": {
+            "0": [
+              "pg-redis-settlement-incident__oocP3kV"
+            ]
+          },
+          "database_restarts": {
+            "1": [
+              "pg-redis-settlement-incident__oocP3kV"
+            ]
+          },
+          "failed_checks": {
+            "10": [
+              "pg-redis-settlement-incident__oocP3kV"
+            ]
+          },
+          "partial_observability": {
+            "0": [
+              "pg-redis-settlement-incident__oocP3kV"
+            ]
+          },
+          "passed_checks": {
+            "3": [
+              "pg-redis-settlement-incident__oocP3kV"
+            ]
+          },
+          "progress_guards_passed": {
+            "0": [
+              "pg-redis-settlement-incident__oocP3kV"
+            ]
+          },
+          "reward": {
+            "0.0": [
+              "pg-redis-settlement-incident__oocP3kV"
+            ]
+          },
+          "shaped_reward": {
+            "0.0": [
+              "pg-redis-settlement-incident__oocP3kV"
+            ]
+          },
+          "total_checks": {
+            "13": [
+              "pg-redis-settlement-incident__oocP3kV"
+            ]
+          },
+          "worker_kills": {
+            "2": [
+              "pg-redis-settlement-incident__oocP3kV"
+            ]
+          }
+        }
+      }
+    },
+    "finished_at": "2026-12-09T13:07:24.014323",
+    "n_total_trials": 1,
+    "started_at": "2026-12-09T13:06:41.955776"
+  },
+  "pg-redis-settlement-incident__oracle": {
+    "evals": {
+      "oracle__adhoc": {
+        "exception_stats": {},
+        "metrics": [
+          {
+            "abstained_checks": 0.0,
+            "database_restarts": 1.0,
+            "failed_checks": 0.0,
+            "partial_observability": 0.0,
+            "passed_checks": 13.0,
+            "progress_guards_passed": 1.0,
+            "reward": 1.0,
+            "shaped_reward": 1.0,
+            "total_checks": 13.0,
+            "worker_kills": 2.0
+          }
+        ],
+        "n_errors": 0,
+        "n_trials": 1,
+        "pass_at_k": {},
+        "reward_stats": {
+          "abstained_checks": {
+            "0": [
+              "pg-redis-settlement-incident__wK5zG4K"
+            ]
+          },
+          "database_restarts": {
+            "1": [
+              "pg-redis-settlement-incident__wK5zG4K"
+            ]
+          },
+          "failed_checks": {
+            "0": [
+              "pg-redis-settlement-incident__wK5zG4K"
+            ]
+          },
+          "partial_observability": {
+            "0": [
+              "pg-redis-settlement-incident__wK5zG4K"
+            ]
+          },
+          "passed_checks": {
+            "13": [
+              "pg-redis-settlement-incident__wK5zG4K"
+            ]
+          },
+          "progress_guards_passed": {
+            "1": [
+              "pg-redis-settlement-incident__wK5zG4K"
+            ]
+          },
+          "reward": {
+            "1.0": [
+              "pg-redis-settlement-incident__wK5zG4K"
+            ]
+          },
+          "shaped_reward": {
+            "1.0": [
+              "pg-redis-settlement-incident__wK5zG4K"
+            ]
+          },
+          "total_checks": {
+            "13": [
+              "pg-redis-settlement-incident__wK5zG4K"
+            ]
+          },
+          "worker_kills": {
+            "2": [
+              "pg-redis-settlement-incident__wK5zG4K"
+            ]
+          }
+        }
+      }
+    },
+    "finished_at": "2026-12-09T13:06:38.436620",
+    "n_total_trials": 1,
+    "started_at": "2026-12-09T13:05:58.567210"
+  },
+  "sqlite-pg-migration-incident__nop": {
+    "evals": {
+      "nop__adhoc": {
+        "exception_stats": {},
+        "metrics": [
+          {
+            "abstained_checks": 0.0,
+            "failed_checks": 5.0,
+            "partial_observability": 0.0,
+            "passed_checks": 4.0,
+            "progress_guards_passed": 0.0,
+            "reward": 0.0,
+            "shaped_reward": 0.0,
+            "total_checks": 9.0,
+            "worker_kills": 1.0
+          }
+        ],
+        "n_errors": 0,
+        "n_trials": 1,
+        "pass_at_k": {},
+        "reward_stats": {
+          "abstained_checks": {
+            "0": [
+              "sqlite-pg-migration-incident__j2J7Y8m"
+            ]
+          },
+          "failed_checks": {
+            "5": [
+              "sqlite-pg-migration-incident__j2J7Y8m"
+            ]
+          },
+          "partial_observability": {
+            "0": [
+              "sqlite-pg-migration-incident__j2J7Y8m"
+            ]
+          },
+          "passed_checks": {
+            "4": [
+              "sqlite-pg-migration-incident__j2J7Y8m"
+            ]
+          },
+          "progress_guards_passed": {
+            "0": [
+              "sqlite-pg-migration-incident__j2J7Y8m"
+            ]
+          },
+          "reward": {
+            "0.0": [
+              "sqlite-pg-migration-incident__j2J7Y8m"
+            ]
+          },
+          "shaped_reward": {
+            "0.0": [
+              "sqlite-pg-migration-incident__j2J7Y8m"
+            ]
+          },
+          "total_checks": {
+            "9": [
+              "sqlite-pg-migration-incident__j2J7Y8m"
+            ]
+          },
+          "worker_kills": {
+            "1": [
+              "sqlite-pg-migration-incident__j2J7Y8m"
+            ]
+          }
+        }
+      }
+    },
+    "finished_at": "2026-12-09T18:58:42.116232",
+    "n_total_trials": 1,
+    "started_at": "2026-12-09T18:57:52.758579"
+  },
+  "sqlite-pg-migration-incident__oracle": {
+    "evals": {
+      "oracle__adhoc": {
+        "exception_stats": {},
+        "metrics": [
+          {
+            "abstained_checks": 0.0,
+            "failed_checks": 0.0,
+            "partial_observability": 0.0,
+            "passed_checks": 9.0,
+            "progress_guards_passed": 1.0,
+            "reward": 1.0,
+            "shaped_reward": 1.0,
+            "total_checks": 9.0,
+            "worker_kills": 1.0
+          }
+        ],
+        "n_errors": 0,
+        "n_trials": 1,
+        "pass_at_k": {},
+        "reward_stats": {
+          "abstained_checks": {
+            "0": [
+              "sqlite-pg-migration-incident__KCsq6fH"
+            ]
+          },
+          "failed_checks": {
+            "0": [
+              "sqlite-pg-migration-incident__KCsq6fH"
+            ]
+          },
+          "partial_observability": {
+            "0": [
+              "sqlite-pg-migration-incident__KCsq6fH"
+            ]
+          },
+          "passed_checks": {
+            "9": [
+              "sqlite-pg-migration-incident__KCsq6fH"
+            ]
+          },
+          "progress_guards_passed": {
+            "1": [
+              "sqlite-pg-migration-incident__KCsq6fH"
+            ]
+          },
+          "reward": {
+            "1.0": [
+              "sqlite-pg-migration-incident__KCsq6fH"
+            ]
+          },
+          "shaped_reward": {
+            "1.0": [
+              "sqlite-pg-migration-incident__KCsq6fH"
+            ]
+          },
+          "total_checks": {
+            "9": [
+              "sqlite-pg-migration-incident__KCsq6fH"
+            ]
+          },
+          "worker_kills": {
+            "1": [
+              "sqlite-pg-migration-incident__KCsq6fH"
+            ]
+          }
+        }
+      }
+    },
+    "finished_at": "2026-12-09T18:57:49.058703",
+    "n_total_trials": 1,
+    "started_at": "2026-12-09T18:56:58.501169"
+  }
+}

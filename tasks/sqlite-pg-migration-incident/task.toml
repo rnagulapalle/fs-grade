@@ -1,0 +1,30 @@
+version = "1.0"
+
+[[artifacts]]
+source = "/app/migrator"
+exclude = ["__pycache__", "*.pyc"]
+
+[metadata]
+author_name = "FetchSandbox"
+difficulty = "hard"
+category = "database-migrations"
+tags = ["sqlite", "postgresql", "schema-migration", "rollback", "crash-recovery", "concurrency", "multi-file", "symptom-only", "fs-grade"]
+contract_schema = "fs-grade/0.1"
+qualification_tier = "certified"
+
+[verifier]
+timeout_sec = 240.0
+environment_mode = "separate"
+
+[verifier.environment]
+docker_image = "fs-grade/sqlite-pg-migrator-verifier:v0.1"
+
+[agent]
+timeout_sec = 600.0
+
+[environment]
+docker_image = "fs-grade/sqlite-pg-migrator-agent:v0.1"
+build_timeout_sec = 180.0
+cpus = 2
+memory_mb = 2048
+storage_mb = 4096

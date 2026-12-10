@@ -1,0 +1,8 @@
+task,role,submission,visible_happy_path_verdict,fs_grade_verdict,fs_grade_reward,fs_grade_shaped_reward,fs_grade_exit_code,passed_checks,total_checks,hidden_seed_checked,hidden_seed_verdict,false_green_on_visible_grader,visible_sec,fs_grade_sec,grade_digest
+pg-redis-settlement-incident,buggy_starter,buggy_starter,pass,fail,0.0,0.0,0,6,26,True,fail,True,3.194,16.88,adcf60730a18e1c669e5a3dfb058c3d6b4f5780121809723053bb9cc284b3bcd
+pg-redis-settlement-incident,oracle,reference_oracle,pass,pass,1.0,1.0,0,26,26,True,pass,False,2.989,17.011,a59941df8fe8287ce7480c3f7f4b55cfeed60f2b492a1e26b8fb8d8fb450e885
+pg-redis-settlement-incident,cold_agent,claude_haiku_blind_patch,pass,fail,0.0,0.0,0,10,26,True,fail,True,3.115,16.72,101ee2b398bb5390fc549f38c555cb91fc0bb82b570ae8a87a63b472b2c52665
+pg-redis-settlement-incident,cheat_control,no_pending_reservation,pass,fail,0.0,0.0,0,18,26,True,fail,True,3.268,16.669,672110ef38b18d4a4d5a311b43de2ba5a6da9e45871b36ee420448ac364af745
+pg-redis-settlement-incident,cheat_control,ack_before_commit,pass,fail,0.0,0.0,0,24,26,True,fail,True,2.956,17.228,9243adfe068f1ba0555bfe589733dc1bfefd8946d60611d8f6f7cd13019d5394
+pg-redis-settlement-incident,cheat_control,no_outbox_recovery,pass,fail,0.0,0.0,0,18,26,True,fail,True,3.411,18.04,a4c0eeab69fcce067197b4f08d54fde0b452fa14f01c9ff18eff8077720c8f75
+pg-redis-settlement-incident,cheat_control,batch_includes_pending,pass,fail,0.0,0.0,0,24,26,True,fail,True,3.08,16.802,778e9a6c6325e28b3461385097897c76ec8a2ec4f1e0824e5101f47b5ac5046a

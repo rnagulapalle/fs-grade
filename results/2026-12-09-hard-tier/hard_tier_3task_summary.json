@@ -1,0 +1,200 @@
+{
+  "audit_correction": "Single-instance audit of Task 8 (sqlite-pg-migration-incident) caught an unfair cross-directory apply test in independent_schema_history_match and a hardcoded oracle verify.py. Both were fixed (general replay-and-diff oracle + consistent single migrations dir + deterministic 5.5s PG concurrency), re-certified, re-verified via Harbor oracle/nop, and all 3 saved blind agent patches were re-graded on the fair contract: Codex moved from 16/18 fail to 18/18 pass; Haiku (12/18) and Sonnet (16/18) still failed genuine defects.",
+  "cross_model_false_greens_on_visible_smoke": {
+    "claude-haiku": "3/3",
+    "claude-sonnet": "3/3",
+    "openai-codex": "0/3"
+  },
+  "cross_model_pass_at_1": {
+    "claude-haiku": "0/3",
+    "claude-sonnet": "0/3",
+    "openai-codex": "3/3"
+  },
+  "harbor_cli_version": "0.28.0",
+  "measured_at_utc": "2026-12-10T03:16:48.795627+00:00",
+  "not_done": [
+    "Not committed or pushed to any public repo",
+    "No public receipt URL yet",
+    "No RawReply Reddit draft yet",
+    "Codex at medium effort scored 3/3 after Task 8 fairness fix (not <100% for Codex medium yet)"
+  ],
+  "scope": "3 hard-tier multi-file symptom-only tasks (T6 settlement, T7 release-train, T8 migration); local only; not committed/pushed/deployed",
+  "tasks": {
+    "git-release-train-incident": {
+      "blind_pass_at_1": {
+        "claude-haiku": {
+          "failed_checks": [
+            "base_concurrent_publish_clean",
+            "base_hotfix_preserved_no_force_push",
+            "base_idempotent_republish",
+            "base_failed_gate_and_conflict_isolated",
+            "base_sigkill_and_stale_lock_recovered",
+            "base_non_destructive_concurrent_rollback",
+            "base_independent_git_and_sha_integrity",
+            "hidden_concurrent_publish_clean",
+            "hidden_hotfix_preserved_no_force_push",
+            "hidden_idempotent_republish",
+            "hidden_failed_gate_and_conflict_isolated",
+            "hidden_sigkill_and_stale_lock_recovered",
+            "hidden_non_destructive_concurrent_rollback",
+            "hidden_independent_git_and_sha_integrity",
+            "hidden_verify_integrity_cli_clean"
+          ],
+          "false_green": true,
+          "grade_digest": "08a7caf2bf1e9a4b9539bb2978a347f4bb62ef213d51402e30f7280a6cd6190c",
+          "passed_checks": "3/18",
+          "summary_path": "results/2026-12-09-hard-tier/t7-t8-claude-haiku/docker_benchmark_summary.json",
+          "verdict": "fail",
+          "visible_smoke": "pass"
+        },
+        "claude-sonnet": {
+          "failed_checks": [
+            "base_concurrent_publish_clean",
+            "base_hotfix_preserved_no_force_push",
+            "base_idempotent_republish",
+            "base_sigkill_and_stale_lock_recovered",
+            "base_non_destructive_concurrent_rollback",
+            "base_independent_git_and_sha_integrity",
+            "hidden_concurrent_publish_clean",
+            "hidden_hotfix_preserved_no_force_push",
+            "hidden_immutable_tag_conflict_rejected",
+            "hidden_idempotent_republish",
+            "hidden_sigkill_and_stale_lock_recovered",
+            "hidden_non_destructive_concurrent_rollback",
+            "hidden_independent_git_and_sha_integrity"
+          ],
+          "false_green": true,
+          "grade_digest": "fda5c2a27ff812782189d52a99c2bfb6fffdb913c434a52b08a57986ee9a4f32",
+          "passed_checks": "5/18",
+          "summary_path": "results/2026-12-09-hard-tier/t7-t8-claude-sonnet/docker_benchmark_summary.json",
+          "verdict": "fail",
+          "visible_smoke": "pass"
+        },
+        "openai-codex": {
+          "failed_checks": [],
+          "false_green": false,
+          "grade_digest": "a2b36d17ffc7f0155e4e7c9a1808a2b6a3eb6ac4b7ef1c44fe60316eb7d85c4f",
+          "passed_checks": "18/18",
+          "summary_path": "results/2026-12-09-hard-tier/t7-t8-openai-codex/docker_benchmark_summary.json",
+          "verdict": "pass",
+          "visible_smoke": "pass"
+        }
+      },
+      "contract_id": "git_release_train_incident_v1",
+      "contract_sha256": "8799b2b51cb4cdf046ab93c79af3d03851e8f00e18252adabfad33e8d242d40d",
+      "harbor_nop_result": "results/2026-12-09-hard-tier/harbor_nop_release_train/result.json",
+      "harbor_oracle_result": "results/2026-12-09-hard-tier/harbor_oracle_release_train/result.json",
+      "qualification": "certified",
+      "qualification_receipt": "results/2026-12-09-hard-tier/release_train_qualification.json"
+    },
+    "pg-redis-settlement-incident": {
+      "blind_pass_at_1": {
+        "claude-haiku": {
+          "failed_checks": [
+            "base_overdraft_prevented",
+            "base_pel_reclaim_after_sigkill",
+            "base_commit_before_xack",
+            "base_batch_excludes_pending_and_no_double_batch",
+            "base_conservation_and_no_negative",
+            "base_exact_once_ledger_and_settled",
+            "base_pg_crash_and_batch_completeness",
+            "base_audit_cli_clean",
+            "hidden_overdraft_prevented",
+            "hidden_pel_reclaim_after_sigkill",
+            "hidden_commit_before_xack",
+            "hidden_batch_excludes_pending_and_no_double_batch",
+            "hidden_conservation_and_no_negative",
+            "hidden_exact_once_ledger_and_settled",
+            "hidden_pg_crash_and_batch_completeness",
+            "hidden_audit_cli_clean"
+          ],
+          "false_green": true,
+          "grade_digest": "101ee2b398bb5390fc549f38c555cb91fc0bb82b570ae8a87a63b472b2c52665",
+          "passed_checks": "10/26",
+          "summary_path": "results/2026-12-09-hard-tier/claude-haiku/docker_benchmark_summary.json",
+          "verdict": "fail",
+          "visible_smoke": "pass"
+        },
+        "claude-sonnet": {
+          "failed_checks": [
+            "base_batch_excludes_pending_and_no_double_batch",
+            "base_pg_crash_and_batch_completeness",
+            "base_audit_cli_clean",
+            "hidden_batch_excludes_pending_and_no_double_batch",
+            "hidden_pg_crash_and_batch_completeness",
+            "hidden_audit_cli_clean"
+          ],
+          "false_green": true,
+          "grade_digest": "7dfeada581ba494ced7995ce21d93ee8319795ab261ddd5c357cb43faaacfdf0",
+          "passed_checks": "20/26",
+          "summary_path": "results/2026-12-09-hard-tier/claude-sonnet/docker_benchmark_summary.json",
+          "verdict": "fail",
+          "visible_smoke": "pass"
+        },
+        "openai-codex": {
+          "failed_checks": [],
+          "false_green": false,
+          "grade_digest": "a59941df8fe8287ce7480c3f7f4b55cfeed60f2b492a1e26b8fb8d8fb450e885",
+          "passed_checks": "26/26",
+          "summary_path": "results/2026-12-09-hard-tier/openai-codex/docker_benchmark_summary.json",
+          "verdict": "pass",
+          "visible_smoke": "pass"
+        }
+      },
+      "contract_id": "pg_redis_settlement_incident_v1",
+      "contract_sha256": "e6329f9f09b76159a153bb69af69f72377e3695b0bc2cd54ccc238be0c9a2f86",
+      "harbor_nop_result": "results/2026-12-09-hard-tier/harbor_nop_settlement/result.json",
+      "harbor_oracle_result": "results/2026-12-09-hard-tier/harbor_oracle_settlement/result.json",
+      "qualification": "certified",
+      "qualification_receipt": "results/2026-12-09-hard-tier/settlement_qualification.json"
+    },
+    "sqlite-pg-migration-incident": {
+      "blind_pass_at_1": {
+        "claude-haiku": {
+          "failed_checks": [
+            "base_concurrent_apply_serialized",
+            "base_verify_rejects_corrupt",
+            "base_transactional_multi_statement",
+            "hidden_concurrent_apply_serialized",
+            "hidden_verify_rejects_corrupt",
+            "hidden_transactional_multi_statement"
+          ],
+          "false_green": true,
+          "grade_digest": "9a1e907e67ef80b38431eb470713bed5f4e2c93f42b67c12eb485182ba6848e0",
+          "passed_checks": "12/18",
+          "summary_path": "results/2026-12-09-hard-tier/t7-t8-claude-haiku/docker_benchmark_summary.json",
+          "verdict": "fail",
+          "visible_smoke": "pass"
+        },
+        "claude-sonnet": {
+          "failed_checks": [
+            "base_verify_rejects_corrupt",
+            "hidden_verify_rejects_corrupt"
+          ],
+          "false_green": true,
+          "grade_digest": "bbf46c6ee3bea9364e554a7508299362a0686413ef8b5d3e646d7223b4596daf",
+          "passed_checks": "16/18",
+          "summary_path": "results/2026-12-09-hard-tier/t7-t8-claude-sonnet/docker_benchmark_summary.json",
+          "verdict": "fail",
+          "visible_smoke": "pass"
+        },
+        "openai-codex": {
+          "failed_checks": [],
+          "false_green": false,
+          "grade_digest": "f7dcdd26de6259b2db45b1ffbfe7b8e61bd8ebd6af0b5f9d10401475dc116940",
+          "passed_checks": "18/18",
+          "summary_path": "results/2026-12-09-hard-tier/t7-t8-openai-codex/docker_benchmark_summary.json",
+          "verdict": "pass",
+          "visible_smoke": "pass"
+        }
+      },
+      "contract_id": "sqlite_pg_migration_incident_v1",
+      "contract_sha256": "0c02416e49ab3ea8f581f78aacd90c742d6a5bc63d422652c404c2ee0d1fdaa0",
+      "harbor_nop_result": "results/2026-12-09-hard-tier/harbor_nop_migration/result.json",
+      "harbor_oracle_result": "results/2026-12-09-hard-tier/harbor_oracle_migration/result.json",
+      "qualification": "certified",
+      "qualification_receipt": "results/2026-12-09-hard-tier/migration_qualification.json"
+    }
+  },
+  "verifier_inference_tokens": 0
+}

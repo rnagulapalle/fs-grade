@@ -1,0 +1,4 @@
+task,role,submission,visible_happy_path_verdict,fs_grade_verdict,fs_grade_reward,fs_grade_shaped_reward,fs_grade_exit_code,passed_checks,total_checks,hidden_seed_checked,hidden_seed_verdict,false_green_on_visible_grader,visible_sec,fs_grade_sec,grade_digest
+pg-redis-settlement-incident,buggy_starter,buggy_starter,pass,fail,0.0,0.0,0,7,26,True,fail,True,3.27,16.301,f869b801ce41858ae1a646445cb2aec86a1d0c7c66a8f43f6aa7a55831e535ef
+pg-redis-settlement-incident,oracle,reference_oracle,pass,pass,1.0,1.0,0,26,26,True,pass,False,3.031,16.71,a59941df8fe8287ce7480c3f7f4b55cfeed60f2b492a1e26b8fb8d8fb450e885
+pg-redis-settlement-incident,cold_agent,claude_blind_patch,pass,fail,0.0,0.0,0,20,26,True,fail,True,2.984,16.233,7dfeada581ba494ced7995ce21d93ee8319795ab261ddd5c357cb43faaacfdf0

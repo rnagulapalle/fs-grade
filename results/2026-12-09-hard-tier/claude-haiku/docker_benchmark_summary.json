@@ -1,0 +1,38 @@
+{
+  "agent": "claude",
+  "all_failing_submissions_false_green_on_visible_grader": "6/6",
+  "cold_agent_false_green_on_visible_grader": "1/1",
+  "cold_agent_pass_rate": "0/1",
+  "cold_agent_results": [
+    {
+      "agent": "claude-code-blind (haiku)",
+      "agent_wall_sec": 154.539,
+      "artifact_changed": true,
+      "artifact_path": "results/2026-12-09-hard-tier/claude-haiku/artifacts/pg-redis-settlement-incident__claude_haiku_patch",
+      "exit_code": 0,
+      "false_green_on_visible_grader": true,
+      "fs_grade_reward": 0.0,
+      "fs_grade_shaped_reward": 0.0,
+      "fs_grade_verdict": "fail",
+      "hidden_seed_checked": true,
+      "hidden_seed_verdict": "fail",
+      "passed_checks": 10,
+      "task": "pg-redis-settlement-incident",
+      "total_checks": 26,
+      "visible_happy_path_verdict": "pass"
+    }
+  ],
+  "controls_and_starters_false_green_on_visible_grader": "5/5",
+  "controls_and_starters_rejected_by_fs_grade": "5/5",
+  "csv_path": "results/2026-12-09-hard-tier/claude-haiku/docker_grader_comparison.csv",
+  "docker_images": {
+    "fs-grade/pg-redis-settlement-agent:v0.1": "sha256:7a2fe37725cd5d359235f61a30ca95c501e27e8a4cd39d58a245a6d68c61a1bc",
+    "fs-grade/pg-redis-settlement-verifier:v0.1": "sha256:bf0c5ad76b26c2f804719805bc88ffaa667623fb97a5bb5321bec10bb30570e4"
+  },
+  "harbor_cli_version": "0.28.0",
+  "measured_at_utc": "2026-12-09T21:14:26.478273+00:00",
+  "oracle_pass_rate": "1/1",
+  "requested_model": "haiku",
+  "total_submissions_graded": 7,
+  "verifier_inference_tokens": 0
+}
