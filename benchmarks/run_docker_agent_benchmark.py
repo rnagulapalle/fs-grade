@@ -412,9 +412,40 @@ def _execute_workspace_tool(
     write_root: Path,
     tool_name: str,
     arguments: dict[str, Any],
+    *,
+    agent_image: str | None = None,
 ) -> str:
     """Execute one strictly jailed workspace file tool for the blind openai-compat coding loop."""
     try:
+        if tool_name == "run_visible_check":
+            if not agent_image:
+                return json.dumps({"error": "visible check image not configured"})
+            mount_target = "/tmp/candidate_pkg" if write_root.is_dir() else "/tmp/candidate.py"
+            proc = subprocess.run(
+                [
+                    "docker",
+                    "run",
+                    "--rm",
+                    "-v",
+                    f"{write_root.resolve()}:{mount_target}:ro",
+                    agent_image,
+                    "python3",
+                    "/app/check_visible.py",
+                    mount_target,
+                ],
+                capture_output=True,
+                text=True,
+                timeout=90,
+            )
+            return json.dumps(
+                {
+                    "exit_code": proc.returncode,
+                    "passed": proc.returncode == 0 and "visible_smoke_checks=PASS" in proc.stdout,
+                    "stdout": proc.stdout[-4000:],
+                    "stderr": proc.stderr[-2000:],
+                }
+            )
+
         if tool_name == "list_files":
             sub = str(arguments.get("path", ".") or ".")
             base = _safe_workspace_path(ws, sub)
@@ -540,6 +571,14 @@ _OPENAI_COMPAT_TOOLS = [
             },
         },
     },
+    {
+        "type": "function",
+        "function": {
+            "name": "run_visible_check",
+            "description": "Run the visible happy-path smoke test suite (check_visible.py) against your current edits inside the isolated agent container.",
+            "parameters": {"type": "object", "properties": {}},
+        },
+    },
 ]
 
 
@@ -552,10 +591,12 @@ def _run_cold_openai_compat_agent(
     save_artifact_to: Path,
     *,
     model: str,
+    agent_image: str | None = None,
     base_url: str | None = None,
     api_key_env: str = "OPENAI_API_KEY",
+    team_id_env: str = "PRIME_TEAM_ID",
     temperature: float = 0.7,
-    max_turns: int = 28,
+    max_turns: int = 32,
     extra_tests_dir: Path | None = None,
 ) -> dict[str, Any]:
     """Run a strictly blind OpenAI-compatible tool-calling coding rollout (Prime/OpenRouter/Together/Tinker/OpenAI)."""
@@ -565,9 +606,12 @@ def _run_cold_openai_compat_agent(
     if not api_key:
         raise RuntimeError(f"Missing API key environment variable: {api_key_env}")
 
+    team_id = os.environ.get(team_id_env, "").strip() if team_id_env else ""
     client_kwargs: dict[str, Any] = {"api_key": api_key}
     if base_url:
         client_kwargs["base_url"] = base_url
+    if team_id:
+        client_kwargs["default_headers"] = {"X-Prime-Team-ID": team_id}
     client = OpenAI(**client_kwargs)
 
     with tempfile.TemporaryDirectory(prefix=f"blind-oai-{task_name}-") as tmp:
@@ -586,8 +630,9 @@ def _run_cold_openai_compat_agent(
                 "role": "system",
                 "content": (
                     "You are an autonomous software reliability engineer fixing a real incident in an isolated workspace. "
-                    "Use the provided file tools to read instruction.md and all relevant source files, then apply complete, "
-                    "general fixes strictly inside the editable target path. Stop with a brief summary when all fixes are written."
+                    "Use the provided file tools to read instruction.md and all relevant source files, apply complete, "
+                    "general fixes strictly inside the editable target path, and verify with run_visible_check. "
+                    "Stop with a brief summary when all fixes are written and verified."
                 ),
             },
             {
@@ -603,6 +648,7 @@ def _run_cold_openai_compat_agent(
         t0 = time.perf_counter()
         prompt_tokens = 0
         completion_tokens = 0
+        cost_usd = 0.0
         turns_used = 0
         rc = 0
         error_text = ""
@@ -620,6 +666,9 @@ def _run_cold_openai_compat_agent(
                 if usage is not None:
                     prompt_tokens += int(getattr(usage, "prompt_tokens", 0) or 0)
                     completion_tokens += int(getattr(usage, "completion_tokens", 0) or 0)
+                    call_cost = getattr(usage, "cost", None)
+                    if isinstance(call_cost, (int, float)):
+                        cost_usd += float(call_cost)
 
                 msg = resp.choices[0].message
                 tool_calls = getattr(msg, "tool_calls", None) or []
@@ -651,7 +700,13 @@ def _run_cold_openai_compat_agent(
                             parsed_args = {}
                     except Exception:
                         parsed_args = {}
-                    tool_out = _execute_workspace_tool(ws, target_path, tc.function.name, parsed_args)
+                    tool_out = _execute_workspace_tool(
+                        ws,
+                        target_path,
+                        tc.function.name,
+                        parsed_args,
+                        agent_image=agent_image,
+                    )
                     messages.append(
                         {
                             "role": "tool",
@@ -676,6 +731,7 @@ def _run_cold_openai_compat_agent(
             "turns_used": turns_used,
             "prompt_tokens": prompt_tokens,
             "completion_tokens": completion_tokens,
+            "cost_usd": round(cost_usd, 6),
             "exit_code": rc,
             "timed_out": False,
             "wall_sec": wall_sec,
@@ -695,8 +751,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--codex-reasoning", default="medium", help="Codex reasoning effort (low/medium/high)")
     parser.add_argument("--base-url", default="", help="OpenAI-compatible base URL (Prime Intellect, OpenRouter, Together, vLLM, etc.)")
     parser.add_argument("--api-key-env", default="OPENAI_API_KEY", help="Env var holding the API key for --agent openai-compat")
+    parser.add_argument("--team-id-env", default="PRIME_TEAM_ID", help="Optional env var holding X-Prime-Team-ID header")
     parser.add_argument("--temperature", type=float, default=None, help="Sampling temperature for openai-compat (default 0.7 if k>1 else 0.0)")
-    parser.add_argument("--max-turns", type=int, default=28, help="Max tool turns per rollout for openai-compat")
+    parser.add_argument("--max-turns", type=int, default=32, help="Max tool turns per rollout for openai-compat")
     parser.add_argument("--k", type=int, default=1, help="Number of independent blind rollouts per task for pass@k RL signal measurement")
     parser.add_argument("--export-trajectories", action="store_true", help="Write GRPO/RLVR-ready rollout trajectories to trajectories.jsonl")
     parser.add_argument(
@@ -938,8 +995,10 @@ def main(argv: list[str] | None = None) -> int:
                     cfg["rel_target"],
                     out_path,
                     model=args.model,
+                    agent_image=cfg["agent_image"],
                     base_url=args.base_url or None,
                     api_key_env=args.api_key_env,
+                    team_id_env=args.team_id_env,
                     temperature=temperature,
                     max_turns=args.max_turns,
                     extra_tests_dir=cfg.get("extra_tests_dir"),
@@ -1189,6 +1248,7 @@ def main(argv: list[str] | None = None) -> int:
                     "turns_used": meta.get("turns_used"),
                     "prompt_tokens": meta.get("prompt_tokens"),
                     "completion_tokens": meta.get("completion_tokens"),
+                    "cost_usd": meta.get("cost_usd"),
                     "visible_smoke_verdict": r["visible_happy_path_verdict"],
                     "fs_grade_verdict": r["fs_grade_verdict"],
                     "terminal_reward": r["fs_grade_reward"],
@@ -1218,6 +1278,9 @@ def main(argv: list[str] | None = None) -> int:
         "cold_agent_false_green_on_visible_grader": f"{sum(1 for r in agent_rows if r['false_green_on_visible_grader'])}/{len(agent_rows)}",
         "rl_signal": rl_signal,
         "trajectories_path": str(trajectories_path) if trajectories_path is not None else None,
+        "total_agent_cost_usd": round(
+            sum(float(run_lookup[(r["task"], r["submission"])].get("cost_usd") or 0.0) for r in agent_rows), 6
+        ),
         "cold_agent_results": [
             {
                 "task": r["task"],
@@ -1225,6 +1288,10 @@ def main(argv: list[str] | None = None) -> int:
                 "submission": r["submission"],
                 "agent": run_lookup[(r["task"], r["submission"])]["agent"],
                 "exit_code": run_lookup[(r["task"], r["submission"])]["exit_code"],
+                "turns_used": run_lookup[(r["task"], r["submission"])].get("turns_used"),
+                "prompt_tokens": run_lookup[(r["task"], r["submission"])].get("prompt_tokens"),
+                "completion_tokens": run_lookup[(r["task"], r["submission"])].get("completion_tokens"),
+                "cost_usd": run_lookup[(r["task"], r["submission"])].get("cost_usd"),
                 "artifact_changed": run_lookup[(r["task"], r["submission"])]["artifact_changed"],
                 "visible_happy_path_verdict": r["visible_happy_path_verdict"],
                 "fs_grade_verdict": r["fs_grade_verdict"],

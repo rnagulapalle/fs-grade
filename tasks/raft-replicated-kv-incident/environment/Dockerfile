@@ -3,10 +3,10 @@ FROM python:3.12-slim
 RUN pip install --no-cache-dir "pytest>=8,<9"
 
 RUN useradd -m -s /bin/bash app && mkdir -p /app/raftkv /app/tests
-COPY packages/fs-grade/tasks/raft-replicated-kv-incident/instruction.md /app/instruction.md
-COPY packages/fs-grade/tasks/raft-replicated-kv-incident/environment/raftkv /app/raftkv
-COPY packages/fs-grade/tasks/raft-replicated-kv-incident/environment/tests/test_smoke.py /app/tests/test_smoke.py
-COPY packages/fs-grade/tasks/raft-replicated-kv-incident/environment/check_visible.py /app/check_visible.py
+COPY tasks/raft-replicated-kv-incident/instruction.md /app/instruction.md
+COPY tasks/raft-replicated-kv-incident/environment/raftkv /app/raftkv
+COPY tasks/raft-replicated-kv-incident/environment/tests/test_smoke.py /app/tests/test_smoke.py
+COPY tasks/raft-replicated-kv-incident/environment/check_visible.py /app/check_visible.py
 
 RUN chmod +x /app/check_visible.py && chown -R app:app /app
 
