@@ -1,0 +1,242 @@
+{
+  "avg_cost_per_rollout_usd": 0.013423,
+  "harbor_cli_version": "0.28.0",
+  "inference_provider": "Prime Intellect Inference (https://api.pinference.ai/api/v1)",
+  "k_rollouts_per_task": 4,
+  "measured_at_utc": "2026-12-18T19:40:09+00:00",
+  "model": "qwen/qwen4-35b-a3b",
+  "oracle_pass_rate": "7/7",
+  "per_task": {
+    "binary-wal-mvcc-storage-incident": {
+      "abstain_rate": 0.0,
+      "abstained": 0,
+      "check_fraction_mean": 0.4896,
+      "check_fraction_variance": 0.0038,
+      "decisive_rollouts": 4,
+      "empirical_pass_rate": 0.0,
+      "failed": 4,
+      "failing_with_visible_measured": 4,
+      "false_green_rate_among_failures": 0.75,
+      "false_greens_on_visible_smoke": 3,
+      "grpo_reward_variance": 0.0,
+      "pass_at_k": {
+        "pass@1": 0.0,
+        "pass@2": 0.0,
+        "pass@4": 0.0
+      },
+      "passed": 0,
+      "rl_signal_class": "unsolved",
+      "rollout_checks": [
+        "12/24",
+        "11/24",
+        "10/24",
+        "14/24"
+      ],
+      "task_cost_usd": 0.078633,
+      "total_rollouts": 4
+    },
+    "git-release-train-incident": {
+      "abstain_rate": 0.0,
+      "abstained": 0,
+      "check_fraction_mean": 0.3333,
+      "check_fraction_variance": 0.0123,
+      "decisive_rollouts": 4,
+      "empirical_pass_rate": 0.0,
+      "failed": 4,
+      "failing_with_visible_measured": 4,
+      "false_green_rate_among_failures": 1.0,
+      "false_greens_on_visible_smoke": 4,
+      "grpo_reward_variance": 0.0,
+      "pass_at_k": {
+        "pass@1": 0.0,
+        "pass@2": 0.0,
+        "pass@4": 0.0
+      },
+      "passed": 0,
+      "rl_signal_class": "unsolved",
+      "rollout_checks": [
+        "8/18",
+        "8/18",
+        "4/18",
+        "4/18"
+      ],
+      "task_cost_usd": 0.055852,
+      "total_rollouts": 4
+    },
+    "pg-redis-outbox-fencing-incident": {
+      "abstain_rate": 0.0,
+      "abstained": 0,
+      "check_fraction_mean": 0.4479,
+      "check_fraction_variance": 0.0706,
+      "decisive_rollouts": 4,
+      "empirical_pass_rate": 0.0,
+      "failed": 4,
+      "failing_with_visible_measured": 4,
+      "false_green_rate_among_failures": 1.0,
+      "false_greens_on_visible_smoke": 4,
+      "grpo_reward_variance": 0.0,
+      "pass_at_k": {
+        "pass@1": 0.0,
+        "pass@2": 0.0,
+        "pass@4": 0.0
+      },
+      "passed": 0,
+      "rl_signal_class": "unsolved",
+      "rollout_checks": [
+        "16/24",
+        "0/24",
+        "15/24",
+        "12/24"
+      ],
+      "task_cost_usd": 0.039794,
+      "total_rollouts": 4
+    },
+    "pg-redis-settlement-incident": {
+      "abstain_rate": 0.0,
+      "abstained": 0,
+      "check_fraction_mean": 0.8173,
+      "check_fraction_variance": 0.0055,
+      "decisive_rollouts": 4,
+      "empirical_pass_rate": 0.0,
+      "failed": 4,
+      "failing_with_visible_measured": 4,
+      "false_green_rate_among_failures": 1.0,
+      "false_greens_on_visible_smoke": 4,
+      "grpo_reward_variance": 0.0,
+      "pass_at_k": {
+        "pass@1": 0.0,
+        "pass@2": 0.0,
+        "pass@4": 0.0
+      },
+      "passed": 0,
+      "rl_signal_class": "unsolved",
+      "rollout_checks": [
+        "22/26",
+        "22/26",
+        "23/26",
+        "18/26"
+      ],
+      "task_cost_usd": 0.035485,
+      "total_rollouts": 4
+    },
+    "raft-replicated-kv-incident": {
+      "abstain_rate": 0.0,
+      "abstained": 0,
+      "check_fraction_mean": 0.4792,
+      "check_fraction_variance": 0.0951,
+      "decisive_rollouts": 4,
+      "empirical_pass_rate": 0.0,
+      "failed": 4,
+      "failing_with_visible_measured": 4,
+      "false_green_rate_among_failures": 0.75,
+      "false_greens_on_visible_smoke": 3,
+      "grpo_reward_variance": 0.0,
+      "pass_at_k": {
+        "pass@1": 0.0,
+        "pass@2": 0.0,
+        "pass@4": 0.0
+      },
+      "passed": 0,
+      "rl_signal_class": "unsolved",
+      "rollout_checks": [
+        "0/24",
+        "10/24",
+        "18/24",
+        "18/24"
+      ],
+      "task_cost_usd": 0.081852,
+      "total_rollouts": 4
+    },
+    "sqlite-pg-migration-incident": {
+      "abstain_rate": 0.0,
+      "abstained": 0,
+      "check_fraction_mean": 0.6389,
+      "check_fraction_variance": 0.1319,
+      "decisive_rollouts": 4,
+      "empirical_pass_rate": 0.5,
+      "failed": 2,
+      "failing_with_visible_measured": 2,
+      "false_green_rate_among_failures": 1.0,
+      "false_greens_on_visible_smoke": 2,
+      "grpo_reward_variance": 0.25,
+      "pass_at_k": {
+        "pass@1": 0.5,
+        "pass@2": 0.833333,
+        "pass@4": 1.0
+      },
+      "passed": 2,
+      "rl_signal_class": "high_signal",
+      "rollout_checks": [
+        "18/18",
+        "6/18",
+        "4/18",
+        "18/18"
+      ],
+      "task_cost_usd": 0.037304,
+      "total_rollouts": 4
+    },
+    "two-db-saga-transfer-incident": {
+      "abstain_rate": 0.0,
+      "abstained": 0,
+      "check_fraction_mean": 0.7708,
+      "check_fraction_variance": 0.036,
+      "decisive_rollouts": 4,
+      "empirical_pass_rate": 0.25,
+      "failed": 3,
+      "failing_with_visible_measured": 3,
+      "false_green_rate_among_failures": 1.0,
+      "false_greens_on_visible_smoke": 3,
+      "grpo_reward_variance": 0.1875,
+      "pass_at_k": {
+        "pass@1": 0.25,
+        "pass@2": 0.5,
+        "pass@4": 1.0
+      },
+      "passed": 1,
+      "rl_signal_class": "high_signal",
+      "rollout_checks": [
+        "24/24",
+        "14/24",
+        "22/24",
+        "14/24"
+      ],
+      "task_cost_usd": 0.046915,
+      "total_rollouts": 4
+    }
+  },
+  "rl_signal_summary": {
+    "abstain_rate": 0.0,
+    "abstained": 0,
+    "decisive_rollouts": 28,
+    "failed": 25,
+    "failing_with_visible_measured": 25,
+    "false_green_rate_among_failures": 0.92,
+    "false_greens_on_visible_smoke": 23,
+    "macro_pass_at_k": {
+      "pass@1": 0.107143,
+      "pass@2": 0.190476,
+      "pass@4": 0.285714
+    },
+    "passed": 3,
+    "rl_signal_breakdown": {
+      "high_signal": 2,
+      "saturated": 0,
+      "unmeasured": 0,
+      "unsolved": 5
+    },
+    "tasks_count": 7,
+    "total_rollouts": 28
+  },
+  "schema_version": "fs-grade-rl-signal-report/0.1",
+  "source_receipts": [
+    "/Users/raj/sandbox/packages/fs-grade/benchmarks/results/2026-12-18-qwen4-35b-t6t7t8-k4/docker_benchmark_summary.json",
+    "/Users/raj/sandbox/packages/fs-grade/benchmarks/results/2026-12-18-qwen4-35b-task9-k4/docker_benchmark_summary.json",
+    "/Users/raj/sandbox/packages/fs-grade/benchmarks/results/2026-12-18-qwen4-35b-t10t11t12-k4/docker_benchmark_summary.json"
+  ],
+  "temperature": 0.7,
+  "total_agent_cost_usd": 0.375835,
+  "total_completion_tokens": 717531,
+  "total_prompt_tokens": 18021223,
+  "total_rollouts": 28,
+  "verifier_inference_tokens": 0
+}
