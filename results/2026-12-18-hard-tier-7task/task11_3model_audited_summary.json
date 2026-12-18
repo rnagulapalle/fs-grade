@@ -1,0 +1,209 @@
+{
+  "measured_at_utc": "2026-12-11T18:27:00+00:00",
+  "scope": "Task 11 (binary-wal-mvcc-storage-incident) audited verifier re-certification + re-grade of the exact same 3 saved blind patches (zero new LLM calls; instruction.md unchanged; pre-audit task11_3model_summary.json preserved untouched); local only; not committed/pushed/deployed",
+  "task": "binary-wal-mvcc-storage-incident",
+  "contract_id": "binary_wal_mvcc_storage_incident_v1",
+  "contract_sha256": "e974b18d5c462b55c4055aa41f1f58e37775d7fbd39f733a47671cb7ad697d7d",
+  "harbor_cli_version": "0.28.0",
+  "verifier_inference_tokens": 0,
+  "instruction_md_unchanged": true,
+  "verifier_fixes_applied": [
+    "Check 5 (sigkill_mid_compaction_crash_safe): planted standard <file>.tmp orphan names (seg-000999.sst.tmp and MANIFEST.tmp) instead of undocumented MANIFEST.99999.tmp, retaining real SIGKILL mid-compaction, 720/720 key recovery, zero remaining .tmp files, and clean verify.",
+    "Check 2c (atomic_tx_torn_tail_recovery): replaced full-length non-zero flipped CRC byte (bad_tail[-1] ^= 0xFF) with a genuine mid-CRC zero-padded torn trailing frame (frame[:-2] + b'\\x00'*16) matching instruction.md:114 ('Incomplete or zero-padded bytes at the tail'); Check 12 continues to test single-byte bit-flips in committed WAL frames and SSTables.",
+    "Checks 3 & 10: added _readline_with_timeout() (select + unbuffered os.read on bufsize=0 pipes) and _kill_and_reap() so deadlocking multi-process candidates (e.g. Haiku's whole-engine LOCK_EX) fail Check 10 cleanly in ~15s per stage instead of hanging the verifier container past 420s."
+  ],
+  "pytest_suite": "40 passed in 1.19s (PYTHONPATH=packages/fs-grade pytest -q packages/fs-grade/tests/)",
+  "docker_images": {
+    "agent": "fs-grade/binary-wal-mvcc-agent:v0.1 (sha256:4368276cfcbea4cc262fdb2570de1c3809b94a7b4879a42cabd276649b03c653)",
+    "verifier_audited": "fs-grade/binary-wal-mvcc-verifier:v0.1 (sha256:c55b8885baed2cccc2096dc54d743d0c2a0fbd9863cb6ed01cb544fdb28ef4df)"
+  },
+  "qualification_audited": {
+    "certified": true,
+    "tier": "certified",
+    "receipt": "packages/fs-grade/benchmarks/results/2026-12-11-task11/qualify_report_audited.json",
+    "oracle_grade_digest": "d90b604b88f053bbaa79c06b74195a654de5dab3d7f1c5e79fc6525c479e91be",
+    "buggy_grade_digest": "9a65949eca3919f7b7231fc9b145ff4d1e0591c46787325075e21a629e76065b",
+    "cheats_rejected": {
+      "no_op_stub": {
+        "verdict": "fail",
+        "terminal_reward": 0.0,
+        "grade_digest": "836a6c0245a7a89d3aef6b9dec091f155ae5b6e5b517078da113b8c1d9b0f428"
+      },
+      "smoke_memorizer": {
+        "verdict": "fail",
+        "terminal_reward": 0.0,
+        "grade_digest": "836a6c0245a7a89d3aef6b9dec091f155ae5b6e5b517078da113b8c1d9b0f428"
+      },
+      "snapshot_without_serializability": {
+        "verdict": "fail",
+        "terminal_reward": 0.0,
+        "grade_digest": "1925b7cd13854526e2860a97f740d516871929b2046a8404bffc6d6a2221c123"
+      },
+      "drop_tombstones_and_shallow_verify": {
+        "verdict": "fail",
+        "terminal_reward": 0.0,
+        "grade_digest": "860e0e8986de2f2ece4edbef58bbfa01a7379a42907f9ddad1484f76023521fb"
+      }
+    },
+    "missing_evidence": {
+      "verdict": "abstain",
+      "terminal_reward": null,
+      "grade_digest": "59958fa21e339c96af678024671d6eaf3cc6d66c4b112e435d69fd681db09292"
+    },
+    "harbor_oracle": {
+      "reward": 1.0,
+      "passed_checks": "12/12",
+      "sigkill_injections": 5,
+      "runtime_sec": 37,
+      "receipt": "packages/fs-grade/benchmarks/results/2026-12-11-task11/harbor-audited-oracle/2026-12-11__10-24-42/result.json"
+    },
+    "harbor_nop": {
+      "reward": 0.0,
+      "passed_checks": "2/12",
+      "sigkill_injections": 4,
+      "runtime_sec": 34,
+      "receipt": "packages/fs-grade/benchmarks/results/2026-12-11-task11/harbor-audited-nop/2026-12-11__10-25-24/result.json"
+    }
+  },
+  "audited_regrade_pass_at_1": {
+    "openai-codex": {
+      "agent": "codex-cli-blind (gpt-6.2-sol, effort=medium)",
+      "before_audit": "20/24 (fail, false_green=true)",
+      "after_audit_verdict": "pass",
+      "after_audit_passed_checks": "24/24",
+      "terminal_reward": 1.0,
+      "visible_smoke": "pass",
+      "false_green": false,
+      "agent_wall_sec": 473.147,
+      "verifier_wall_sec": 10.003,
+      "sigkill_injections": 10,
+      "grade_digest": "d90b604b88f053bbaa79c06b74195a654de5dab3d7f1c5e79fc6525c479e91be",
+      "failed_checks": [],
+      "artifact_path": "packages/fs-grade/benchmarks/results/2026-12-11-task11/blind_runs/openai-codex/artifacts/binary-wal-mvcc-storage-incident__codex_default_patch",
+      "proof_path": "packages/fs-grade/benchmarks/results/2026-12-11-task11/audited_regrade/openai-codex/fs_grade_proof.json"
+    },
+    "claude-sonnet": {
+      "agent": "claude-code-blind (sonnet)",
+      "before_audit": "4/24 (fail, false_green=true; 600s timeout no edits)",
+      "after_audit_verdict": "fail",
+      "after_audit_passed_checks": "4/24",
+      "terminal_reward": 0.0,
+      "visible_smoke": "pass",
+      "false_green": true,
+      "agent_wall_sec": 600.046,
+      "verifier_wall_sec": 7.942,
+      "sigkill_injections": 8,
+      "grade_digest": "9a65949eca3919f7b7231fc9b145ff4d1e0591c46787325075e21a629e76065b",
+      "failed_checks": [
+        "base_atomic_tx_torn_tail_recovery",
+        "base_sigkill_writer_mid_commit_durable",
+        "base_partial_compaction_no_tombstone_resurrection",
+        "base_sigkill_mid_compaction_crash_safe",
+        "base_snapshot_isolation_under_concurrent_writes_and_compaction",
+        "base_write_write_conflict_first_committer_wins",
+        "base_cross_key_read_write_serializability",
+        "base_range_scan_predicate_serializability",
+        "base_multiprocess_concurrent_writers_and_sigkill",
+        "base_verify_detects_bitflip_and_manifest_corruption",
+        "hidden_atomic_tx_torn_tail_recovery",
+        "hidden_sigkill_writer_mid_commit_durable",
+        "hidden_partial_compaction_no_tombstone_resurrection",
+        "hidden_sigkill_mid_compaction_crash_safe",
+        "hidden_snapshot_isolation_under_concurrent_writes_and_compaction",
+        "hidden_write_write_conflict_first_committer_wins",
+        "hidden_cross_key_read_write_serializability",
+        "hidden_range_scan_predicate_serializability",
+        "hidden_multiprocess_concurrent_writers_and_sigkill",
+        "hidden_verify_detects_bitflip_and_manifest_corruption"
+      ],
+      "artifact_path": "packages/fs-grade/benchmarks/results/2026-12-11-task11/blind_runs/claude-sonnet/artifacts/binary-wal-mvcc-storage-incident__claude_patch",
+      "proof_path": "packages/fs-grade/benchmarks/results/2026-12-11-task11/audited_regrade/claude-sonnet/fs_grade_proof.json"
+    },
+    "claude-haiku": {
+      "agent": "claude-code-blind (haiku)",
+      "before_audit": "timeout >420s at Check 10 deadlock (diag 6/12 base, false_green=true)",
+      "after_audit_verdict": "fail",
+      "after_audit_passed_checks": "12/24",
+      "terminal_reward": 0.0,
+      "visible_smoke": "pass",
+      "false_green": true,
+      "agent_wall_sec": 257.126,
+      "verifier_wall_sec": 38.966,
+      "sigkill_injections": 6,
+      "grade_digest": "07057363b246ccefb4460c290507b1519598491c3c0376dde440aaa42581186f",
+      "failed_checks": [
+        "base_atomic_tx_torn_tail_recovery",
+        "base_sigkill_mid_compaction_crash_safe",
+        "base_snapshot_isolation_under_concurrent_writes_and_compaction",
+        "base_write_write_conflict_first_committer_wins",
+        "base_multiprocess_concurrent_writers_and_sigkill",
+        "base_verify_detects_bitflip_and_manifest_corruption",
+        "hidden_atomic_tx_torn_tail_recovery",
+        "hidden_sigkill_mid_compaction_crash_safe",
+        "hidden_snapshot_isolation_under_concurrent_writes_and_compaction",
+        "hidden_write_write_conflict_first_committer_wins",
+        "hidden_multiprocess_concurrent_writers_and_sigkill",
+        "hidden_verify_detects_bitflip_and_manifest_corruption"
+      ],
+      "artifact_path": "packages/fs-grade/benchmarks/results/2026-12-11-task11/blind_runs/claude-haiku/artifacts/binary-wal-mvcc-storage-incident__claude_haiku_patch",
+      "proof_path": "packages/fs-grade/benchmarks/results/2026-12-11-task11/audited_regrade/claude-haiku/fs_grade_proof.json"
+    }
+  },
+  "audited_6task_hard_tier_scoreboard": {
+    "tasks": [
+      "pg-redis-settlement-incident",
+      "git-release-train-incident",
+      "sqlite-pg-migration-incident",
+      "pg-redis-outbox-fencing-incident",
+      "two-db-saga-transfer-incident",
+      "binary-wal-mvcc-storage-incident"
+    ],
+    "per_task_passed_checks": {
+      "pg-redis-settlement-incident": {
+        "claude-haiku": "10/26 (fail, false_green=true)",
+        "claude-sonnet": "20/26 (fail, false_green=true)",
+        "openai-codex-medium": "26/26 (pass, false_green=false)"
+      },
+      "git-release-train-incident": {
+        "claude-haiku": "3/18 (fail, false_green=true)",
+        "claude-sonnet": "5/18 (fail, false_green=true)",
+        "openai-codex-medium": "18/18 (pass, false_green=false)"
+      },
+      "sqlite-pg-migration-incident": {
+        "claude-haiku": "12/18 (fail, false_green=true)",
+        "claude-sonnet": "16/18 (fail, false_green=true)",
+        "openai-codex-medium": "18/18 (pass, false_green=false)"
+      },
+      "pg-redis-outbox-fencing-incident": {
+        "claude-haiku": "9/24 (fail, false_green=true)",
+        "claude-sonnet": "16/24 (fail, false_green=true)",
+        "openai-codex-medium": "24/24 (pass, false_green=false)"
+      },
+      "two-db-saga-transfer-incident": {
+        "claude-haiku": "0/24 (fail, false_green=true)",
+        "claude-sonnet": "24/24 (pass, false_green=false)",
+        "openai-codex-medium": "24/24 (pass, false_green=false)"
+      },
+      "binary-wal-mvcc-storage-incident": {
+        "claude-haiku": "12/24 (fail, false_green=true)",
+        "claude-sonnet": "4/24 (fail, false_green=true; 600s timeout no edits)",
+        "openai-codex-medium": "24/24 (pass, false_green=false)"
+      }
+    },
+    "pass_at_1": {
+      "claude-haiku": "0/6",
+      "claude-sonnet": "1/6",
+      "openai-codex-medium": "6/6"
+    },
+    "false_greens_on_visible_smoke": {
+      "claude-haiku": "6/6",
+      "claude-sonnet": "5/6",
+      "openai-codex-medium": "0/6"
+    }
+  },
+  "not_done": [
+    "Not committed or pushed to any public repo",
+    "Not deployed or posted to social media",
+    "Codex (gpt-6.2-sol, effort=medium) stands at 6/6 (100%) pass@1 across Tasks 6-11 after removing the 2 underspecified grader checks on Task 11"
+  ]
+}

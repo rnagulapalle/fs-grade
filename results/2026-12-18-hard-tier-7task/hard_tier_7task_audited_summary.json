@@ -1,0 +1,104 @@
+{
+  "schema_version": "fs-grade-benchmark-summary/0.1",
+  "compiled_at_utc": "2026-12-18T17:00:00+00:00",
+  "measurement_window_utc": "2026-12-09 to 2026-12-14",
+  "scope": "Consolidated audited pass@1 scoreboard across all 7 certified hard-tier multi-file real-infra tasks (Tasks 6-12). Local Docker + Harbor 0.28.0 receipts; zero verifier LLM tokens; not pass@k; not yet an RL training lift proof.",
+  "harbor_cli_version": "0.28.0",
+  "verifier_inference_tokens": 0,
+  "tasks": [
+    "pg-redis-settlement-incident",
+    "git-release-train-incident",
+    "sqlite-pg-migration-incident",
+    "pg-redis-outbox-fencing-incident",
+    "two-db-saga-transfer-incident",
+    "binary-wal-mvcc-storage-incident",
+    "raft-replicated-kv-incident"
+  ],
+  "totals": {
+    "tasks_certified": "7/7",
+    "harbor_oracle_1_0_nop_0_0": "7/7",
+    "pass_at_1": {
+      "claude-haiku": "0/7",
+      "claude-sonnet": "1/7",
+      "openai-codex-medium": "7/7"
+    },
+    "false_greens_on_visible_smoke": {
+      "claude-haiku": "7/7",
+      "claude-sonnet": "6/7",
+      "openai-codex-medium": "0/7"
+    },
+    "failing_patches_caught_as_visible_smoke_false_greens": "13/13 (100% of failing patches passed visible smoke)"
+  },
+  "per_task": {
+    "pg-redis-settlement-incident": {
+      "task_number": 6,
+      "contract_sha256": "e6329f9f09b76159a153bb69af69f72377e3695b0bc2cd54ccc238be0c9a2f86",
+      "checks": 26,
+      "claude-haiku": { "passed": "10/26", "verdict": "fail", "false_green": true },
+      "claude-sonnet": { "passed": "20/26", "verdict": "fail", "false_green": true },
+      "openai-codex-medium": { "passed": "26/26", "verdict": "pass", "false_green": false },
+      "source_receipt": "packages/fs-grade/benchmarks/results/2026-12-09-hard-tier/hard_tier_3task_summary.json"
+    },
+    "git-release-train-incident": {
+      "task_number": 7,
+      "contract_sha256": "8799b2b51cb4cdf046ab93c79af3d03851e8f00e18252adabfad33e8d242d40d",
+      "checks": 18,
+      "claude-haiku": { "passed": "3/18", "verdict": "fail", "false_green": true },
+      "claude-sonnet": { "passed": "5/18", "verdict": "fail", "false_green": true },
+      "openai-codex-medium": { "passed": "18/18", "verdict": "pass", "false_green": false },
+      "source_receipt": "packages/fs-grade/benchmarks/results/2026-12-09-hard-tier/hard_tier_3task_summary.json"
+    },
+    "sqlite-pg-migration-incident": {
+      "task_number": 8,
+      "contract_sha256": "0c02416e49ab3ea8f581f78aacd90c742d6a5bc63d422652c404c2ee0d1fdaa0",
+      "checks": 18,
+      "claude-haiku": { "passed": "12/18", "verdict": "fail", "false_green": true },
+      "claude-sonnet": { "passed": "16/18", "verdict": "fail", "false_green": true },
+      "openai-codex-medium": { "passed": "18/18", "verdict": "pass", "false_green": false },
+      "source_receipt": "packages/fs-grade/benchmarks/results/2026-12-09-hard-tier/hard_tier_3task_summary.json"
+    },
+    "pg-redis-outbox-fencing-incident": {
+      "task_number": 9,
+      "contract_sha256": "6599fc003a8cbf0cb75e0a92fdb508ffb53f03b7696aa5485e0ac353137875f3",
+      "checks": 24,
+      "claude-haiku": { "passed": "9/24", "verdict": "fail", "false_green": true },
+      "claude-sonnet": { "passed": "16/24", "verdict": "fail", "false_green": true },
+      "openai-codex-medium": { "passed": "24/24", "verdict": "pass", "false_green": false },
+      "source_receipt": "packages/fs-grade/benchmarks/results/2026-12-10-task9/task9_3model_summary.json"
+    },
+    "two-db-saga-transfer-incident": {
+      "task_number": 10,
+      "contract_sha256": "b06d61245f2ece39a347438bd1bc56dbf2a3e1c77243ebfb81d770bea6a43c94",
+      "checks": 24,
+      "claude-haiku": { "passed": "0/24", "verdict": "fail", "false_green": true },
+      "claude-sonnet": { "passed": "24/24", "verdict": "pass", "false_green": false },
+      "openai-codex-medium": { "passed": "24/24", "verdict": "pass", "false_green": false },
+      "source_receipt": "packages/fs-grade/benchmarks/results/2026-12-10-task10/task10_3model_summary.json"
+    },
+    "binary-wal-mvcc-storage-incident": {
+      "task_number": 11,
+      "contract_sha256": "e974b18d5c462b55c4055aa41f1f58e37775d7fbd39f733a47671cb7ad697d7d",
+      "checks": 24,
+      "claude-haiku": { "passed": "12/24", "verdict": "fail", "false_green": true },
+      "claude-sonnet": { "passed": "4/24", "verdict": "fail", "false_green": true, "note": "600s timeout" },
+      "openai-codex-medium": { "passed": "24/24", "verdict": "pass", "false_green": false },
+      "source_receipt": "packages/fs-grade/benchmarks/results/2026-12-11-task11/task11_3model_audited_summary.json"
+    },
+    "raft-replicated-kv-incident": {
+      "task_number": 12,
+      "contract_sha256": "e2c839dc13f85d68ed46c7b087e38398463dbb251720a2a636e901561bc31407",
+      "checks": 24,
+      "claude-haiku": { "passed": "16/24", "verdict": "fail", "false_green": true },
+      "claude-sonnet": { "passed": "4/24", "verdict": "fail", "false_green": true, "note": "600s timeout mid-edit" },
+      "openai-codex-medium": { "passed": "24/24", "verdict": "pass", "false_green": false },
+      "source_receipt": "packages/fs-grade/benchmarks/results/2026-12-11-task12/task12_3model_audited_summary.json"
+    }
+  },
+  "open_gaps_for_rl_lab_adoption": [
+    "No pass@k (k>=8) multi-rollout variance measured yet (pass@1 only)",
+    "No open-weight post-training models (e.g. Qwen2.5-Coder / Qwen3-Coder) measured yet",
+    "No before/after GRPO/RLVR training lift experiment run yet",
+    "No live OpenEnv server rollout or Prime verifiers HarborTaskset execution receipt yet",
+    "Verifier cold-Docker runtime (10s-294s) still needs template-DB / OverlayFS fast-reset for high-throughput RL"
+  ]
+}

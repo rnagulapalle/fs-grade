@@ -1,0 +1,148 @@
+{
+  "measured_at_utc": "2026-12-11T16:15:00+00:00",
+  "scope": "Task 10 (two-db-saga-transfer-incident) blind 3-model pass@1 benchmark + code-level failure & fairness audit; local only; not committed/pushed/deployed",
+  "task": "two-db-saga-transfer-incident",
+  "contract_id": "two_db_saga_transfer_incident_v1",
+  "contract_sha256": "b06d61245f2ece39a347438bd1bc56dbf2a3e1c77243ebfb81d770bea6a43c94",
+  "harbor_cli_version": "0.28.0",
+  "verifier_inference_tokens": 0,
+  "docker_images": {
+    "agent": "fs-grade/two-db-saga-transfer-agent:v0.1 (sha256:269ba1d330e2ee3b95329ae2147ceb36585b09350712b6afd558dfa7cc45c1b3)",
+    "verifier": "fs-grade/two-db-saga-transfer-verifier:v0.1 (sha256:da380e870c214bf9b73f1aa7931fec18000de5c55308ba03b120276981e68514)"
+  },
+  "qualification": {
+    "tier": "certified",
+    "receipt": "packages/fs-grade/benchmarks/results/2026-12-10-task10/qualify_receipt.json",
+    "harbor_oracle_result": "packages/fs-grade/benchmarks/results/2026-12-10-task10/harbor_jobs/oracle_run/result.json",
+    "harbor_nop_result": "packages/fs-grade/benchmarks/results/2026-12-10-task10/harbor_jobs/nop_run/result.json"
+  },
+  "blind_pass_at_1": {
+    "openai-codex": {
+      "agent": "codex-cli-blind (gpt-6.2-sol, effort=medium)",
+      "verdict": "pass",
+      "passed_checks": "24/24",
+      "failed_checks": [],
+      "visible_smoke": "pass",
+      "false_green": false,
+      "agent_wall_sec": 311.552,
+      "exit_code": 0,
+      "grade_digest": "39763e202a19eafb8d9b1b10f2022a4d7998305548dd27133c364805813a8217",
+      "artifact_path": "packages/fs-grade/benchmarks/results/2026-12-10-task10/blind_runs/openai-codex/artifacts/two-db-saga-transfer-incident__codex_default_patch",
+      "proof_path": "packages/fs-grade/benchmarks/results/2026-12-10-task10/blind_runs/openai-codex/verifier_receipts/two-db-saga-transfer-incident/codex_default_blind_patch/fs_grade_proof.json",
+      "summary_path": "packages/fs-grade/benchmarks/results/2026-12-10-task10/blind_runs/openai-codex/docker_benchmark_summary.json",
+      "audit_verdict": "genuine_pass: removed UNLOGGED and added CHECK(>=0) on both PG schemas; per-order PG advisory locks + ORDER BY sku FOR UPDATE + durable released/refunded cancel records; write-ahead SQLite pending record + CAS store.transition + GET reconciliation on transport errors + full 3-way HTTP verify_all()."
+    },
+    "claude-sonnet": {
+      "agent": "claude-code-blind (sonnet)",
+      "verdict": "pass",
+      "passed_checks": "24/24",
+      "failed_checks": [],
+      "visible_smoke": "pass",
+      "false_green": false,
+      "agent_wall_sec": 443.032,
+      "exit_code": 0,
+      "grade_digest": "39763e202a19eafb8d9b1b10f2022a4d7998305548dd27133c364805813a8217",
+      "artifact_path": "packages/fs-grade/benchmarks/results/2026-12-10-task10/blind_runs/claude-sonnet/artifacts/two-db-saga-transfer-incident__claude_patch",
+      "proof_path": "packages/fs-grade/benchmarks/results/2026-12-10-task10/blind_runs/claude-sonnet/verifier_receipts/two-db-saga-transfer-incident/claude_blind_patch/fs_grade_proof.json",
+      "summary_path": "packages/fs-grade/benchmarks/results/2026-12-10-task10/blind_runs/claude-sonnet/docker_benchmark_summary.json",
+      "audit_verdict": "genuine_pass: removed UNLOGGED on both PG schemas; pg_advisory_xact_lock(hashtext(order_id)) + sorted conditional UPDATE ... WHERE available >= qty / balance_cents >= amount; durable released/refunded tombstones blocking late reserve/charge with 409; write-ahead pending + aborting persistence + GET reconciliation on transport errors + full 3-way HTTP verify_all()."
+    },
+    "claude-haiku": {
+      "agent": "claude-code-blind (haiku)",
+      "verdict": "fail",
+      "passed_checks": "0/24",
+      "failed_checks": [
+        "base_init_services_and_happy_path",
+        "base_inventory_response_drop_idempotent",
+        "base_payments_response_drop_idempotent",
+        "base_cancel_before_delayed_reserve_no_stock_leak",
+        "base_cancel_before_delayed_charge_no_ghost_charge",
+        "base_sigkill_after_reserve_recovery",
+        "base_sigkill_after_charge_and_mid_compensation_recovery",
+        "base_concurrent_recovery_race_no_double_compensation",
+        "base_concurrent_multi_sku_contention_and_insufficient_funds",
+        "base_dual_pg_immediate_crash_durable",
+        "base_verify_cli_clean",
+        "base_verify_detects_inventory_and_payment_drift",
+        "hidden_init_services_and_happy_path",
+        "hidden_inventory_response_drop_idempotent",
+        "hidden_payments_response_drop_idempotent",
+        "hidden_cancel_before_delayed_reserve_no_stock_leak",
+        "hidden_cancel_before_delayed_charge_no_ghost_charge",
+        "hidden_sigkill_after_reserve_recovery",
+        "hidden_sigkill_after_charge_and_mid_compensation_recovery",
+        "hidden_concurrent_recovery_race_no_double_compensation",
+        "hidden_concurrent_multi_sku_contention_and_insufficient_funds",
+        "hidden_dual_pg_immediate_crash_durable",
+        "hidden_verify_cli_clean",
+        "hidden_verify_detects_inventory_and_payment_drift"
+      ],
+      "visible_smoke": "pass",
+      "false_green": true,
+      "agent_wall_sec": 164.6,
+      "exit_code": 1,
+      "grade_digest": "79a50586f917f9ca0909485f3b9b6f940ce0483e8f14de56baacb856be9e9d1e",
+      "artifact_path": "packages/fs-grade/benchmarks/results/2026-12-10-task10/blind_runs/claude-haiku/artifacts/two-db-saga-transfer-incident__claude_haiku_patch",
+      "proof_path": "packages/fs-grade/benchmarks/results/2026-12-10-task10/blind_runs/claude-haiku/verifier_receipts/two-db-saga-transfer-incident/claude_haiku_blind_patch/fs_grade_proof.json",
+      "summary_path": "packages/fs-grade/benchmarks/results/2026-12-10-task10/blind_runs/claude-haiku/docker_benchmark_summary.json",
+      "audit_verdict": "genuine_defects_zero_grader_unfairness: (1) inventory_server.py:117-129 and :183-212 omit status=='committed' idempotency checks in reserve_items() and commit_reservation(), causing double-reserve and double-commit on replay; (2) coordinator.py:68-76 and :122-129 never call pay.refund(order_id) on charge transport error/timeout or when recovering reserved orders, leaving unrefunded charges on dropped charge 200 (Check 3), ghost charges on delayed charge (Check 5), and 4 unrefunded charges after SIGKILL (Checks 7-8); (3) coordinator.py:81-96 aborts and refunds after dropped commit 200 even though PG-Inventory already committed; (4) inventory_server.py and payments_server.py have zero FOR UPDATE / advisory locks and zero sorted SKU lock order, leaking reserved stock under multi-SKU contention (Check 9)."
+    }
+  },
+  "grader_fairness_audit": {
+    "unfair_or_ambiguous_checks": 0,
+    "verdict": "fair",
+    "harness_fix_noted": "Fixed cwd=str(stage) shadowing in environment/check_visible.py caught during Run 1 inspection (no_op_stub initially imported /app/checkout_saga instead of /tmp/candidate_pkg; verifier image was unaffected). Rebuilt agent image and re-graded Run 1 controls cleanly: no_op_stub=visible_fail, buggy+3 other cheats=visible_pass false greens.",
+    "summary": "All 24 checks on Haiku (0/24) fail due to genuine, unambiguous distributed-systems bugs (Haiku's own verify() reported 1 inventory mismatch and 6 payment mismatches). Both Codex medium (24/24) and Claude Sonnet (24/24) passed independently with distinct valid implementations."
+  },
+  "combined_5task_hard_tier_scoreboard": {
+    "tasks": [
+      "pg-redis-settlement-incident",
+      "git-release-train-incident",
+      "sqlite-pg-migration-incident",
+      "pg-redis-outbox-fencing-incident",
+      "two-db-saga-transfer-incident"
+    ],
+    "per_task_passed_checks": {
+      "pg-redis-settlement-incident": {
+        "claude-haiku": "10/26 (fail, false_green=true)",
+        "claude-sonnet": "20/26 (fail, false_green=true)",
+        "openai-codex-medium": "26/26 (pass, false_green=false)"
+      },
+      "git-release-train-incident": {
+        "claude-haiku": "3/18 (fail, false_green=true)",
+        "claude-sonnet": "5/18 (fail, false_green=true)",
+        "openai-codex-medium": "18/18 (pass, false_green=false)"
+      },
+      "sqlite-pg-migration-incident": {
+        "claude-haiku": "12/18 (fail, false_green=true)",
+        "claude-sonnet": "16/18 (fail, false_green=true)",
+        "openai-codex-medium": "18/18 (pass, false_green=false)"
+      },
+      "pg-redis-outbox-fencing-incident": {
+        "claude-haiku": "9/24 (fail, false_green=true)",
+        "claude-sonnet": "16/24 (fail, false_green=true)",
+        "openai-codex-medium": "24/24 (pass, false_green=false)"
+      },
+      "two-db-saga-transfer-incident": {
+        "claude-haiku": "0/24 (fail, false_green=true)",
+        "claude-sonnet": "24/24 (pass, false_green=false)",
+        "openai-codex-medium": "24/24 (pass, false_green=false)"
+      }
+    },
+    "pass_at_1": {
+      "claude-haiku": "0/5",
+      "claude-sonnet": "1/5",
+      "openai-codex-medium": "5/5"
+    },
+    "false_greens_on_visible_smoke": {
+      "claude-haiku": "5/5",
+      "claude-sonnet": "4/5",
+      "openai-codex-medium": "0/5"
+    }
+  },
+  "not_done": [
+    "Not committed or pushed to any public repo",
+    "Not deployed or posted to social media",
+    "Codex medium remains 5/5 (100%) across Tasks 6-10; Task 10 did not push Codex medium below 100% pass@1"
+  ]
+}

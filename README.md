@@ -1,70 +1,72 @@
 # fs-grade
 
-Deterministic, zero-LLM-token grading, 5-control task qualification, and Harbor `0.28.0` separate-container verifiers for stateful multi-file coding-agent tasks.
+Deterministic, zero-LLM-token grading, 5-control task qualification, RL `pass@k` signal metrics, and Harbor `0.28.0` separate-container verifiers for stateful multi-file coding-agent tasks.
 
 Part of [FetchSandbox](https://fetchsandbox.com) ([MCP setup](https://fetchsandbox.com/mcp)).
 
 ## What this repo contains
 
-- `fs_grade/` — pure-stdlib grading kernel (`ContractSpec`, `grade`, `qualify_contract`, HMAC hidden-seed derivation) and Harbor / OpenEnv / Verifiers adapters.
-- `tests/` — core kernel, adapter, and qualification unit tests.
-- `tasks/` — three certified multi-file, symptom-only incident tasks with real infrastructure fault injection (separate agent and verifier Docker images):
+- `fs_grade/` — pure-stdlib grading kernel (`ContractSpec`, `grade`, `qualify_contract`, HMAC hidden-seed derivation, unbiased `pass@k` / GRPO reward-variance metrics) and Harbor / OpenEnv / Prime `verifiers` adapters.
+- `benchmarks/run_docker_agent_benchmark.py` — strictly blind Docker rollout & side-by-side visible-smoke vs `fs-grade` verifier harness supporting `--agent claude`, `--agent codex`, and `--agent openai-compat` (Prime Intellect Inference / OpenRouter / Together / Tinker / vLLM / OpenAI) with `--k N` (`pass@k`) and `--export-trajectories` JSONL output.
+- `tests/` — core kernel, adapter, benchmark verification (Dec 8 Stripe 144-view + n8n 45-run recorded CSVs), Harbor/OpenEnv/verifiers interop, and Tasks 9–12 verifier unit tests.
+- `tasks/` — seven certified hard-tier multi-file, symptom-only incident tasks with real infrastructure fault injection (separate agent and verifier Docker images):
   1. `tasks/pg-redis-settlement-incident/` — PostgreSQL 17 + Redis 7 settlement service (raw-TCP RESP fault proxy, concurrent overdraft/deadlock races, `SIGKILL`, `pg_ctl -m immediate` crash/restart).
   2. `tasks/git-release-train-incident/` — Git/CI release-train publisher (bare origin, concurrent publish races, mid-verify hotfix push, tag immutability, `SIGKILL` + stale `.git/index.lock`, non-destructive rollback).
   3. `tasks/sqlite-pg-migration-incident/` — Dual-backend SQLite + PostgreSQL 17 schema migrator (concurrent apply serialization, `SIGKILL` mid-migration, history-preserving rollback, transactional multi-statement DDL, schema/history replay verification).
-- `results/2026-12-09-hard-tier/` — recorded qualification receipts, Harbor `0.28.0` oracle/nop results, and 3-model blind evaluation summaries.
+  4. `tasks/pg-redis-outbox-fencing-incident/` — PostgreSQL 17 + Redis 7 outbox dispatcher with monotonic fencing epochs, zombie worker pauses, response drops, `SIGKILL`, and PG immediate crash.
+  5. `tasks/two-db-saga-transfer-incident/` — Dual-PostgreSQL checkout saga coordinator (inventory + payments services, dropped responses, delayed cancellations, 9 `SIGKILL` injections, dual PG immediate crashes).
+  6. `tasks/binary-wal-mvcc-storage-incident/` — Binary WAL + SSTable + MVCC storage engine (torn tails, compaction `SIGKILL`, snapshot isolation, write-write conflict, cross-key & predicate serializability, bit-flip corruption verification).
+  7. `tasks/raft-replicated-kv-incident/` — Multi-node Raft consensus KV store (asymmetric network partition proxy, minority stale-read rejection, Figure-8 commit safety, log compaction & snapshot catch-up, client dedup across snapshots, 34 `SIGKILL` injections).
+- `results/2026-12-09-hard-tier/` and `results/2026-12-18-hard-tier-7task/` — recorded qualification receipts, Harbor `0.28.0` oracle/nop results, and audited 3-model blind pass@1 summaries.
 
-## Measured 3-task hard-tier results (December 9–10, 2026)
+## Measured 7-task hard-tier results (December 9–14, 2026; audited December 18, 2026)
 
-All three tasks were qualified via `qualify_contract` (oracle pass, buggy fail, 4 distinct cheat controls rejected, 2x repeat digest determinism, missing-evidence abstain) and checked with Harbor `0.28.0` (`oracle = 1.0`, `nop = 0.0`).
+All seven tasks were qualified via `qualify_contract` (oracle pass, buggy fail, 4 distinct cheat controls rejected, 2x repeat digest determinism, missing-evidence abstain) and checked with Harbor `0.28.0` (`oracle = 1.0`, `nop = 0.0`).
 
 Each coding agent ran blind in an isolated workspace with only `instruction.md`, the buggy multi-file package, and visible smoke tests (`check_visible.py`), with zero MCP servers configured and `0` verifier LLM tokens.
 
-| Task | Qualification | Harbor Oracle / Nop | Claude Haiku | Claude Sonnet | OpenAI Codex (`medium`) |
-|---|---|---|---|---|---|
-| `pg-redis-settlement-incident` | certified | `1.0 / 0.0` | Failed `10/26` (passed smoke) | Failed `20/26` (passed smoke) | **Passed `26/26`** |
-| `git-release-train-incident` | certified | `1.0 / 0.0` | Failed `3/18` (passed smoke) | Failed `5/18` (passed smoke) | **Passed `18/18`** |
-| `sqlite-pg-migration-incident` | certified | `1.0 / 0.0` | Failed `12/18` (passed smoke) | Failed `16/18` (passed smoke) | **Passed `18/18`** |
-| **Total (pass@1)** | **3/3 certified** | **3/3 clean** | **0/3 (3/3 false green)** | **0/3 (3/3 false green)** | **3/3 (0/3 false green)** |
+| Task | Checks | Claude Haiku (`pass@1`) | Claude Sonnet (`pass@1`) | OpenAI Codex `medium` (`pass@1`) |
+|---|---:|---|---|---|
+| `pg-redis-settlement-incident` | 26 | Fail `10/26` (FG) | Fail `20/26` (FG) | **Pass `26/26`** |
+| `git-release-train-incident` | 18 | Fail `3/18` (FG) | Fail `5/18` (FG) | **Pass `18/18`** |
+| `sqlite-pg-migration-incident` | 18 | Fail `12/18` (FG) | Fail `16/18` (FG) | **Pass `18/18`** |
+| `pg-redis-outbox-fencing-incident` | 24 | Fail `9/24` (FG) | Fail `16/24` (FG) | **Pass `24/24`** |
+| `two-db-saga-transfer-incident` | 24 | Fail `0/24` (FG) | **Pass `24/24`** | **Pass `24/24`** |
+| `binary-wal-mvcc-storage-incident` | 24 | Fail `12/24` (FG) | Fail `4/24` (FG, 600s TO) | **Pass `24/24`** |
+| `raft-replicated-kv-incident` | 24 | Fail `16/24` (FG) | Fail `4/24` (FG, 600s TO) | **Pass `24/24`** |
+| **Total (`pass@1`)** | **158** | **0/7 (7/7 FG)** | **1/7 (6/7 FG)** | **7/7 (0/7 FG)** |
 
-Every failing Claude patch passed the visible smoke suite while failing hidden concurrency, crash-recovery, or schema-integrity checks:
+*FG = False Green: the failing patch passed the visible smoke suite (`check_visible.py`) while failing hidden real-infrastructure concurrency, crash-recovery, or safety invariants. Across all 13 failing Claude patches, 13/13 (100%) were visible-smoke false greens.*
 
-- **Settlement (`pg-redis-settlement-incident`)**: Sonnet left a PostgreSQL `EvalPlanQual` concurrent batch-closing bug.
-- **Release train (`git-release-train-incident`)**: Sonnet used a non-blocking lock (`LockError` on contention instead of serialization), did not retry/re-merge on mid-verify hotfix push, and broke idempotent republish.
-- **Migrator (`sqlite-pg-migration-incident`)**: Sonnet's `verify` checked history rows and a marker file without inspecting the live database schema, missing deleted/orphan tables.
+Inspectable consolidated receipt: [`results/2026-12-18-hard-tier-7task/hard_tier_7task_audited_summary.json`](results/2026-12-18-hard-tier-7task/hard_tier_7task_audited_summary.json).
 
-Inspectable receipts live under [`results/2026-12-09-hard-tier/hard_tier_3task_summary.json`](results/2026-12-09-hard-tier/hard_tier_3task_summary.json).
+### Scope limits (explicit)
 
-### Audit note & scope limits
-
-- **Grader contract audit**: During pre-publication review of `sqlite-pg-migration-incident`, an initial Codex failure (`16/18`) traced to an unfair cross-directory test in the grader rather than a bug in Codex's patch. The test and oracle `verify.py` were fixed, Task 8 was re-certified, Harbor oracle/nop was re-run, and all three saved blind patches were re-graded on the fixed contract (`Codex 18/18`, `Sonnet 16/18`, `Haiku 12/18`).
-- **Limits**: Measured on `pass@1` across 3 local lab tasks on one date (December 9–10, 2026). These numbers do not measure general model quality, multi-attempt `pass@k`, or production customer codebases.
+- Measured on `pass@1` across 7 local Docker lab tasks (December 9–14, 2026). These figures do **not** establish `pass@k` RL advantage variance, open-weight model performance, before/after RL training lift, or production customer codebase behavior.
+- Grader audits on Tasks 8 and 11 corrected unfair/underspecified verifier checks, re-certified those tasks, and re-graded the exact saved blind patches before reporting the scores above.
 
 ## Reproduce locally
 
-Run the core `fs-grade` unit tests:
+Run the `fs-grade` unit & interop tests:
 
 ```bash
 PYTHONPATH=. pytest -q tests/
 ```
 
-Build and run the 5-control qualification gate for a task (example: `git-release-train-incident`):
+Run an open-weight `pass@k` RL-signal benchmark against any OpenAI-compatible inference endpoint (for example Prime Intellect Inference, OpenRouter, Together, or vLLM) with Docker running locally:
 
 ```bash
-docker build -f tasks/git-release-train-incident/environment/Dockerfile -t fs-grade/git-release-train-agent:v0.1 .
-docker build -f tasks/git-release-train-incident/tests/Dockerfile -t fs-grade/git-release-train-verifier:v0.1 .
-docker run --rm fs-grade/git-release-train-agent:v0.1 python3 /app/check_visible.py /app/release_train
-docker run --rm fs-grade/git-release-train-verifier:v0.1 /verifier/test.sh --qualify --hidden-seed-salt replace-with-16plus-char-salt
+PYTHONPATH=. python3 benchmarks/run_docker_agent_benchmark.py \
+  --tasks hard7 \
+  --agent openai-compat \
+  --base-url https://api.pinference.ai/api/v1 \
+  --api-key-env PRIME_API_KEY \
+  --model qwen/qwen3-coder-480b-a35b-instruct \
+  --k 8 \
+  --skip-controls \
+  --export-trajectories \
+  --results-dir results/pass-at-8-qwen
 ```
-
-Run Harbor `0.28.0` oracle and nop baselines (requires `harbor==0.28.0` and Docker):
-
-```bash
-harbor run -p tasks/git-release-train-incident -a oracle
-harbor run -p tasks/git-release-train-incident -a nop
-```
-
-The same build / qualify / Harbor commands apply to `tasks/pg-redis-settlement-incident` and `tasks/sqlite-pg-migration-incident`.
 
 ## License
 

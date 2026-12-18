@@ -1,0 +1,30 @@
+version = "1.0"
+
+[[artifacts]]
+source = "/app/outbox_dispatcher"
+exclude = ["__pycache__", "*.pyc"]
+
+[metadata]
+author_name = "FetchSandbox"
+difficulty = "hard"
+category = "distributed-systems"
+tags = ["postgresql", "redis", "webhooks", "leases", "crash-recovery", "concurrency", "multi-file", "symptom-only", "fs-grade"]
+contract_schema = "fs-grade/0.1"
+qualification_tier = "certified"
+
+[verifier]
+timeout_sec = 240.0
+environment_mode = "separate"
+
+[verifier.environment]
+docker_image = "fs-grade/pg-redis-outbox-fencing-verifier:v0.1"
+
+[agent]
+timeout_sec = 600.0
+
+[environment]
+docker_image = "fs-grade/pg-redis-outbox-fencing-agent:v0.1"
+build_timeout_sec = 180.0
+cpus = 2
+memory_mb = 2048
+storage_mb = 4096

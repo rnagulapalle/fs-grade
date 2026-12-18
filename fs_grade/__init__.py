@@ -20,6 +20,7 @@ from .gate import (
     self_reported_verdict,
 )
 from .kernel import ABSTAIN, FAIL, PASS, GradeResult, grade, rescore
+from .metrics import RolloutOutcome, estimate_pass_at_k, summarize_rl_signal
 from .qualify import (
     CERTIFIED,
     UNQUALIFIED,
@@ -72,6 +73,7 @@ __all__ = [
     "QualificationPolicy",
     "QualificationReport",
     "RewardPolicy",
+    "RolloutOutcome",
     "SeedSpec",
     "StageSpec",
     "canonical_json",
@@ -79,10 +81,12 @@ __all__ = [
     "classify_run",
     "derive_hidden_seed",
     "derive_seed_suite",
+    "estimate_pass_at_k",
     "gate_verdict",
     "grade",
     "qualify_contract",
     "qualify_probe_exits",
     "rescore",
     "self_reported_verdict",
+    "summarize_rl_signal",
 ]

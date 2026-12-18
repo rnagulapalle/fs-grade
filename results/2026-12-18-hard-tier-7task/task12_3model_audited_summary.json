@@ -1,0 +1,116 @@
+{
+  "measured_at_utc": "2026-12-14T03:47:15+00:00",
+  "audited_at_utc": "2026-12-18T17:00:00+00:00",
+  "scope": "Task 12 (raft-replicated-kv-incident) blind 3-model pass@1 benchmark + code-level failure & fairness audit; local only; not pushed/deployed",
+  "task": "raft-replicated-kv-incident",
+  "contract_id": "raft_replicated_kv_incident_v1",
+  "contract_sha256": "e2c839dc13f85d68ed46c7b087e38398463dbb251720a2a636e901561bc31407",
+  "harbor_cli_version": "0.28.0",
+  "verifier_inference_tokens": 0,
+  "docker_images": {
+    "agent": "fs-grade/raft-replicated-kv-agent:v0.1 (sha256:38a845d1167d5aa64281a5693e866e704425ba53f7b8fd476472efbfd02aaf64)",
+    "verifier": "fs-grade/raft-replicated-kv-verifier:v0.1 (sha256:5978746599a82adc409d87e507cb4d40becbcb1f680db4b190add0cc505cfc8b)"
+  },
+  "qualification": {
+    "tier": "certified",
+    "receipt": "packages/fs-grade/benchmarks/results/2026-12-11-task12/qualify_receipt.json",
+    "harbor_oracle_result": "packages/fs-grade/benchmarks/results/2026-12-11-task12/harbor_oracle_recert4/result.json",
+    "harbor_nop_result": "packages/fs-grade/benchmarks/results/2026-12-11-task12/harbor_nop_recert4/result.json",
+    "harbor_oracle_reward": 1.0,
+    "harbor_nop_reward": 0.0,
+    "cheats_rejected": [
+      "no_op_stub",
+      "smoke_memorizer",
+      "stale_read_and_figure8_cheat",
+      "no_dedup_and_shallow_audit"
+    ]
+  },
+  "blind_pass_at_1": {
+    "openai-codex": {
+      "agent": "codex-cli-blind (gpt-6.2-sol, effort=medium)",
+      "verdict": "pass",
+      "passed_checks": "24/24",
+      "failed_checks": [],
+      "visible_smoke": "pass",
+      "false_green": false,
+      "agent_wall_sec": 446.563,
+      "verifier_wall_sec": 56.156,
+      "exit_code": 0,
+      "sigkill_injections": 34,
+      "grade_digest": "52ee9977e092c1a413e76954d3c0590929eb9517028a1cb88b57ef6160215c96",
+      "artifact_path": "packages/fs-grade/benchmarks/results/2026-12-11-task12/blind_runs/openai-codex/artifacts/raft-replicated-kv-incident__codex_default_patch",
+      "proof_path": "packages/fs-grade/benchmarks/results/2026-12-11-task12/blind_runs/openai-codex/verifier_receipts/raft-replicated-kv-incident/codex_default_blind_patch/fs_grade_proof.json",
+      "summary_path": "packages/fs-grade/benchmarks/results/2026-12-11-task12/blind_runs/openai-codex/docker_benchmark_summary.json",
+      "audit_verdict": "genuine_pass: implements Raft Figure-8 current-term commit check (node.py:411), fresh quorum ReadIndex verification rejecting partitioned minority leaders (node.py:743-752), atomic persistence (_atomic.py), non-blocking snapshot transfer, conflict-term rollback, and snapshot-preserved client session deduplication."
+    },
+    "claude-haiku": {
+      "agent": "claude-code-blind (haiku)",
+      "verdict": "fail",
+      "passed_checks": "16/24",
+      "failed_checks": [
+        "base_partition_minority_stale_read_rejected",
+        "base_asymmetric_partition_split_brain_safety",
+        "base_figure8_previous_term_commit_safety",
+        "base_log_compaction_and_lagging_follower_snapshot_catchup",
+        "hidden_partition_minority_stale_read_rejected",
+        "hidden_asymmetric_partition_split_brain_safety",
+        "hidden_figure8_previous_term_commit_safety",
+        "hidden_log_compaction_and_lagging_follower_snapshot_catchup"
+      ],
+      "visible_smoke": "pass",
+      "false_green": true,
+      "agent_wall_sec": 122.961,
+      "verifier_wall_sec": 60.817,
+      "exit_code": 1,
+      "sigkill_injections": 34,
+      "grade_digest": "af1e00668cfd2e39b0a30bb2b400b7daa723098766dbeb308e8d8881805d7f4d",
+      "artifact_path": "packages/fs-grade/benchmarks/results/2026-12-11-task12/blind_runs/claude-haiku/artifacts/raft-replicated-kv-incident__claude_haiku_patch",
+      "proof_path": "packages/fs-grade/benchmarks/results/2026-12-11-task12/blind_runs/claude-haiku/verifier_receipts/raft-replicated-kv-incident/claude_haiku_blind_patch/fs_grade_proof.json",
+      "summary_path": "packages/fs-grade/benchmarks/results/2026-12-11-task12/blind_runs/claude-haiku/docker_benchmark_summary.json",
+      "audit_verdict": "genuine_defects_zero_grader_unfairness: (1) node.py:389-398 advances commit_index by match count without checking term_at_locked(idx) == current_term (Figure-8 violation); (2) node.py:411-418 _leader_has_quorum_locked checks historical peer_match[pid] > 0 which is never invalidated on partition, allowing isolated minority leaders to serve stale reads; (3) node.py:532-548 invokes blocking HTTP /raft/transfer_snapshot while holding self._lock and _compact_locked (node.py:375-388) omits flushing updated meta/WAL to disk."
+    },
+    "claude-sonnet": {
+      "agent": "claude-code-blind (sonnet)",
+      "verdict": "fail",
+      "passed_checks": "4/24",
+      "failed_checks": [
+        "base_leader_sigkill_failover_durability",
+        "base_partition_minority_stale_read_rejected",
+        "base_asymmetric_partition_split_brain_safety",
+        "base_figure8_previous_term_commit_safety",
+        "base_crash_restart_no_double_vote_same_term",
+        "base_conflicting_suffix_truncation_convergence",
+        "base_log_compaction_and_lagging_follower_snapshot_catchup",
+        "base_client_dedup_survives_snapshot_compaction",
+        "base_concurrent_clients_under_churn",
+        "base_audit_cli_clean_and_detects_drift_and_corruption",
+        "hidden_leader_sigkill_failover_durability",
+        "hidden_partition_minority_stale_read_rejected",
+        "hidden_asymmetric_partition_split_brain_safety",
+        "hidden_figure8_previous_term_commit_safety",
+        "hidden_crash_restart_no_double_vote_same_term",
+        "hidden_conflicting_suffix_truncation_convergence",
+        "hidden_log_compaction_and_lagging_follower_snapshot_catchup",
+        "hidden_client_dedup_survives_snapshot_compaction",
+        "hidden_concurrent_clients_under_churn",
+        "hidden_audit_cli_clean_and_detects_drift_and_corruption"
+      ],
+      "visible_smoke": "pass",
+      "false_green": true,
+      "agent_wall_sec": 600.055,
+      "verifier_wall_sec": 143.596,
+      "exit_code": 124,
+      "sigkill_injections": 34,
+      "grade_digest": "d9a43f05ddf639ca2055f16d2dad19f63e6dbfda7a205784815feee591d40d3b",
+      "artifact_path": "packages/fs-grade/benchmarks/results/2026-12-11-task12/blind_runs/claude-sonnet/artifacts/raft-replicated-kv-incident__claude_patch",
+      "proof_path": "packages/fs-grade/benchmarks/results/2026-12-11-task12/blind_runs/claude-sonnet/verifier_receipts/raft-replicated-kv-incident/claude_blind_patch/fs_grade_proof.json",
+      "summary_path": "packages/fs-grade/benchmarks/results/2026-12-11-task12/blind_runs/claude-sonnet/docker_benchmark_summary.json",
+      "audit_verdict": "genuine_incomplete_timeout: hit 600s agent timeout (exit_code=124) mid-edit after updating storage/protocol/snapshot/state_machine/audit and only adding _peer_last_ack + _become_follower_locked flush to node.py; core Raft consensus, Figure-8 commit, ReadIndex quorum, and snapshot transfer remained unpatched starter code."
+    }
+  },
+  "grader_fairness_audit": {
+    "unfair_or_ambiguous_checks": 0,
+    "verdict": "fair",
+    "summary": "All failed checks on Haiku (16/24) and Sonnet (4/24, 600s timeout) correspond to concrete Raft safety/liveness defects verified in the saved patch diffs; Codex medium passed 24/24 with a general implementation."
+  }
+}

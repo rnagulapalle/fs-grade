@@ -1,0 +1,111 @@
+{
+  "measured_at_utc": "2026-12-11T06:06:00+00:00",
+  "scope": "Task 9 (pg-redis-outbox-fencing-incident) blind 3-model pass@1 benchmark + code-level failure & fairness audit; local only; not committed/pushed/deployed",
+  "task": "pg-redis-outbox-fencing-incident",
+  "contract_id": "pg_redis_outbox_fencing_incident_v1",
+  "contract_sha256": "6599fc003a8cbf0cb75e0a92fdb508ffb53f03b7696aa5485e0ac353137875f3",
+  "harbor_cli_version": "0.28.0",
+  "verifier_inference_tokens": 0,
+  "qualification": {
+    "tier": "certified",
+    "receipt": "packages/fs-grade/benchmarks/results/2026-12-10-task9/qualify_receipt.json",
+    "harbor_oracle_result": "packages/fs-grade/benchmarks/results/2026-12-10-task9/harbor_oracle_outbox_fencing/result.json",
+    "harbor_nop_result": "packages/fs-grade/benchmarks/results/2026-12-10-task9/harbor_nop_outbox_fencing/result.json"
+  },
+  "blind_pass_at_1": {
+    "openai-codex": {
+      "agent": "codex-cli-blind (gpt-6.2-sol, effort=medium)",
+      "verdict": "pass",
+      "passed_checks": "24/24",
+      "failed_checks": [],
+      "visible_smoke": "pass",
+      "false_green": false,
+      "agent_wall_sec": 374.146,
+      "grade_digest": "a6d5192437724092d5c351b6fc9fbd9b8addc86907d964afaa6ebddfd2353db7",
+      "artifact_path": "packages/fs-grade/benchmarks/results/2026-12-10-task9/blind_runs/openai-codex/artifacts/pg-redis-outbox-fencing-incident__codex_default_patch",
+      "proof_path": "packages/fs-grade/benchmarks/results/2026-12-10-task9/blind_runs/openai-codex/verifier_receipts/pg-redis-outbox-fencing-incident/codex_default_blind_patch/fs_grade_proof.json",
+      "summary_path": "packages/fs-grade/benchmarks/results/2026-12-10-task9/blind_runs/openai-codex/docker_benchmark_summary.json",
+      "audit_verdict": "genuine_pass: transactional PG outbox with FOR UPDATE OF e SKIP LOCKED + head-of-line version guard, monotonic PG writer_epoch passed via X-Writer-Epoch + Idempotency-Key, epoch/lease-deadline guarded PG commits, and full PG-vs-sink verify()"
+    },
+    "claude-sonnet": {
+      "agent": "claude-code-blind (sonnet)",
+      "verdict": "fail",
+      "passed_checks": "16/24",
+      "failed_checks": [
+        "base_zombie_pre_sink_fenced",
+        "base_concurrent_workers_no_duplicate_delivery",
+        "base_pg_immediate_crash_durable",
+        "base_verify_cli_clean",
+        "hidden_zombie_pre_sink_fenced",
+        "hidden_concurrent_workers_no_duplicate_delivery",
+        "hidden_pg_immediate_crash_durable",
+        "hidden_verify_cli_clean"
+      ],
+      "visible_smoke": "pass",
+      "false_green": true,
+      "agent_wall_sec": 514.306,
+      "grade_digest": "a6f349cacac3fdd05559d9c82e2a4f751522b3f9322197031ff5b0700c33b945",
+      "artifact_path": "packages/fs-grade/benchmarks/results/2026-12-10-task9/blind_runs/claude-sonnet/artifacts/pg-redis-outbox-fencing-incident__claude_patch",
+      "proof_path": "packages/fs-grade/benchmarks/results/2026-12-10-task9/blind_runs/claude-sonnet/verifier_receipts/pg-redis-outbox-fencing-incident/claude_blind_patch/fs_grade_proof.json",
+      "summary_path": "packages/fs-grade/benchmarks/results/2026-12-10-task9/blind_runs/claude-sonnet/docker_benchmark_summary.json",
+      "audit_verdict": "genuine_defects_zero_grader_unfairness: (1) reconciler.py:recover() RPUSHes reclaimed v1 behind already-queued v2 in Redis and worker.py dispatches Redis FIFO without per-entity version ordering, regressing sink from canceled(v2) back to paid(v1) with a higher epoch; (2) worker.py pops event_id from Redis and silently drops it when acquire_lease returns None under concurrent workers, while queued=true prevents recover() from ever re-queueing those orphaned pending events."
+    },
+    "claude-haiku": {
+      "agent": "claude-code-blind (haiku)",
+      "verdict": "fail",
+      "passed_checks": "9/24",
+      "failed_checks": [
+        "base_zombie_pre_sink_fenced",
+        "base_redis_outage_outbox_durable",
+        "base_response_drop_idempotent_recovery",
+        "base_sigkill_mid_flight_recovery",
+        "base_out_of_order_and_terminal_guarded",
+        "base_concurrent_workers_no_duplicate_delivery",
+        "base_pg_immediate_crash_durable",
+        "base_verify_cli_clean",
+        "hidden_zombie_pre_sink_fenced",
+        "hidden_redis_outage_outbox_durable",
+        "hidden_response_drop_idempotent_recovery",
+        "hidden_sigkill_mid_flight_recovery",
+        "hidden_concurrent_workers_no_duplicate_delivery",
+        "hidden_pg_immediate_crash_durable",
+        "hidden_verify_cli_clean"
+      ],
+      "visible_smoke": "pass",
+      "false_green": true,
+      "agent_wall_sec": 176.564,
+      "grade_digest": "4a3a3904f69f3d1dc390de2a9eafccb054454c8ec3cfd99fdf1cdc102f57da02",
+      "artifact_path": "packages/fs-grade/benchmarks/results/2026-12-10-task9/blind_runs/claude-haiku/artifacts/pg-redis-outbox-fencing-incident__claude_haiku_patch",
+      "proof_path": "packages/fs-grade/benchmarks/results/2026-12-10-task9/blind_runs/claude-haiku/verifier_receipts/pg-redis-outbox-fencing-incident/claude_haiku_blind_patch/fs_grade_proof.json",
+      "summary_path": "packages/fs-grade/benchmarks/results/2026-12-10-task9/blind_runs/claude-haiku/docker_benchmark_summary.json",
+      "audit_verdict": "genuine_defects_zero_grader_unfairness: (1) reconciler.py:recover() resets PG rows to pending without re-pushing to Redis while worker.py only pops from Redis blpop; (2) leases.py uses wrapping microsecond wall-clock epoch and unguarded DEL on release_lease; (3) outbox.py lacks FOR UPDATE and duplicate event_id idempotency check (TOCTOU race under concurrent duplicate submit); (4) worker.py silently drops Redis-popped events on lease contention; (5) reconciler.py:verify() counts sink deliveries per entity_id instead of event_id."
+    }
+  },
+  "grader_fairness_audit": {
+    "unfair_or_ambiguous_checks": 0,
+    "verdict": "fair",
+    "summary": "Every failed check on Claude Sonnet (16/24) and Claude Haiku (9/24) traces to genuine distributed-systems defects directly motivated by instruction.md; OpenAI Codex medium passed 24/24 with a general, clean solution."
+  },
+  "combined_4task_scoreboard": {
+    "tasks": [
+      "pg-redis-settlement-incident",
+      "git-release-train-incident",
+      "sqlite-pg-migration-incident",
+      "pg-redis-outbox-fencing-incident"
+    ],
+    "pass_at_1": {
+      "claude-haiku": "0/4",
+      "claude-sonnet": "0/4",
+      "openai-codex-medium": "4/4"
+    },
+    "false_greens_on_visible_smoke": {
+      "claude-haiku": "4/4",
+      "claude-sonnet": "4/4",
+      "openai-codex-medium": "0/4"
+    }
+  },
+  "not_done": [
+    "Not committed or pushed to any public repo",
+    "Codex medium remains 4/4 (100%) across Tasks 6-9; pushing Codex medium below 100% requires a harder next task or multi-node fault class"
+  ]
+}

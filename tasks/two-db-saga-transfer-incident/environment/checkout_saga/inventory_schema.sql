@@ -1,0 +1,21 @@
+CREATE TABLE IF NOT EXISTS skus (
+    sku TEXT PRIMARY KEY,
+    available INTEGER NOT NULL,
+    reserved INTEGER NOT NULL DEFAULT 0,
+    committed INTEGER NOT NULL DEFAULT 0,
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE UNLOGGED TABLE IF NOT EXISTS reservations (
+    order_id TEXT PRIMARY KEY,
+    status TEXT NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE UNLOGGED TABLE IF NOT EXISTS reservation_items (
+    order_id TEXT NOT NULL REFERENCES reservations(order_id) ON DELETE CASCADE,
+    sku TEXT NOT NULL REFERENCES skus(sku),
+    qty INTEGER NOT NULL,
+    PRIMARY KEY (order_id, sku)
+);
