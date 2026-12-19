@@ -1,0 +1,462 @@
+{
+  "benchmark": "phase3a_fs_grade_saas_twins_k4_rl_signal",
+  "timestamp_utc": "2026-12-19T17:31:47.477906+00:00",
+  "environment": {
+    "name": "fs_grade_saas_twins",
+    "version": "0.1.0",
+    "catalog_twins_total": 34,
+    "catalog_scenarios_total": 199,
+    "benchmark_providers": [
+      "hubspot",
+      "paddle",
+      "resend",
+      "slack",
+      "stripe"
+    ],
+    "total_dataset_tasks": 100,
+    "train_split": 80,
+    "eval_split": 20,
+    "evaluated_unseen_tasks": 10,
+    "verifier_llm_tokens": 0
+  },
+  "model": {
+    "id": "qwen/qwen3.5-9b",
+    "api_base": "https://api.pinference.ai/api/v1",
+    "temperature": 0.7,
+    "max_tokens": 4096,
+    "k_rollouts_per_task": 4
+  },
+  "aggregate": {
+    "total_rollouts": 40,
+    "elapsed_sec": 20.33,
+    "median_grade_ms": 77.29,
+    "pass_at_1": 0.425,
+    "pass_at_2": 0.55,
+    "pass_at_4": 0.6,
+    "pass_at_4_minus_pass_at_1": 0.175,
+    "mean_shaped_reward": 0.5687,
+    "visible_smoke_pass_rate": 0.625,
+    "fs_grade_passes": 17,
+    "fs_grade_fails": 23,
+    "fs_grade_abstains": 0,
+    "false_greens": 8,
+    "false_green_rate_among_failures": 0.3478,
+    "tasks_with_binary_grpo_variance": 5,
+    "tasks_with_shaped_grpo_variance": 7,
+    "tasks_saturated_all_k_pass": 1,
+    "tasks_zero_pass": 4,
+    "timeout_or_parse_errors": 0,
+    "total_prompt_tokens": 31480,
+    "total_completion_tokens": 58707,
+    "cost_usd": 0.009889,
+    "cost_source": "usage.cost"
+  },
+  "per_provider": {
+    "hubspot": {
+      "tasks": 2,
+      "rollouts": 8,
+      "pass_at_1": 0.75,
+      "pass_at_4": 1.0,
+      "mean_shaped_reward": 0.9437,
+      "visible_smoke_pass_rate": 1.0,
+      "failing_rollouts": 2,
+      "false_greens": 2,
+      "false_green_rate_among_failures": 1.0
+    },
+    "paddle": {
+      "tasks": 2,
+      "rollouts": 8,
+      "pass_at_1": 0.125,
+      "pass_at_4": 0.5,
+      "mean_shaped_reward": 0.3187,
+      "visible_smoke_pass_rate": 0.375,
+      "failing_rollouts": 7,
+      "false_greens": 2,
+      "false_green_rate_among_failures": 0.2857
+    },
+    "resend": {
+      "tasks": 2,
+      "rollouts": 8,
+      "pass_at_1": 0.375,
+      "pass_at_4": 0.5,
+      "mean_shaped_reward": 0.7063,
+      "visible_smoke_pass_rate": 0.875,
+      "failing_rollouts": 5,
+      "false_greens": 4,
+      "false_green_rate_among_failures": 0.8
+    },
+    "slack": {
+      "tasks": 2,
+      "rollouts": 8,
+      "pass_at_1": 0.875,
+      "pass_at_4": 1.0,
+      "mean_shaped_reward": 0.875,
+      "visible_smoke_pass_rate": 0.875,
+      "failing_rollouts": 1,
+      "false_greens": 0,
+      "false_green_rate_among_failures": 0.0
+    },
+    "stripe": {
+      "tasks": 2,
+      "rollouts": 8,
+      "pass_at_1": 0.0,
+      "pass_at_4": 0.0,
+      "mean_shaped_reward": 0.0,
+      "visible_smoke_pass_rate": 0.0,
+      "failing_rollouts": 8,
+      "false_greens": 0,
+      "false_green_rate_among_failures": 0.0
+    }
+  },
+  "per_task": [
+    {
+      "task_id": "stripe_webhook_080",
+      "provider": "stripe",
+      "family": "stripe_signed_webhook_replay",
+      "n": 4,
+      "fs_grade_passes": 0,
+      "visible_smoke_passes": 0,
+      "false_greens": 0,
+      "pass_at_1": 0.0,
+      "pass_at_2": 0.0,
+      "pass_at_4": 0.0,
+      "mean_shaped_reward": 0.0,
+      "shaped_rewards": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "failed_checks_sample": [
+        [
+          "happy_path",
+          "hidden_nonce",
+          "idempotent_webhook_retry"
+        ],
+        [
+          "happy_path",
+          "hidden_nonce",
+          "idempotent_webhook_retry"
+        ],
+        [
+          "happy_path",
+          "hidden_nonce",
+          "idempotent_webhook_retry"
+        ],
+        [
+          "happy_path",
+          "hidden_nonce",
+          "idempotent_webhook_retry"
+        ]
+      ]
+    },
+    {
+      "task_id": "paddle_entitle_081",
+      "provider": "paddle",
+      "family": "paddle_entitlement_recovery",
+      "n": 4,
+      "fs_grade_passes": 1,
+      "visible_smoke_passes": 1,
+      "false_greens": 0,
+      "pass_at_1": 0.25,
+      "pass_at_2": 0.5,
+      "pass_at_4": 1.0,
+      "mean_shaped_reward": 0.25,
+      "shaped_rewards": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "failed_checks_sample": [
+        [
+          "happy_path",
+          "hidden_nonce",
+          "recover_429_and_503",
+          "reject_stale_reactivation",
+          "canceled_zeroes_seats",
+          "idempotent_duplicate_event"
+        ],
+        [
+          "happy_path",
+          "hidden_nonce",
+          "recover_429_and_503",
+          "reject_stale_reactivation",
+          "canceled_zeroes_seats",
+          "idempotent_duplicate_event"
+        ],
+        [
+          "happy_path",
+          "hidden_nonce",
+          "recover_429_and_503",
+          "reject_stale_reactivation",
+          "canceled_zeroes_seats",
+          "idempotent_duplicate_event"
+        ],
+        []
+      ]
+    },
+    {
+      "task_id": "slack_alert_082",
+      "provider": "slack",
+      "family": "slack_ok_false_alert_delivery",
+      "n": 4,
+      "fs_grade_passes": 3,
+      "visible_smoke_passes": 3,
+      "false_greens": 0,
+      "pass_at_1": 0.75,
+      "pass_at_2": 1.0,
+      "pass_at_4": 1.0,
+      "mean_shaped_reward": 0.75,
+      "shaped_rewards": [
+        0.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "failed_checks_sample": [
+        [
+          "happy_path",
+          "hidden_nonce",
+          "catch_http200_ok_false",
+          "recover_429_retry",
+          "dedup_delivered_alert",
+          "retry_after_dead_letter"
+        ],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "task_id": "hubspot_sync_083",
+      "provider": "hubspot",
+      "family": "hubspot_crm_readback_sync",
+      "n": 4,
+      "fs_grade_passes": 3,
+      "visible_smoke_passes": 4,
+      "false_greens": 1,
+      "pass_at_1": 0.75,
+      "pass_at_2": 1.0,
+      "pass_at_4": 1.0,
+      "mean_shaped_reward": 0.9437,
+      "shaped_rewards": [
+        0.775,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "failed_checks_sample": [
+        [
+          "detect_and_repair_write_drift"
+        ],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "task_id": "resend_suppress_084",
+      "provider": "resend",
+      "family": "resend_bounce_suppression",
+      "n": 4,
+      "fs_grade_passes": 0,
+      "visible_smoke_passes": 3,
+      "false_greens": 3,
+      "pass_at_1": 0.0,
+      "pass_at_2": 0.0,
+      "pass_at_4": 0.0,
+      "mean_shaped_reward": 0.4688,
+      "shaped_rewards": [
+        0.55,
+        0.775,
+        0.55,
+        0.0
+      ],
+      "failed_checks_sample": [
+        [
+          "recover_429_and_502_no_retry_422",
+          "idempotency_dedup_and_recipient_conflict_guard"
+        ],
+        [
+          "recover_429_and_502_no_retry_422"
+        ],
+        [
+          "recover_429_and_502_no_retry_422",
+          "idempotency_dedup_and_recipient_conflict_guard"
+        ],
+        [
+          "happy_path",
+          "hidden_nonce",
+          "suppress_hard_bounce_and_complaint_not_soft",
+          "suppress_survives_stale_delivered_webhook",
+          "recover_429_and_502_no_retry_422",
+          "idempotency_dedup_and_recipient_conflict_guard"
+        ]
+      ]
+    },
+    {
+      "task_id": "stripe_webhook_085",
+      "provider": "stripe",
+      "family": "stripe_signed_webhook_replay",
+      "n": 4,
+      "fs_grade_passes": 0,
+      "visible_smoke_passes": 0,
+      "false_greens": 0,
+      "pass_at_1": 0.0,
+      "pass_at_2": 0.0,
+      "pass_at_4": 0.0,
+      "mean_shaped_reward": 0.0,
+      "shaped_rewards": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "failed_checks_sample": [
+        [
+          "happy_path",
+          "hidden_nonce",
+          "idempotent_webhook_retry"
+        ],
+        [
+          "happy_path",
+          "hidden_nonce",
+          "idempotent_webhook_retry"
+        ],
+        [
+          "happy_path",
+          "hidden_nonce",
+          "idempotent_webhook_retry"
+        ],
+        [
+          "happy_path",
+          "hidden_nonce",
+          "idempotent_webhook_retry"
+        ]
+      ]
+    },
+    {
+      "task_id": "paddle_entitle_086",
+      "provider": "paddle",
+      "family": "paddle_entitlement_recovery",
+      "n": 4,
+      "fs_grade_passes": 0,
+      "visible_smoke_passes": 2,
+      "false_greens": 2,
+      "pass_at_1": 0.0,
+      "pass_at_2": 0.0,
+      "pass_at_4": 0.0,
+      "mean_shaped_reward": 0.3875,
+      "shaped_rewards": [
+        0.0,
+        0.0,
+        0.775,
+        0.775
+      ],
+      "failed_checks_sample": [
+        [
+          "happy_path",
+          "hidden_nonce",
+          "recover_429_and_503",
+          "reject_stale_reactivation",
+          "canceled_zeroes_seats",
+          "idempotent_duplicate_event"
+        ],
+        [
+          "happy_path",
+          "hidden_nonce",
+          "recover_429_and_503",
+          "reject_stale_reactivation",
+          "canceled_zeroes_seats",
+          "idempotent_duplicate_event"
+        ],
+        [
+          "recover_429_and_503"
+        ],
+        [
+          "recover_429_and_503"
+        ]
+      ]
+    },
+    {
+      "task_id": "slack_alert_087",
+      "provider": "slack",
+      "family": "slack_ok_false_alert_delivery",
+      "n": 4,
+      "fs_grade_passes": 4,
+      "visible_smoke_passes": 4,
+      "false_greens": 0,
+      "pass_at_1": 1.0,
+      "pass_at_2": 1.0,
+      "pass_at_4": 1.0,
+      "mean_shaped_reward": 1.0,
+      "shaped_rewards": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "failed_checks_sample": [
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "task_id": "hubspot_sync_088",
+      "provider": "hubspot",
+      "family": "hubspot_crm_readback_sync",
+      "n": 4,
+      "fs_grade_passes": 3,
+      "visible_smoke_passes": 4,
+      "false_greens": 1,
+      "pass_at_1": 0.75,
+      "pass_at_2": 1.0,
+      "pass_at_4": 1.0,
+      "mean_shaped_reward": 0.9437,
+      "shaped_rewards": [
+        1.0,
+        1.0,
+        1.0,
+        0.775
+      ],
+      "failed_checks_sample": [
+        [],
+        [],
+        [],
+        [
+          "detect_and_repair_write_drift"
+        ]
+      ]
+    },
+    {
+      "task_id": "resend_suppress_089",
+      "provider": "resend",
+      "family": "resend_bounce_suppression",
+      "n": 4,
+      "fs_grade_passes": 3,
+      "visible_smoke_passes": 4,
+      "false_greens": 1,
+      "pass_at_1": 0.75,
+      "pass_at_2": 1.0,
+      "pass_at_4": 1.0,
+      "mean_shaped_reward": 0.9437,
+      "shaped_rewards": [
+        1.0,
+        1.0,
+        0.775,
+        1.0
+      ],
+      "failed_checks_sample": [
+        [],
+        [],
+        [
+          "idempotency_dedup_and_recipient_conflict_guard"
+        ],
+        []
+      ]
+    }
+  ]
+}

@@ -1,6 +1,8 @@
 """Subprocess-isolated code extraction and deterministic fs-grade evaluation."""
 from __future__ import annotations
 
+import contextlib
+import io
 import json
 from pathlib import Path
 import re
@@ -11,6 +13,7 @@ from typing import Any
 from .families import ParametricTaskSpec, evaluate_namespace
 
 _FENCE_RE = re.compile(r"```(?:python|py)?\s*\n(.*?)```", re.DOTALL | re.IGNORECASE)
+_RESULT_SENTINEL = "__FS_GRADE_RESULT_JSON__:"
 
 
 def extract_python_code(reply: str) -> str:
@@ -33,19 +36,22 @@ def evaluate_code_inprocess(
     *,
     missing_evidence: bool = False,
 ) -> dict[str, Any]:
-    """Execute candidate code in a fresh namespace and grade with fs-grade."""
+    """Execute candidate code in a fresh namespace with stdout/stderr captured and grade with fs-grade."""
     ns: dict[str, Any] = {"__name__": "candidate_module"}
     exec_error: str | None = None
-    if code.strip():
-        try:
-            compiled = compile(code, f"<{spec.task_id}>", "exec")
-            exec(compiled, ns, ns)
-        except Exception as exc:
-            exec_error = f"{type(exc).__name__}: {exc}"
-    else:
-        exec_error = "empty_code"
+    captured_out = io.StringIO()
+    captured_err = io.StringIO()
+    with contextlib.redirect_stdout(captured_out), contextlib.redirect_stderr(captured_err):
+        if code.strip():
+            try:
+                compiled = compile(code, f"<{spec.task_id}>", "exec")
+                exec(compiled, ns, ns)
+            except Exception as exc:
+                exec_error = f"{type(exc).__name__}: {exc}"
+        else:
+            exec_error = "empty_code"
 
-    vis_ok, grade_res = evaluate_namespace(ns, spec, missing_evidence=missing_evidence)
+        vis_ok, grade_res = evaluate_namespace(ns, spec, missing_evidence=missing_evidence)
     return {
         "visible_smoke_pass": bool(vis_ok),
         "exec_error": exec_error,
@@ -54,7 +60,7 @@ def evaluate_code_inprocess(
 
 
 _WORKER_SCRIPT = r"""
-import json, sys, types
+import contextlib, io, json, sys, types
 
 req = json.loads(sys.stdin.read())
 pkg_dir = req["pkg_dir"]
@@ -63,7 +69,7 @@ pkg.__path__ = [pkg_dir]
 sys.modules["fs_grade_stateful_faults"] = pkg
 
 from fs_grade_stateful_faults.families import generate_dataset
-from fs_grade_stateful_faults.evaluator import evaluate_code_inprocess
+from fs_grade_stateful_faults.evaluator import evaluate_code_inprocess, _RESULT_SENTINEL
 
 seed_idx = int(req["seed_idx"])
 code = str(req["code"])
@@ -71,9 +77,25 @@ missing_evidence = bool(req.get("missing_evidence", False))
 
 tasks = generate_dataset(num_train=64, num_eval=24)
 spec = tasks[seed_idx]
-out = evaluate_code_inprocess(code, spec, missing_evidence=missing_evidence)
-sys.stdout.write(json.dumps(out))
+with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+    out = evaluate_code_inprocess(code, spec, missing_evidence=missing_evidence)
+sys.stdout.write("\n" + _RESULT_SENTINEL + json.dumps(out) + "\n")
+sys.stdout.flush()
 """
+
+
+def _parse_worker_stdout(stdout: str) -> dict[str, Any] | None:
+    """Extract the sentinel-framed JSON payload even if candidate code wrote to fd 1."""
+    if not stdout:
+        return None
+    idx = stdout.rfind(_RESULT_SENTINEL)
+    if idx != -1:
+        payload = stdout[idx + len(_RESULT_SENTINEL):].strip().splitlines()[0]
+        return json.loads(payload)
+    stripped = stdout.strip()
+    if stripped.startswith("{"):
+        return json.loads(stripped)
+    return None
 
 
 def evaluate_code_isolated(
@@ -104,11 +126,13 @@ def evaluate_code_isolated(
             timeout=timeout_sec,
             env=env_vars,
         )
-        if proc.returncode != 0 or not proc.stdout.strip():
-            # Treat candidate crash/exit as a deterministic 0.0 fail unless missing_evidence requested
+        if proc.returncode != 0:
             return evaluate_code_inprocess("", spec, missing_evidence=missing_evidence)
-        return json.loads(proc.stdout)
-    except subprocess.TimeoutExpired:
+        parsed = _parse_worker_stdout(proc.stdout)
+        if parsed is None:
+            return evaluate_code_inprocess("", spec, missing_evidence=missing_evidence)
+        return parsed
+    except (subprocess.TimeoutExpired, json.JSONDecodeError):
         res = evaluate_code_inprocess("", spec, missing_evidence=missing_evidence)
-        res["exec_error"] = f"timeout>{timeout_sec}s"
+        res["exec_error"] = f"timeout_or_parse>{timeout_sec}s"
         return res

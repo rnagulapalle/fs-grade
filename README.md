@@ -18,7 +18,9 @@ Part of [FetchSandbox](https://fetchsandbox.com) ([MCP setup](https://fetchsandb
   6. `tasks/binary-wal-mvcc-storage-incident/` — Binary WAL + SSTable + MVCC storage engine (torn tails, compaction `SIGKILL`, snapshot isolation, write-write conflict, cross-key & predicate serializability, bit-flip corruption verification).
   7. `tasks/raft-replicated-kv-incident/` — Multi-node Raft consensus KV store (asymmetric network partition proxy, minority stale-read rejection, Figure-8 commit safety, log compaction & snapshot catch-up, client dedup across snapshots, 34 `SIGKILL` injections).
 - `results/2026-12-09-hard-tier/`, `results/2026-12-18-hard-tier-7task/`, and `results/2026-12-18-phase2-ab-grpo/` — recorded qualification receipts, Harbor `0.28.0` oracle/nop results, audited 3-model blind `pass@1` summaries, open-weight `qwen/qwen4-35b-a3b` `k=4` RL-signal receipt, and controlled A/B GRPO training metrics.
-- `environments/fs_grade_stateful_faults/` — Prime Intellect `verifiers v1` certified stateful fault-injection environment (`88` tasks = `64` train `idx 0..63` + `24` unseen held-out eval `idx 64..87` across 4 stateful API-twin + SQLite fault families, `0` verifier LLM tokens, subprocess-isolated grading).
+- `environments/fs_grade_stateful_faults/` — Prime Intellect `verifiers v1` certified stateful fault-injection environment (`v0.1.2`, `88` tasks = `64` train `idx 0..63` + `24` unseen held-out eval `idx 64..87` across 4 stateful API-twin + SQLite fault families, `0` verifier LLM tokens, `stdout`/`stderr`-isolated subprocess grading).
+- `environments/fs_grade_saas_twins/` — **Public Prime Hub environment (`fetchsandbox/fs-grade-saas-twins@0.1.0`)** bridging FetchSandbox's 34-twin / 199-scenario SaaS catalog into `100` `qualify_contract`-certified `verifiers v1` tasks (`80` train / `20` unseen eval across Stripe, Paddle, Slack, HubSpot, and Resend, `0` verifier LLM tokens, `~65–77 ms` grading).
+- `results/2026-12-19-saas-twins-rl-signal/` — open-weight `qwen/qwen3.5-9b` `k=4` calibration receipt and manual rollout audit for `fs_grade_saas_twins`.
 - `experiments/phase2_ab_grpo/` — identical Arm A (`visible_smoke`) vs Arm B (`fs_grade`) GRPO configs (`arm_a_visible_smoke.toml`, `arm_b_fs_grade.toml`).
 
 ## Measured 7-task hard-tier results (December 9–14, 2026; audited December 18, 2026)
@@ -68,7 +70,20 @@ To isolate reward-function quality during RL post-training, we trained two ident
 | Paired Step 25 unseen task wins (`24/24`) | — | `3` wins | **`8` wins** (`13` ties) |
 
 - **Receipts:** [`results/2026-12-18-phase2-ab-grpo/phase2_ab_grpo_audited_summary.json`](results/2026-12-18-phase2-ab-grpo/phase2_ab_grpo_audited_summary.json), [`arm_a_metrics.json`](results/2026-12-18-phase2-ab-grpo/arm_a_metrics.json), [`arm_b_metrics.json`](results/2026-12-18-phase2-ab-grpo/arm_b_metrics.json).
-- **Explicit pilot caveats:** Single-seed, `25`-step `4B` LoRA run evaluated at `k=1` on `24` unseen tasks (Arm A briefly peaked at Step 20 `0.2667` vs Arm B `0.2583` before regressing to `0.2063` / `0/24` at Step 25); `<1%` of training rollouts hit `JSONDecodeError` when candidate code printed to `stdout`; `[checkpoint]` was not enabled so Step 25 adapters were not persisted for post-hoc `k=4` re-evaluation; Phase 2 used subprocess-isolated SQLite + stateful API-twin tasks (`~180ms` scoring) rather than multi-container Docker infrastructure.
+- **Explicit pilot caveats:** Single-seed, `25`-step `4B` LoRA run evaluated at `k=1` on `24` unseen tasks (Arm A briefly peaked at Step 20 `0.2667` vs Arm B `0.2583` before regressing to `0.2063` / `0/24` at Step 25); `<1%` of Phase 2 `v0.1.1` training rollouts hit `JSONDecodeError` when candidate code printed to `stdout` (fixed in `v0.1.2` via `contextlib.redirect_stdout`/`redirect_stderr` + sentinel framing); `[checkpoint]` was not enabled so Step 25 adapters were not persisted for post-hoc `k=4` re-evaluation; Phase 2 used subprocess-isolated SQLite + stateful API-twin tasks (`~180ms` scoring) rather than multi-container Docker infrastructure.
+
+## FetchSandbox SaaS-Twins `verifiers v1` Environment (December 19, 2026)
+
+`environments/fs_grade_saas_twins/` packages `100/100` `qualify_contract`-certified tasks (`80` train / `20` unseen held-out eval) grounded in FetchSandbox's 34-twin (`199`-scenario) SaaS catalog across **Stripe**, **Paddle**, **Slack**, **HubSpot**, and **Resend** — published publicly on Prime Intellect Environments Hub as **`fetchsandbox/fs-grade-saas-twins@0.1.0`** (`NEEDS_CONTAINER = False`, `0` verifier LLM tokens).
+
+- **Install from Prime Hub:**
+  ```bash
+  prime env install fetchsandbox/fs-grade-saas-twins@latest
+  ```
+- **Open-weight `pass@4` calibration (`qwen/qwen3.5-9b`, 10 unseen eval tasks × `k=4` = 40 rollouts, `$0.0099`, `77.29 ms` median grade, `0` abstains, `0` timeout/parse errors):**
+  - **Unbiased `pass@k`:** `pass@1 = 42.5%` -> `pass@2 = 55.0%` -> `pass@4 = 60.0%` (`+17.5 pp` headroom; `1/10` tasks saturated; `7/10` tasks with shaped GRPO variance, `5/10` with binary GRPO variance).
+  - **Visible-smoke false greens:** `visible_smoke = 62.5%` vs `fs_grade = 42.5%` (`8/23 = 34.8%` failing rollouts passed visible smoke — including `4/5` Resend failures and `2/2` HubSpot failures).
+  - **Inspectable receipts:** [`results/2026-12-19-saas-twins-rl-signal/saas_twins_k4_rl_signal_summary.json`](results/2026-12-19-saas-twins-rl-signal/saas_twins_k4_rl_signal_summary.json) and [`manual_rollout_audit.md`](results/2026-12-19-saas-twins-rl-signal/manual_rollout_audit.md).
 
 ## Reproduce locally
 
@@ -78,10 +93,11 @@ Run the `fs-grade` unit & interop tests:
 PYTHONPATH=. pytest -q tests/
 ```
 
-Run the `verifiers v1` Phase 2 environment scoring test (requires `verifiers>=0.5.0`):
+Run the `verifiers v1` Phase 2 (`v0.1.2`) and SaaS-twins (`100/100` `qualify_contract` + `verifiers v1`) scoring tests (requires `verifiers>=0.5.0`):
 
 ```bash
 PYTHONPATH=environments/fs_grade_stateful_faults python3 environments/fs_grade_stateful_faults/tests/test_verifiers_scoring.py
+PYTHONPATH=environments/fs_grade_saas_twins python3 environments/fs_grade_saas_twins/tests/test_qualify_and_verifiers.py
 ```
 
 Run an open-weight `pass@k` RL-signal benchmark against any OpenAI-compatible inference endpoint (for example Prime Intellect Inference, OpenRouter, Together, or vLLM) with Docker running locally:

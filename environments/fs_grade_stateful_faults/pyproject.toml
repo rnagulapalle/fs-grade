@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "fs-grade-stateful-faults"
-version = "0.1.1"
+version = "0.1.2"
 description = "Certified stateful API+DB fault-injection RLVR environment powered by fs-grade deterministic verification."
 readme = "README.md"
 requires-python = ">=3.12"

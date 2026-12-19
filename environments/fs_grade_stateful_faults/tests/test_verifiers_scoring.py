@@ -80,6 +80,20 @@ async def _run_all() -> None:
             assert not tr_syn.has_error
             assert tr_syn.rewards["primary_reward"].value == 0.0
 
+            # Noisy stdout/stderr + low-level os.write(1, ...) regression test (v0.1.2 fix)
+            noisy_code = (
+                spec.oracle_code
+                + "\nimport os as _os, sys as _sys\n"
+                + "print('DEBUG: running candidate patch')\n"
+                + "print('{\"fake\": \"json\"}', file=_sys.stderr)\n"
+                + "_os.write(1, b'raw-fd1-noise\\n')\n"
+            )
+            tr_noisy = _make_trace(t, f"```python\n{noisy_code}\n```")
+            await t.score(tr_noisy)
+            assert not tr_noisy.has_error
+            assert tr_noisy.rewards["primary_reward"].value == 1.0
+            assert tr_noisy.metrics["fs_grade_pass"] == 1.0
+
         traces = [
             _make_trace(tasks[i % len(tasks)], f"```python\n{specs[tasks[i % len(tasks)].data.seed_idx].oracle_code}\n```")
             for i in range(16)
