@@ -229,9 +229,9 @@
   },
   "schema_version": "fs-grade-rl-signal-report/0.1",
   "source_receipts": [
-    "/Users/raj/sandbox/packages/fs-grade/benchmarks/results/2026-12-18-qwen4-35b-t6t7t8-k4/docker_benchmark_summary.json",
-    "/Users/raj/sandbox/packages/fs-grade/benchmarks/results/2026-12-18-qwen4-35b-task9-k4/docker_benchmark_summary.json",
-    "/Users/raj/sandbox/packages/fs-grade/benchmarks/results/2026-12-18-qwen4-35b-t10t11t12-k4/docker_benchmark_summary.json"
+    "batch_1_tasks_6_7_8_k4 (2026-12-18)",
+    "batch_2_task_9_k4 (2026-12-18)",
+    "batch_3_tasks_10_11_12_k4 (2026-12-18)"
   ],
   "temperature": 0.7,
   "total_agent_cost_usd": 0.375835,

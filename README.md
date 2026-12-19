@@ -17,7 +17,9 @@ Part of [FetchSandbox](https://fetchsandbox.com) ([MCP setup](https://fetchsandb
   5. `tasks/two-db-saga-transfer-incident/` — Dual-PostgreSQL checkout saga coordinator (inventory + payments services, dropped responses, delayed cancellations, 9 `SIGKILL` injections, dual PG immediate crashes).
   6. `tasks/binary-wal-mvcc-storage-incident/` — Binary WAL + SSTable + MVCC storage engine (torn tails, compaction `SIGKILL`, snapshot isolation, write-write conflict, cross-key & predicate serializability, bit-flip corruption verification).
   7. `tasks/raft-replicated-kv-incident/` — Multi-node Raft consensus KV store (asymmetric network partition proxy, minority stale-read rejection, Figure-8 commit safety, log compaction & snapshot catch-up, client dedup across snapshots, 34 `SIGKILL` injections).
-- `results/2026-12-09-hard-tier/` and `results/2026-12-18-hard-tier-7task/` — recorded qualification receipts, Harbor `0.28.0` oracle/nop results, and audited 3-model blind pass@1 summaries.
+- `results/2026-12-09-hard-tier/`, `results/2026-12-18-hard-tier-7task/`, and `results/2026-12-18-phase2-ab-grpo/` — recorded qualification receipts, Harbor `0.28.0` oracle/nop results, audited 3-model blind `pass@1` summaries, open-weight `qwen/qwen4-35b-a3b` `k=4` RL-signal receipt, and controlled A/B GRPO training metrics.
+- `environments/fs_grade_stateful_faults/` — Prime Intellect `verifiers v1` certified stateful fault-injection environment (`88` tasks = `64` train `idx 0..63` + `24` unseen held-out eval `idx 64..87` across 4 stateful API-twin + SQLite fault families, `0` verifier LLM tokens, subprocess-isolated grading).
+- `experiments/phase2_ab_grpo/` — identical Arm A (`visible_smoke`) vs Arm B (`fs_grade`) GRPO configs (`arm_a_visible_smoke.toml`, `arm_b_fs_grade.toml`).
 
 ## Measured 7-task hard-tier results (December 9–14, 2026; audited December 18, 2026)
 
@@ -42,8 +44,31 @@ Inspectable consolidated receipt: [`results/2026-12-18-hard-tier-7task/hard_tier
 
 ### Scope limits (explicit)
 
-- Measured on `pass@1` across 7 local Docker lab tasks (December 9–14, 2026). These figures do **not** establish `pass@k` RL advantage variance, open-weight model performance, before/after RL training lift, or production customer codebase behavior.
-- Grader audits on Tasks 8 and 11 corrected unfair/underspecified verifier checks, re-certified those tasks, and re-graded the exact saved blind patches before reporting the scores above.
+- The 7-task table above measures `pass@1` across 7 local Docker lab tasks (December 9–14, 2026). Grader audits on Tasks 8 and 11 corrected unfair/underspecified verifier checks, re-certified those tasks, and re-graded the exact saved blind patches before reporting the scores above.
+
+## Measured open-weight `pass@k` RL signal (December 18, 2026)
+
+We ran `qwen/qwen4-35b-a3b` blind across all 7 hard-tier Docker tasks at `k=4` (`28` rollouts, total inference cost `$0.3758`, `0` verifier LLM tokens, `abstain = 0/28`):
+
+- **Unbiased `pass@k`:** `pass@1 = 10.7%` -> `pass@2 = 19.0%` -> `pass@4 = 28.6%` (`0/7` tasks saturated; `2/7` binary high-signal: Task 8 `pass@1=0.50 / pass@4=1.00 / Var=0.25`, Task 10 `pass@1=0.25 / pass@4=1.00 / Var=0.1875`; `7/7` non-zero check-fraction variance).
+- **Visible-smoke false greens:** `23/25` (`92.0%`) failing rollouts passed `check_visible.py` while failing hidden real-infra checks.
+- **Inspectable receipt:** [`results/2026-12-18-hard-tier-7task/qwen4_35b_hard7_k4_rl_signal.json`](results/2026-12-18-hard-tier-7task/qwen4_35b_hard7_k4_rl_signal.json).
+
+## Controlled A/B GRPO lift experiment (December 18–19, 2026)
+
+To isolate reward-function quality during RL post-training, we trained two identical `Qwen/Qwen3.5-4B` LoRA (`r=16, alpha=32`) GRPO runs (`25` steps, `batch_size=32`, `group_size=8`, `lr=2e-5`, `seq_len=8192`, `2× RTX_PRO_6000B_96GB`) on `environments/fs_grade_stateful_faults/` (`64` train tasks, `24` unseen held-out tasks, `88/88` qualified via `qualify_contract`, `0` verifier LLM tokens). Only `task.reward_mode` differed:
+
+| Metric | Base (`Step 0`) | Arm A: `visible_smoke` (`$7.19`) | Arm B: `fs_grade` (`$7.46`) |
+|---|---:|---:|---:|
+| Late train `fs_grade_pass` (`Steps 1–5 -> 21–25`) | — | `3.75% -> 3.75%` (`+0.00 pp`) | **`3.75% -> 11.25%`** (`3.0x`; Step 25 `25.0%`) |
+| Late train `false_green` (`Steps 1–5 -> 21–25`) | — | `37.50% -> 45.00%` (`+7.50 pp`) | `35.63% -> 42.50%` |
+| Held-out Step 25 `fs_grade_pass` (`24` unseen tasks) | `2.08%` avg | **`0.00%` (`0/24`)** | **`8.33%` (`2/24`, peak `12.5%` at Step 20)** |
+| Held-out Step 25 `fs_grade_shaped` | `0.1125` avg | `0.2063` | **`0.2896`** (`+162.3%` vs base, `+40.4%` vs Arm A) |
+| Held-out Step 25 hidden checks (`144` checks) | `26.04%` avg | `32.64%` | **`42.36%`** (`+9.72 pp` vs Arm A) |
+| Paired Step 25 unseen task wins (`24/24`) | — | `3` wins | **`8` wins** (`13` ties) |
+
+- **Receipts:** [`results/2026-12-18-phase2-ab-grpo/phase2_ab_grpo_audited_summary.json`](results/2026-12-18-phase2-ab-grpo/phase2_ab_grpo_audited_summary.json), [`arm_a_metrics.json`](results/2026-12-18-phase2-ab-grpo/arm_a_metrics.json), [`arm_b_metrics.json`](results/2026-12-18-phase2-ab-grpo/arm_b_metrics.json).
+- **Explicit pilot caveats:** Single-seed, `25`-step `4B` LoRA run evaluated at `k=1` on `24` unseen tasks (Arm A briefly peaked at Step 20 `0.2667` vs Arm B `0.2583` before regressing to `0.2063` / `0/24` at Step 25); `<1%` of training rollouts hit `JSONDecodeError` when candidate code printed to `stdout`; `[checkpoint]` was not enabled so Step 25 adapters were not persisted for post-hoc `k=4` re-evaluation; Phase 2 used subprocess-isolated SQLite + stateful API-twin tasks (`~180ms` scoring) rather than multi-container Docker infrastructure.
 
 ## Reproduce locally
 
@@ -51,6 +76,12 @@ Run the `fs-grade` unit & interop tests:
 
 ```bash
 PYTHONPATH=. pytest -q tests/
+```
+
+Run the `verifiers v1` Phase 2 environment scoring test (requires `verifiers>=0.5.0`):
+
+```bash
+PYTHONPATH=environments/fs_grade_stateful_faults python3 environments/fs_grade_stateful_faults/tests/test_verifiers_scoring.py
 ```
 
 Run an open-weight `pass@k` RL-signal benchmark against any OpenAI-compatible inference endpoint (for example Prime Intellect Inference, OpenRouter, Together, or vLLM) with Docker running locally:
@@ -61,11 +92,11 @@ PYTHONPATH=. python3 benchmarks/run_docker_agent_benchmark.py \
   --agent openai-compat \
   --base-url https://api.pinference.ai/api/v1 \
   --api-key-env PRIME_API_KEY \
-  --model qwen/qwen3-coder-480b-a35b-instruct \
-  --k 8 \
+  --model qwen/qwen4-35b-a3b \
+  --k 4 \
   --skip-controls \
   --export-trajectories \
-  --results-dir results/pass-at-8-qwen
+  --results-dir results/pass-at-4-qwen
 ```
 
 ## License

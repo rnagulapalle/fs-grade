@@ -1,0 +1,16 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "fs-grade-stateful-faults"
+version = "0.1.1"
+description = "Certified stateful API+DB fault-injection RLVR environment powered by fs-grade deterministic verification."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "verifiers>=0.5.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["fs_grade_stateful_faults", "fs_grade"]

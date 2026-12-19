@@ -1,0 +1,67 @@
+# Phase 2 Controlled A/B GRPO Experiment — Arm A (Control: Visible Smoke Reward)
+# Identical base model, LoRA, batch, group size, train split (idx 0..63), and held-out eval split (idx 64..87)
+# as Arm B; ONLY `task.reward_mode` differs ("visible_smoke" vs "fs_grade").
+# Both arms log `visible_smoke_pass`, `fs_grade_pass`, `fs_grade_shaped`, `false_green`, `abstained`.
+
+mode = "rl"
+max_steps = 25
+seq_len = 8192
+
+[deployment]
+type = "single_node"
+num_train_gpus = 1
+num_infer_gpus = 1
+
+[model]
+name = "Qwen/Qwen3.5-4B"
+
+[trainer.optim]
+type = "adamw"
+lr = 2e-5
+
+[trainer.model.lora]
+rank = 16
+alpha = 32
+
+[inference.vllm]
+max_model_len = 8192
+enable_prefix_caching = true
+mamba_cache_dtype = "float32"
+tool_call_parser = "qwen3_coder"
+reasoning_parser = "qwen3"
+compilation_config = { max_prefill_cudagraph_capture_tokens = 4096 }
+
+[inference.vllm.limit_mm_per_prompt]
+image = 0
+video = 0
+
+[orchestrator]
+batch_size = 32
+max_staleness = 4
+
+[orchestrator.train]
+group_size = 8
+
+[orchestrator.train.algo]
+type = "grpo"
+
+[[orchestrator.train.source]]
+name = "stateful-faults-train-smoke"
+select.shuffle = true
+env.taskset.id = "fetchsandbox/fs-grade-stateful-faults"
+env.taskset.split = "train"
+env.taskset.task.reward_mode = "visible_smoke"
+env.agent.harness.id = "null"
+env.agent.runtime.type = "subprocess"
+
+[orchestrator.eval]
+interval = 5
+
+[[orchestrator.eval.source]]
+name = "stateful-faults-heldout-eval"
+group_size = 1
+env.taskset.id = "fetchsandbox/fs-grade-stateful-faults"
+env.taskset.split = "eval"
+env.taskset.task.reward_mode = "fs_grade"
+env.agent.harness.id = "null"
+env.agent.runtime.type = "subprocess"
