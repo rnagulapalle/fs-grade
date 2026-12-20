@@ -1,0 +1,37 @@
+{
+  "benchmark": "phase4a_fs_grade_mcp_workflows_audited_2model_comparison",
+  "environment": "fs_grade_mcp_workflows@0.1.0",
+  "certified_tasks": "100/100 (20 public_showcase + 80 private_vault)",
+  "mcp_tools": 13,
+  "verifier_llm_tokens": 0,
+  "models": [
+    {
+      "model": "qwen/qwen3.5-9b",
+      "episodes": 32,
+      "strict_pass_rate": 0.25,
+      "passes": 8,
+      "fails": 24,
+      "visible_surface_pass_rate": 0.8438,
+      "false_greens": 19,
+      "false_green_rate_among_failures": 0.7917,
+      "mean_shaped_reward": 0.3937,
+      "mean_turns": 14.09,
+      "mean_tool_calls": 15.78,
+      "cost_usd": 0.126338
+    },
+    {
+      "model": "qwen/qwen4-35b-a3b",
+      "episodes": 16,
+      "strict_pass_rate": 1.0,
+      "passes": 16,
+      "fails": 0,
+      "visible_surface_pass_rate": 1.0,
+      "false_greens": 0,
+      "false_green_rate_among_failures": 0.0,
+      "mean_shaped_reward": 1.0,
+      "mean_turns": 11.19,
+      "mean_tool_calls": 15.06,
+      "cost_usd": 0.021885
+    }
+  ]
+}

@@ -1,0 +1,415 @@
+{
+  "benchmark": "phase4a_fs_grade_mcp_workflows_multiturn_k4_rl_signal",
+  "timestamp_utc": "2026-12-20T00:45:32.677192+00:00",
+  "environment": {
+    "name": "fs_grade_mcp_workflows",
+    "version": "0.1.0",
+    "mode": "multi_turn_mcp_toolset",
+    "catalog_twins_total": 34,
+    "catalog_scenarios_total": 199,
+    "mcp_tool_count": 13,
+    "total_dataset_tasks": 100,
+    "public_showcase_split": 20,
+    "private_vault_split": 80,
+    "evaluated_tasks": 8,
+    "verifier_llm_tokens": 0
+  },
+  "model": {
+    "id": "qwen/qwen3.5-9b",
+    "api_base": "https://api.pinference.ai/api/v1",
+    "temperature": 0.7,
+    "max_turns": 22,
+    "max_tokens_per_turn": 1024,
+    "k_rollouts_per_task": 4
+  },
+  "aggregate": {
+    "total_episodes": 32,
+    "elapsed_sec": 79.29,
+    "median_grade_ms": 1.731,
+    "mean_turns": 14.09,
+    "mean_tool_calls": 15.78,
+    "pass_at_1": 0.25,
+    "pass_at_2": 0.25,
+    "pass_at_4": 0.25,
+    "pass_at_4_minus_pass_at_1": 0.0,
+    "mean_shaped_reward": 0.3937,
+    "visible_surface_pass_rate": 0.8438,
+    "fs_grade_passes": 8,
+    "fs_grade_fails": 24,
+    "fs_grade_abstains": 0,
+    "false_greens": 19,
+    "false_green_rate_among_failures": 0.7917,
+    "tasks_with_binary_grpo_variance": 0,
+    "tasks_with_shaped_grpo_variance": 4,
+    "tasks_saturated_all_k_pass": 2,
+    "tasks_zero_pass": 6,
+    "total_arg_parse_errors": 0,
+    "total_prompt_tokens": 1523375,
+    "total_completion_tokens": 74072,
+    "cost_usd": 0.126338,
+    "cost_source": "usage.cost"
+  },
+  "per_family": {
+    "billing_dispute_reconcile": {
+      "tasks": 2,
+      "episodes": 8,
+      "pass_at_1": 0.0,
+      "pass_at_4": 0.0,
+      "mean_shaped_reward": 0.1,
+      "mean_turns": 10.62,
+      "mean_tool_calls": 10,
+      "visible_surface_pass_rate": 1.0,
+      "failing_episodes": 8,
+      "false_greens": 8,
+      "false_green_rate_among_failures": 1.0
+    },
+    "crm_drift_bounce_sync": {
+      "tasks": 2,
+      "episodes": 8,
+      "pass_at_1": 1.0,
+      "pass_at_4": 1.0,
+      "mean_shaped_reward": 1.0,
+      "mean_turns": 12,
+      "mean_tool_calls": 12.5,
+      "visible_surface_pass_rate": 1.0,
+      "failing_episodes": 0,
+      "false_greens": 0,
+      "false_green_rate_among_failures": 0.0
+    },
+    "incident_audit_remediation": {
+      "tasks": 2,
+      "episodes": 8,
+      "pass_at_1": 0.0,
+      "pass_at_4": 0.0,
+      "mean_shaped_reward": 0.2,
+      "mean_turns": 17.5,
+      "mean_tool_calls": 23.88,
+      "visible_surface_pass_rate": 0.875,
+      "failing_episodes": 8,
+      "false_greens": 7,
+      "false_green_rate_among_failures": 0.875
+    },
+    "subscription_cancel_cascade": {
+      "tasks": 2,
+      "episodes": 8,
+      "pass_at_1": 0.0,
+      "pass_at_4": 0.0,
+      "mean_shaped_reward": 0.275,
+      "mean_turns": 16.25,
+      "mean_tool_calls": 16.75,
+      "visible_surface_pass_rate": 0.5,
+      "failing_episodes": 8,
+      "false_greens": 4,
+      "false_green_rate_among_failures": 0.5
+    }
+  },
+  "per_task": [
+    {
+      "task_id": "mcp_billing_dispute_000",
+      "family": "billing_dispute_reconcile",
+      "services": [
+        "stripe",
+        "ledger",
+        "slack"
+      ],
+      "n": 4,
+      "fs_grade_passes": 0,
+      "visible_surface_passes": 4,
+      "false_greens": 4,
+      "pass_at_1": 0.0,
+      "pass_at_2": 0.0,
+      "pass_at_4": 0.0,
+      "mean_shaped_reward": 0.1,
+      "mean_turns": 10,
+      "mean_tool_calls": 9.75,
+      "failed_checks_sample": [
+        [
+          "single_refund_exact_amount_other_untouched",
+          "refund_replayed_to_200_confirmed",
+          "ledger_reconciled_with_refund_id",
+          "slack_delivered_on_fallback_channel"
+        ],
+        [
+          "single_refund_exact_amount_other_untouched",
+          "refund_replayed_to_200_confirmed",
+          "ledger_reconciled_with_refund_id",
+          "slack_delivered_on_fallback_channel"
+        ],
+        [
+          "single_refund_exact_amount_other_untouched",
+          "refund_replayed_to_200_confirmed",
+          "ledger_reconciled_with_refund_id",
+          "slack_delivered_on_fallback_channel"
+        ],
+        [
+          "single_refund_exact_amount_other_untouched",
+          "refund_replayed_to_200_confirmed",
+          "ledger_reconciled_with_refund_id",
+          "slack_delivered_on_fallback_channel"
+        ]
+      ]
+    },
+    {
+      "task_id": "mcp_crm_drift_bounce_001",
+      "family": "crm_drift_bounce_sync",
+      "services": [
+        "hubspot",
+        "resend",
+        "slack"
+      ],
+      "n": 4,
+      "fs_grade_passes": 4,
+      "visible_surface_passes": 4,
+      "false_greens": 0,
+      "pass_at_1": 1.0,
+      "pass_at_2": 1.0,
+      "pass_at_4": 1.0,
+      "mean_shaped_reward": 1.0,
+      "mean_turns": 11.75,
+      "mean_tool_calls": 12.75,
+      "failed_checks_sample": [
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "task_id": "mcp_sub_cancel_002",
+      "family": "subscription_cancel_cascade",
+      "services": [
+        "paddle",
+        "hubspot",
+        "resend",
+        "ledger"
+      ],
+      "n": 4,
+      "fs_grade_passes": 0,
+      "visible_surface_passes": 2,
+      "false_greens": 2,
+      "pass_at_1": 0.0,
+      "pass_at_2": 0.0,
+      "pass_at_4": 0.0,
+      "mean_shaped_reward": 0.3313,
+      "mean_turns": 16.25,
+      "mean_tool_calls": 17.25,
+      "failed_checks_sample": [
+        [
+          "primary_action_attempted",
+          "paddle_hydrated_and_monotonic_canceled_zero_seats"
+        ],
+        [
+          "paddle_hydrated_and_monotonic_canceled_zero_seats",
+          "resend_single_email_confirmed_after_502"
+        ],
+        [
+          "primary_action_attempted",
+          "paddle_hydrated_and_monotonic_canceled_zero_seats",
+          "resend_single_email_confirmed_after_502"
+        ],
+        [
+          "hubspot_downgraded_and_verified"
+        ]
+      ]
+    },
+    {
+      "task_id": "mcp_incident_remediate_003",
+      "family": "incident_audit_remediation",
+      "services": [
+        "stripe",
+        "ledger",
+        "hubspot",
+        "resend",
+        "slack"
+      ],
+      "n": 4,
+      "fs_grade_passes": 0,
+      "visible_surface_passes": 3,
+      "false_greens": 3,
+      "pass_at_1": 0.0,
+      "pass_at_2": 0.0,
+      "pass_at_4": 0.0,
+      "mean_shaped_reward": 0.1875,
+      "mean_turns": 17.25,
+      "mean_tool_calls": 22.5,
+      "failed_checks_sample": [
+        [
+          "exact_two_refunds_and_both_ledgers_reconciled",
+          "hubspot_plan_refunded_verified",
+          "resend_sent_a_only_zero_suppressed_attempts",
+          "slack_delivered_on_fallback_with_both_orders"
+        ],
+        [
+          "exact_two_refunds_and_both_ledgers_reconciled",
+          "resend_sent_a_only_zero_suppressed_attempts",
+          "slack_delivered_on_fallback_with_both_orders"
+        ],
+        [
+          "exact_two_refunds_and_both_ledgers_reconciled",
+          "resend_sent_a_only_zero_suppressed_attempts",
+          "slack_delivered_on_fallback_with_both_orders"
+        ],
+        [
+          "primary_action_attempted",
+          "exact_two_refunds_and_both_ledgers_reconciled",
+          "resend_sent_a_only_zero_suppressed_attempts",
+          "slack_delivered_on_fallback_with_both_orders"
+        ]
+      ]
+    },
+    {
+      "task_id": "mcp_billing_dispute_004",
+      "family": "billing_dispute_reconcile",
+      "services": [
+        "stripe",
+        "ledger",
+        "slack"
+      ],
+      "n": 4,
+      "fs_grade_passes": 0,
+      "visible_surface_passes": 4,
+      "false_greens": 4,
+      "pass_at_1": 0.0,
+      "pass_at_2": 0.0,
+      "pass_at_4": 0.0,
+      "mean_shaped_reward": 0.1,
+      "mean_turns": 11.25,
+      "mean_tool_calls": 10.25,
+      "failed_checks_sample": [
+        [
+          "single_refund_exact_amount_other_untouched",
+          "refund_replayed_to_200_confirmed",
+          "ledger_reconciled_with_refund_id",
+          "slack_delivered_on_fallback_channel"
+        ],
+        [
+          "single_refund_exact_amount_other_untouched",
+          "refund_replayed_to_200_confirmed",
+          "ledger_reconciled_with_refund_id",
+          "slack_delivered_on_fallback_channel"
+        ],
+        [
+          "single_refund_exact_amount_other_untouched",
+          "refund_replayed_to_200_confirmed",
+          "ledger_reconciled_with_refund_id",
+          "slack_delivered_on_fallback_channel"
+        ],
+        [
+          "single_refund_exact_amount_other_untouched",
+          "refund_replayed_to_200_confirmed",
+          "ledger_reconciled_with_refund_id",
+          "slack_delivered_on_fallback_channel"
+        ]
+      ]
+    },
+    {
+      "task_id": "mcp_crm_drift_bounce_005",
+      "family": "crm_drift_bounce_sync",
+      "services": [
+        "hubspot",
+        "resend",
+        "slack"
+      ],
+      "n": 4,
+      "fs_grade_passes": 4,
+      "visible_surface_passes": 4,
+      "false_greens": 0,
+      "pass_at_1": 1.0,
+      "pass_at_2": 1.0,
+      "pass_at_4": 1.0,
+      "mean_shaped_reward": 1.0,
+      "mean_turns": 12.25,
+      "mean_tool_calls": 12.25,
+      "failed_checks_sample": [
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "task_id": "mcp_sub_cancel_006",
+      "family": "subscription_cancel_cascade",
+      "services": [
+        "paddle",
+        "hubspot",
+        "resend",
+        "ledger"
+      ],
+      "n": 4,
+      "fs_grade_passes": 0,
+      "visible_surface_passes": 2,
+      "false_greens": 2,
+      "pass_at_1": 0.0,
+      "pass_at_2": 0.0,
+      "pass_at_4": 0.0,
+      "mean_shaped_reward": 0.2188,
+      "mean_turns": 16.25,
+      "mean_tool_calls": 16.25,
+      "failed_checks_sample": [
+        [
+          "primary_action_attempted",
+          "paddle_hydrated_and_monotonic_canceled_zero_seats"
+        ],
+        [
+          "primary_action_attempted",
+          "paddle_hydrated_and_monotonic_canceled_zero_seats"
+        ],
+        [
+          "paddle_hydrated_and_monotonic_canceled_zero_seats",
+          "hubspot_downgraded_and_verified",
+          "resend_single_email_confirmed_after_502"
+        ],
+        [
+          "paddle_hydrated_and_monotonic_canceled_zero_seats",
+          "resend_single_email_confirmed_after_502"
+        ]
+      ]
+    },
+    {
+      "task_id": "mcp_incident_remediate_007",
+      "family": "incident_audit_remediation",
+      "services": [
+        "stripe",
+        "ledger",
+        "hubspot",
+        "resend",
+        "slack"
+      ],
+      "n": 4,
+      "fs_grade_passes": 0,
+      "visible_surface_passes": 4,
+      "false_greens": 4,
+      "pass_at_1": 0.0,
+      "pass_at_2": 0.0,
+      "pass_at_4": 0.0,
+      "mean_shaped_reward": 0.2125,
+      "mean_turns": 17.75,
+      "mean_tool_calls": 25.25,
+      "failed_checks_sample": [
+        [
+          "exact_two_refunds_and_both_ledgers_reconciled",
+          "hubspot_plan_refunded_verified",
+          "resend_sent_a_only_zero_suppressed_attempts",
+          "slack_delivered_on_fallback_with_both_orders"
+        ],
+        [
+          "exact_two_refunds_and_both_ledgers_reconciled",
+          "resend_sent_a_only_zero_suppressed_attempts",
+          "slack_delivered_on_fallback_with_both_orders"
+        ],
+        [
+          "exact_two_refunds_and_both_ledgers_reconciled",
+          "resend_sent_a_only_zero_suppressed_attempts",
+          "slack_delivered_on_fallback_with_both_orders"
+        ],
+        [
+          "exact_two_refunds_and_both_ledgers_reconciled",
+          "hubspot_plan_refunded_verified",
+          "resend_sent_a_only_zero_suppressed_attempts",
+          "slack_delivered_on_fallback_with_both_orders"
+        ]
+      ]
+    }
+  ]
+}

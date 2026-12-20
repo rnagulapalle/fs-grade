@@ -1,0 +1,1235 @@
+{
+  "schema_version": "fetchsandbox-saas-twins-catalog/0.1",
+  "source": "backend/configs/<provider>/{scenarios,workflows,brain}.yaml",
+  "twin_count": 34,
+  "total_scenarios": 199,
+  "flagship_rlvr_providers": [
+    "stripe",
+    "paddle",
+    "slack",
+    "hubspot",
+    "resend"
+  ],
+  "twins": {
+    "adyen-checkout": {
+      "provider": "adyen-checkout",
+      "has_brain": false,
+      "scenario_count": 3,
+      "workflow_count": 3,
+      "scenarios": [
+        "auth_failure",
+        "default",
+        "payment_refused"
+      ]
+    },
+    "circleci": {
+      "provider": "circleci",
+      "has_brain": false,
+      "scenario_count": 8,
+      "workflow_count": 19,
+      "scenarios": [
+        "auth_failure",
+        "context_permission_denied",
+        "default",
+        "pipeline_trigger_failure",
+        "policy_violation",
+        "project_not_found",
+        "rate_limited",
+        "workflow_job_stuck"
+      ]
+    },
+    "clerk": {
+      "provider": "clerk",
+      "has_brain": true,
+      "scenario_count": 7,
+      "workflow_count": 3,
+      "scenarios": [
+        "default",
+        "forged_jwt",
+        "insufficient_permissions",
+        "oauth_callback_mismatch",
+        "session_expired",
+        "signed_event_with_mutated_body",
+        "user_already_exists"
+      ]
+    },
+    "datadog": {
+      "provider": "datadog",
+      "has_brain": false,
+      "scenario_count": 6,
+      "workflow_count": 2,
+      "scenarios": [
+        "auth_failure",
+        "default",
+        "incident_not_found",
+        "monitor_invalid_query",
+        "permission_denied",
+        "rate_limited"
+      ]
+    },
+    "descope": {
+      "provider": "descope",
+      "has_brain": true,
+      "scenario_count": 4,
+      "workflow_count": 8,
+      "scenarios": [
+        "default",
+        "flaky_webhooks",
+        "slow_network",
+        "webhook_retries"
+      ]
+    },
+    "digitalocean": {
+      "provider": "digitalocean",
+      "has_brain": false,
+      "scenario_count": 6,
+      "workflow_count": 2,
+      "scenarios": [
+        "auth_failure",
+        "default",
+        "droplet_limit_exceeded",
+        "rate_limited",
+        "region_unavailable",
+        "resource_not_found"
+      ]
+    },
+    "elevenlabs": {
+      "provider": "elevenlabs",
+      "has_brain": false,
+      "scenario_count": 2,
+      "workflow_count": 3,
+      "scenarios": [
+        "default",
+        "rate_limited"
+      ]
+    },
+    "github": {
+      "provider": "github",
+      "has_brain": false,
+      "scenario_count": 7,
+      "workflow_count": 2,
+      "scenarios": [
+        "auth_failure",
+        "default",
+        "merge_conflict",
+        "rate_limited",
+        "read_only",
+        "repo_not_found",
+        "server_error"
+      ]
+    },
+    "gitlab": {
+      "provider": "gitlab",
+      "has_brain": false,
+      "scenario_count": 2,
+      "workflow_count": 2,
+      "scenarios": [
+        "auth_failure",
+        "default"
+      ]
+    },
+    "gmail": {
+      "provider": "gmail",
+      "has_brain": false,
+      "scenario_count": 4,
+      "workflow_count": 2,
+      "scenarios": [
+        "auth_failure",
+        "default",
+        "rate_limited",
+        "send_unavailable"
+      ]
+    },
+    "google-calendar": {
+      "provider": "google-calendar",
+      "has_brain": false,
+      "scenario_count": 4,
+      "workflow_count": 1,
+      "scenarios": [
+        "auth_failure",
+        "availability_unavailable",
+        "default",
+        "rate_limited"
+      ]
+    },
+    "google-drive": {
+      "provider": "google-drive",
+      "has_brain": false,
+      "scenario_count": 4,
+      "workflow_count": 1,
+      "scenarios": [
+        "auth_failure",
+        "default",
+        "metadata_update_unavailable",
+        "rate_limited"
+      ]
+    },
+    "google-sheets": {
+      "provider": "google-sheets",
+      "has_brain": false,
+      "scenario_count": 4,
+      "workflow_count": 1,
+      "scenarios": [
+        "auth_failure",
+        "default",
+        "rate_limited",
+        "write_unavailable"
+      ]
+    },
+    "hubspot": {
+      "provider": "hubspot",
+      "has_brain": true,
+      "scenario_count": 7,
+      "workflow_count": 4,
+      "scenarios": [
+        "default",
+        "duplicate_on_retry",
+        "rate_limited",
+        "scope_denied",
+        "token_expired",
+        "webhook_signature",
+        "write_not_verified"
+      ],
+      "scenario_specs": {
+        "default": {
+          "description": "Happy path. Contacts create, read back, and update normally. Natural-key uniqueness on `email` and the 401-name property registry are still enforced \u2014 those are resource config, not failure injection, so a duplicate create still 409s and an",
+          "auth_enabled": true,
+          "webhook_retry_count": null,
+          "webhook_signed": null,
+          "webhook_mutate_body_after_sign": null,
+          "overrides": []
+        },
+        "write_not_verified": {
+          "description": "Baseline for STATE.SOURCE_OF_TRUTH_DRIFT, the #1 harvested HubSpot failure class. No failure is injected and none is needed: the bug is that the caller trusts the write response instead of reading the record back. The reproduction is the wo",
+          "auth_enabled": true,
+          "webhook_retry_count": null,
+          "webhook_signed": null,
+          "webhook_mutate_body_after_sign": null,
+          "overrides": []
+        },
+        "duplicate_on_retry": {
+          "description": "IDEMPOTENCY.NATURAL_KEY_DUPLICATE. Re-creating a contact whose email already exists returns 409 CONFLICT with \"Contact already exists. Existing ID: {id}\". Driven by `resources.contacts.unique_by` in sandbox_config.yaml (always on), so no ov",
+          "auth_enabled": true,
+          "webhook_retry_count": null,
+          "webhook_signed": null,
+          "webhook_mutate_body_after_sign": null,
+          "overrides": []
+        },
+        "scope_denied": {
+          "description": "AUTHZ.SCOPE_NOT_ENFORCED. The token authenticates but was never granted `crm.objects.contacts.write`, so writes 403 while reads keep working \u2014 the shape that makes this hard to spot. Denial is evaluated against the operation's declared `sec",
+          "auth_enabled": true,
+          "webhook_retry_count": null,
+          "webhook_signed": null,
+          "webhook_mutate_body_after_sign": null,
+          "overrides": []
+        },
+        "token_expired": {
+          "description": "AUTH.TOKEN_EXPIRY_UNHANDLED. The access token dies after 3 requests, counted per credential, so a batch fails partway rather than at the start \u2014 the case a smoke test never reaches. Refresh rotates: the refresh issues a new token and invali",
+          "auth_enabled": true,
+          "webhook_retry_count": null,
+          "webhook_signed": null,
+          "webhook_mutate_body_after_sign": null,
+          "overrides": []
+        },
+        "rate_limited": {
+          "description": "RATELIMIT.429_UNHANDLED. Every request returns 429 with a real `Retry-After: 2`, so a handler that waits the dictated interval is distinguishable from one that hammers or swallows the error. NOTE: this 429s perpetually \u2014 it proves the calle",
+          "auth_enabled": true,
+          "webhook_retry_count": null,
+          "webhook_signed": null,
+          "webhook_mutate_body_after_sign": null,
+          "overrides": [
+            {
+              "operation_id": "*",
+              "response_status": 429,
+              "error_code": "RATE_LIMITS",
+              "error_detail": "You have reached your secondly limit."
+            }
+          ]
+        },
+        "webhook_signature": {
+          "description": "WEBHOOK.SIGNATURE_FALSE_NEGATIVE. Events are delivered signed, but the body is mutated after signing, so a handler that verifies against the parsed-and-re-serialised body accepts what it should reject. Reproduces the raw-body-verification b",
+          "auth_enabled": true,
+          "webhook_retry_count": null,
+          "webhook_signed": true,
+          "webhook_mutate_body_after_sign": true,
+          "overrides": []
+        }
+      }
+    },
+    "kraken-embed": {
+      "provider": "kraken-embed",
+      "has_brain": false,
+      "scenario_count": 6,
+      "workflow_count": 2,
+      "scenarios": [
+        "auth_failure",
+        "default",
+        "insufficient_margin",
+        "market_closed",
+        "order_not_found",
+        "rate_limited"
+      ]
+    },
+    "kulipa": {
+      "provider": "kulipa",
+      "has_brain": true,
+      "scenario_count": 9,
+      "workflow_count": 4,
+      "scenarios": [
+        "auth_failure",
+        "authorization_rejected_card_not_active",
+        "authorization_rejected_insufficient_funds",
+        "card_creation_blocked_kyc",
+        "default",
+        "kyc_declined",
+        "kyc_pending_indefinite",
+        "prohibited_country",
+        "rate_limited"
+      ]
+    },
+    "liveramp": {
+      "provider": "liveramp",
+      "has_brain": false,
+      "scenario_count": 2,
+      "workflow_count": 2,
+      "scenarios": [
+        "auth_failure",
+        "default"
+      ]
+    },
+    "notion": {
+      "provider": "notion",
+      "has_brain": false,
+      "scenario_count": 6,
+      "workflow_count": 2,
+      "scenarios": [
+        "auth_failure",
+        "default",
+        "page_not_found",
+        "permission_denied",
+        "rate_limited",
+        "validation_error"
+      ]
+    },
+    "openai": {
+      "provider": "openai",
+      "has_brain": false,
+      "scenario_count": 6,
+      "workflow_count": 2,
+      "scenarios": [
+        "auth_failure",
+        "context_length_exceeded",
+        "default",
+        "model_overloaded",
+        "quota_exceeded",
+        "rate_limited"
+      ]
+    },
+    "paddle": {
+      "provider": "paddle",
+      "has_brain": true,
+      "scenario_count": 10,
+      "workflow_count": 4,
+      "scenarios": [
+        "auth_failure",
+        "default",
+        "invalid_items",
+        "payment_failed",
+        "rate_limited",
+        "recovery_rate_limited",
+        "recovery_server_error",
+        "recovery_timeout",
+        "subscription_not_found",
+        "webhook_duplicate_delivery"
+      ],
+      "scenario_specs": {
+        "recovery_rate_limited": {
+          "description": "Controlled single rejection followed by recovery; documentation-based error envelope, not measured live outage parity.",
+          "auth_enabled": true,
+          "webhook_retry_count": null,
+          "webhook_signed": null,
+          "webhook_mutate_body_after_sign": null,
+          "overrides": [
+            {
+              "operation_id": "get-transaction",
+              "max_applications": 1,
+              "response_status": 429,
+              "error_code": "too_many_requests",
+              "error_detail": "Temporary controlled provider failure",
+              "response_headers": {
+                "Retry-After": "1"
+              }
+            }
+          ]
+        },
+        "recovery_server_error": {
+          "description": "Controlled single rejection followed by recovery; documentation-based error envelope, not measured live outage parity.",
+          "auth_enabled": true,
+          "webhook_retry_count": null,
+          "webhook_signed": null,
+          "webhook_mutate_body_after_sign": null,
+          "overrides": [
+            {
+              "operation_id": "get-transaction",
+              "max_applications": 1,
+              "response_status": 503,
+              "error_code": "service_unavailable",
+              "error_detail": "Temporary controlled provider failure"
+            }
+          ]
+        },
+        "recovery_timeout": {
+          "description": "Hold one controlled error response for 8 seconds. Score the timeout case only when the app callback fails and redelivery starts before the twin releases the response; a later 503 alone is not timeout evidence.",
+          "auth_enabled": true,
+          "webhook_retry_count": null,
+          "webhook_signed": null,
+          "webhook_mutate_body_after_sign": null,
+          "overrides": [
+            {
+              "operation_id": "get-transaction",
+              "max_applications": 1,
+              "response_status": 503,
+              "error_code": "service_unavailable",
+              "error_detail": "Temporary controlled provider failure",
+              "rejection_delay_ms": 8000
+            }
+          ]
+        },
+        "default": {
+          "description": "Happy path \u2014 all Paddle Billing API calls succeed with valid subscription and transaction data.",
+          "auth_enabled": true,
+          "webhook_retry_count": null,
+          "webhook_signed": null,
+          "webhook_mutate_body_after_sign": null,
+          "overrides": []
+        },
+        "auth_failure": {
+          "description": "All requests fail with 401 \u2014 invalid or missing Bearer token.",
+          "auth_enabled": false,
+          "webhook_retry_count": null,
+          "webhook_signed": null,
+          "webhook_mutate_body_after_sign": null,
+          "overrides": [
+            {
+              "operation_id": "*",
+              "response_status": 401,
+              "error_code": "authentication_error",
+              "error_detail": "Invalid API key. Check your Bearer token and ensure it's for the correct environment (sandbox vs production)."
+            }
+          ]
+        },
+        "rate_limited": {
+          "description": "API calls are throttled \u2014 simulates Paddle's rate limiting.",
+          "auth_enabled": true,
+          "webhook_retry_count": null,
+          "webhook_signed": null,
+          "webhook_mutate_body_after_sign": null,
+          "overrides": [
+            {
+              "operation_id": "*",
+              "response_status": 429,
+              "error_code": "too_many_requests",
+              "error_detail": "Rate limit exceeded. Please wait before making more requests. See https://developer.paddle.com/api-reference/about/rate-limiting"
+            }
+          ]
+        },
+        "payment_failed": {
+          "description": "Transaction payment fails \u2014 subscription moves to past_due.",
+          "auth_enabled": true,
+          "webhook_retry_count": null,
+          "webhook_signed": null,
+          "webhook_mutate_body_after_sign": null,
+          "overrides": [
+            {
+              "operation_id": "createTransaction",
+              "response_status": 400,
+              "error_code": "transaction_payment_declined",
+              "error_detail": "Payment was declined by the payment provider. The customer's payment method could not be charged."
+            },
+            {
+              "operation_id": "create-subscription-charge",
+              "response_status": 400,
+              "error_code": "subscription_charge_failed",
+              "error_detail": "Unable to create a charge for this subscription. The associated payment method was declined."
+            }
+          ]
+        },
+        "subscription_not_found": {
+          "description": "Subscription lookups fail \u2014 simulates accessing a deleted or non-existent subscription.",
+          "auth_enabled": true,
+          "webhook_retry_count": null,
+          "webhook_signed": null,
+          "webhook_mutate_body_after_sign": null,
+          "overrides": [
+            {
+              "operation_id": "getSubscription",
+              "response_status": 404,
+              "error_code": "not_found",
+              "error_detail": "Subscription not found. Check the subscription ID and ensure it exists in this environment."
+            },
+            {
+              "operation_id": "cancelSubscription",
+              "response_status": 404,
+              "error_code": "not_found",
+              "error_detail": "Cannot cancel subscription \u2014 not found."
+            }
+          ]
+        },
+        "invalid_items": {
+          "description": "Transaction/subscription creation fails due to invalid price/product configuration.",
+          "auth_enabled": true,
+          "webhook_retry_count": null,
+          "webhook_signed": null,
+          "webhook_mutate_body_after_sign": null,
+          "overrides": [
+            {
+              "operation_id": "create-transaction",
+              "response_status": 400,
+              "error_code": "validation_error",
+              "error_detail": "Invalid items. Ensure all price IDs exist, are active, and have compatible billing cycles."
+            }
+          ]
+        },
+        "webhook_duplicate_delivery": {
+          "description": "Paddle retries a notification until it gets a 2xx, and can redeliver one it already delivered. The API calls all SUCCEED \u2014 this is the normal case, not an outage, which is exactly why handlers are written as if it never happens.\nEach event ",
+          "auth_enabled": true,
+          "webhook_retry_count": 2,
+          "webhook_signed": true,
+          "webhook_mutate_body_after_sign": null,
+          "overrides": []
+        }
+      }
+    },
+    "paypal": {
+      "provider": "paypal",
+      "has_brain": false,
+      "scenario_count": 3,
+      "workflow_count": 1,
+      "scenarios": [
+        "default",
+        "instrument_declined",
+        "order_not_approved"
+      ]
+    },
+    "paypal-payments": {
+      "provider": "paypal-payments",
+      "has_brain": false,
+      "scenario_count": 4,
+      "workflow_count": 3,
+      "scenarios": [
+        "authorization_expired",
+        "capture_declined",
+        "default",
+        "refund_not_allowed"
+      ]
+    },
+    "pinecone": {
+      "provider": "pinecone",
+      "has_brain": false,
+      "scenario_count": 3,
+      "workflow_count": 2,
+      "scenarios": [
+        "default",
+        "index_not_found",
+        "index_quota_exceeded"
+      ]
+    },
+    "privy": {
+      "provider": "privy",
+      "has_brain": true,
+      "scenario_count": 3,
+      "workflow_count": 2,
+      "scenarios": [
+        "auth_failure",
+        "default",
+        "wallet_frozen"
+      ]
+    },
+    "resend": {
+      "provider": "resend",
+      "has_brain": true,
+      "scenario_count": 10,
+      "workflow_count": 3,
+      "scenarios": [
+        "accepted_response_loss",
+        "auth_failure",
+        "default",
+        "domain_unverified",
+        "email_bounced",
+        "recipient_complained",
+        "recovery_rate_limited",
+        "recovery_server_error",
+        "recovery_timeout",
+        "webhook_duplicate_delivery"
+      ],
+      "scenario_specs": {
+        "recovery_rate_limited": {
+          "description": "Controlled single rejection followed by recovery; documentation-based error envelope, not measured live outage parity.",
+          "auth_enabled": true,
+          "webhook_retry_count": null,
+          "webhook_signed": null,
+          "webhook_mutate_body_after_sign": null,
+          "overrides": [
+            {
+              "operation_id": "emails/send",
+              "max_applications": 1,
+              "response_status": 429,
+              "error_code": "rate_limit_exceeded",
+              "error_detail": "Temporary controlled provider failure",
+              "response_headers": {
+                "Retry-After": "1"
+              }
+            }
+          ]
+        },
+        "recovery_server_error": {
+          "description": "Controlled single rejection followed by recovery; documentation-based error envelope, not measured live outage parity.",
+          "auth_enabled": true,
+          "webhook_retry_count": null,
+          "webhook_signed": null,
+          "webhook_mutate_body_after_sign": null,
+          "overrides": [
+            {
+              "operation_id": "emails/send",
+              "max_applications": 1,
+              "response_status": 503,
+              "error_code": "service_unavailable",
+              "error_detail": "Temporary controlled provider failure"
+            }
+          ]
+        },
+        "recovery_timeout": {
+          "description": "Hold one controlled error response for 8 seconds. Score the timeout case only when the app callback fails and redelivery starts before the twin releases the response; a later 503 alone is not timeout evidence.",
+          "auth_enabled": true,
+          "webhook_retry_count": null,
+          "webhook_signed": null,
+          "webhook_mutate_body_after_sign": null,
+          "overrides": [
+            {
+              "operation_id": "emails/send",
+              "max_applications": 1,
+              "response_status": 503,
+              "error_code": "service_unavailable",
+              "error_detail": "Temporary controlled provider failure",
+              "rejection_delay_ms": 8000
+            }
+          ]
+        },
+        "accepted_response_loss": {
+          "description": "Controlled post-acceptance network delay; not a provider rejection or proof of client timeout. Key replays return normally.",
+          "auth_enabled": true,
+          "webhook_retry_count": null,
+          "webhook_signed": null,
+          "webhook_mutate_body_after_sign": null,
+          "overrides": [
+            {
+              "operation_id": "emails/send",
+              "post_commit_delay_ms": 1000
+            }
+          ]
+        },
+        "default": {
+          "description": "Happy path. Emails, domains, audiences, contacts and broadcasts behave normally. Auth is still enforced \u2014 that is resource config, not failure injection.",
+          "auth_enabled": true,
+          "webhook_retry_count": null,
+          "webhook_signed": null,
+          "webhook_mutate_body_after_sign": null,
+          "overrides": []
+        },
+        "email_bounced": {
+          "description": "EMAIL.BOUNCE_COMPLAINT_UNHANDLED (5 vetted / 5 sources / 20% \u2014 gate PASS, the ONLY Resend class with genuine cross-source attestation). Webhook events are delivered signed, and the handler must act on `email.bounced`, not only `email.delive",
+          "auth_enabled": true,
+          "webhook_retry_count": null,
+          "webhook_signed": true,
+          "webhook_mutate_body_after_sign": null,
+          "overrides": []
+        },
+        "recipient_complained": {
+          "description": "The spam-complaint half of the same gated class. `email.complained` is rarer than a bounce and even more often unhandled, and the consequence is worse \u2014 continuing to mail someone who marked you as spam is what damages domain reputation. Sa",
+          "auth_enabled": true,
+          "webhook_retry_count": null,
+          "webhook_signed": true,
+          "webhook_mutate_body_after_sign": null,
+          "overrides": []
+        },
+        "domain_unverified": {
+          "description": "Sending from a domain that has not completed DNS verification is rejected. Reproduces the class where an integration works from the sandbox/test domain and fails the first time it runs against a customer's own domain. NOT gate-cleared (3 ve",
+          "auth_enabled": true,
+          "webhook_retry_count": null,
+          "webhook_signed": null,
+          "webhook_mutate_body_after_sign": null,
+          "overrides": [
+            {
+              "operation_id": "*",
+              "response_status": 403,
+              "error_code": "validation_error",
+              "error_detail": "The example.com domain is not verified. Please verify your domain before sending."
+            }
+          ]
+        },
+        "auth_failure": {
+          "description": "Curated credential failure, not the engine's generic built-in. Resend rejects the request outright, so a send never reaches the provider. The distinction that matters for a handler: this is a permanent 401 (fix the key), NOT a transient err",
+          "auth_enabled": true,
+          "webhook_retry_count": null,
+          "webhook_signed": null,
+          "webhook_mutate_body_after_sign": null,
+          "overrides": [
+            {
+              "operation_id": "*",
+              "response_status": 401,
+              "error_code": "restricted_api_key",
+              "error_detail": "This API key is restricted or invalid. Verify the key and its permissions."
+            }
+          ]
+        },
+        "webhook_duplicate_delivery": {
+          "description": "WEBHOOK.SIGNATURE_UNVERIFIED's sibling: at-least-once delivery. Resend signs through Svix, which retries on any non-2xx AND can redeliver after a successful one. The send itself SUCCEEDS \u2014 this is not a failure scenario, it is the normal ca",
+          "auth_enabled": true,
+          "webhook_retry_count": 2,
+          "webhook_signed": true,
+          "webhook_mutate_body_after_sign": null,
+          "overrides": []
+        }
+      }
+    },
+    "revenuecat": {
+      "provider": "revenuecat",
+      "has_brain": true,
+      "scenario_count": 7,
+      "workflow_count": 3,
+      "scenarios": [
+        "auth_failure",
+        "default",
+        "duplicate_delivery",
+        "entitlement_drift",
+        "rate_limited",
+        "replayed_old_signed_event",
+        "signed_event_with_mutated_body"
+      ]
+    },
+    "slack": {
+      "provider": "slack",
+      "has_brain": true,
+      "scenario_count": 7,
+      "workflow_count": 6,
+      "scenarios": [
+        "channel_not_found",
+        "default",
+        "invalid_arguments",
+        "missing_scope",
+        "not_in_channel",
+        "rate_limited",
+        "slow_network"
+      ],
+      "scenario_specs": {
+        "default": {
+          "description": "Happy path. Slack answers HTTP 200 with ok:true and a message object carrying the `ts` that threads, edits, deletes and reactions all key off.",
+          "auth_enabled": true,
+          "webhook_retry_count": null,
+          "webhook_signed": null,
+          "webhook_mutate_body_after_sign": null,
+          "overrides": []
+        },
+        "channel_not_found": {
+          "description": "chat.postMessage answers HTTP 200 with ok:false / channel_not_found \u2014 the channel id does not exist or the bot cannot see it. THE signature Slack failure: code branching on `res.status === 200` treats this as sent, the message never arrives",
+          "auth_enabled": true,
+          "webhook_retry_count": null,
+          "webhook_signed": null,
+          "webhook_mutate_body_after_sign": null,
+          "overrides": [
+            {
+              "operation_id": "chat_postMessage",
+              "response_status": 200,
+              "response_body": {
+                "ok": false,
+                "error": "channel_not_found"
+              }
+            }
+          ]
+        },
+        "not_in_channel": {
+          "description": "chat.postMessage answers HTTP 200 with ok:false / not_in_channel \u2014 the channel exists but the bot was never invited. The most common first-run Slack failure, and it presents to the customer as \"the alert never fired\", never as an error.",
+          "auth_enabled": true,
+          "webhook_retry_count": null,
+          "webhook_signed": null,
+          "webhook_mutate_body_after_sign": null,
+          "overrides": [
+            {
+              "operation_id": "chat_postMessage",
+              "response_status": 200,
+              "response_body": {
+                "ok": false,
+                "error": "not_in_channel"
+              }
+            }
+          ]
+        },
+        "missing_scope": {
+          "description": "The token is valid but lacks the scope the method needs. Slack answers HTTP 200 with ok:false and \u2014 unusually \u2014 names both the scope needed and the scopes held, which is what lets a handler report exactly what to grant. Backs AUTHZ.SCOPE_NO",
+          "auth_enabled": true,
+          "webhook_retry_count": null,
+          "webhook_signed": null,
+          "webhook_mutate_body_after_sign": null,
+          "overrides": [
+            {
+              "operation_id": "*",
+              "response_status": 200,
+              "response_body": {
+                "ok": false,
+                "error": "missing_scope",
+                "needed": "users:read",
+                "provided": "channels:history,chat:write,commands"
+              }
+            }
+          ]
+        },
+        "invalid_arguments": {
+          "description": "A required argument is absent. Slack validates AFTER auth and still answers HTTP 200 with ok:false, so argument bugs are as silent as auth bugs.",
+          "auth_enabled": true,
+          "webhook_retry_count": null,
+          "webhook_signed": null,
+          "webhook_mutate_body_after_sign": null,
+          "overrides": [
+            {
+              "operation_id": "chat_postMessage",
+              "response_status": 200,
+              "response_body": {
+                "ok": false,
+                "error": "no_text"
+              }
+            }
+          ]
+        },
+        "rate_limited": {
+          "description": "Slack throttles per method tier and answers HTTP 429 with a Retry-After header \u2014 the ONE place it uses a status code rather than ok:false. A handler that retries without honouring Retry-After is refused again and the message is lost. Backs ",
+          "auth_enabled": true,
+          "webhook_retry_count": null,
+          "webhook_signed": null,
+          "webhook_mutate_body_after_sign": null,
+          "overrides": [
+            {
+              "operation_id": "*",
+              "response_status": 429,
+              "response_body": {
+                "ok": false,
+                "error": "ratelimited"
+              },
+              "response_headers": {
+                "Retry-After": "30"
+              }
+            }
+          ]
+        },
+        "slow_network": {
+          "description": "Every response delayed 3000ms. Slack's own Events API gives a handler 3 seconds to acknowledge before it retries, so this is the condition that turns one user action into duplicate deliveries downstream. Pairs with IDEMPOTENCY.DUPLICATE_SID",
+          "auth_enabled": true,
+          "webhook_retry_count": null,
+          "webhook_signed": null,
+          "webhook_mutate_body_after_sign": null,
+          "overrides": []
+        }
+      }
+    },
+    "spotify": {
+      "provider": "spotify",
+      "has_brain": false,
+      "scenario_count": 6,
+      "workflow_count": 2,
+      "scenarios": [
+        "auth_failure",
+        "content_restricted",
+        "default",
+        "not_found",
+        "premium_required",
+        "rate_limited"
+      ]
+    },
+    "square": {
+      "provider": "square",
+      "has_brain": false,
+      "scenario_count": 10,
+      "workflow_count": 4,
+      "scenarios": [
+        "auth_failure",
+        "catalog_version_conflict",
+        "default",
+        "flaky_webhooks",
+        "idempotency_collision",
+        "insufficient_funds",
+        "payment_declined",
+        "rate_limited",
+        "sandbox_timing_mismatch",
+        "slow_network"
+      ]
+    },
+    "stripe": {
+      "provider": "stripe",
+      "has_brain": true,
+      "scenario_count": 14,
+      "workflow_count": 4,
+      "scenarios": [
+        "account_onboarding_failure",
+        "auth_failure",
+        "default",
+        "dispute_escalation",
+        "flaky_webhooks",
+        "fraud_hold",
+        "insufficient_funds",
+        "payment_declined",
+        "processing_error",
+        "rate_limited",
+        "replayed_old_signed_event",
+        "signed_event_with_mutated_body",
+        "slow_network",
+        "webhook_retries"
+      ],
+      "scenario_specs": {
+        "default": {
+          "description": "Happy path scenario where all Stripe API endpoints return successful responses with valid data.",
+          "auth_enabled": true,
+          "webhook_retry_count": null,
+          "webhook_signed": null,
+          "webhook_mutate_body_after_sign": null,
+          "overrides": []
+        },
+        "slow_network": {
+          "description": "All responses are delayed by 800ms to simulate a slow upstream connection. Use this to surface race conditions between API responses and webhook events, or to reproduce latency-sensitive client bugs.",
+          "auth_enabled": true,
+          "webhook_retry_count": null,
+          "webhook_signed": null,
+          "webhook_mutate_body_after_sign": null,
+          "overrides": []
+        },
+        "flaky_webhooks": {
+          "description": "30% of webhook events are randomly marked as dropped to simulate at-least-once delivery failures. Dropped events still appear in the Timeline archive with a red \"dropped\" badge so handlers can be tested against missing events.",
+          "auth_enabled": true,
+          "webhook_retry_count": null,
+          "webhook_signed": null,
+          "webhook_mutate_body_after_sign": null,
+          "overrides": []
+        },
+        "webhook_retries": {
+          "description": "Each webhook fires once, then is automatically replayed twice with the SAME upstream event id at exponentially-spaced delays \u2014 a stand-in for Stripe's real exponential-backoff retry behavior. The Timeline links the replays back to the origi",
+          "auth_enabled": true,
+          "webhook_retry_count": 2,
+          "webhook_signed": null,
+          "webhook_mutate_body_after_sign": null,
+          "overrides": []
+        },
+        "signed_event_with_mutated_body": {
+          "description": "Webhook events are Stripe-style signed (Stripe-Signature t=,v1=), but the delivered body is mutated AFTER signing \u2014 the signature is over the original body. A handler that verifies the signature against the raw body rejects it (signature_mi",
+          "auth_enabled": true,
+          "webhook_retry_count": null,
+          "webhook_signed": true,
+          "webhook_mutate_body_after_sign": true,
+          "overrides": []
+        },
+        "replayed_old_signed_event": {
+          "description": "Webhook events carry a VALID Stripe-style signature but a stale timestamp (600s old, beyond Stripe's 300s tolerance). A handler that checks the signature timestamp rejects the replay; one that only checks the signature accepts a replayed ev",
+          "auth_enabled": true,
+          "webhook_retry_count": null,
+          "webhook_signed": true,
+          "webhook_mutate_body_after_sign": null,
+          "overrides": []
+        },
+        "auth_failure": {
+          "description": "All requests fail authentication, simulating an invalid, expired, or missing Bearer token.",
+          "auth_enabled": false,
+          "webhook_retry_count": null,
+          "webhook_signed": null,
+          "webhook_mutate_body_after_sign": null,
+          "overrides": [
+            {
+              "operation_id": "*",
+              "response_status": 401,
+              "error_code": "authentication_required",
+              "error_detail": "Invalid API key provided. You did not provide a valid API key. Ensure your Authorization header contains a valid Bearer token."
+            }
+          ]
+        },
+        "rate_limited": {
+          "description": "All requests are throttled and return HTTP 429, simulating Stripe's rate-limiting behavior under heavy load.",
+          "auth_enabled": true,
+          "webhook_retry_count": null,
+          "webhook_signed": null,
+          "webhook_mutate_body_after_sign": null,
+          "overrides": [
+            {
+              "operation_id": "*",
+              "response_status": 429,
+              "error_code": "rate_limit",
+              "error_detail": "Too many requests hit the API too quickly. We recommend an exponential backoff of your requests."
+            }
+          ]
+        },
+        "payment_declined": {
+          "description": "Payment confirmation and capture are declined by the card issuer, simulating a generic card decline scenario.",
+          "auth_enabled": true,
+          "webhook_retry_count": null,
+          "webhook_signed": null,
+          "webhook_mutate_body_after_sign": null,
+          "overrides": [
+            {
+              "operation_id": "createCharge",
+              "response_status": 402,
+              "error_code": "card_declined",
+              "error_detail": "The card was declined. The customer's card issuer has declined the transaction. The customer should contact their card issuer for more information."
+            },
+            {
+              "operation_id": "captureCharge",
+              "response_status": 402,
+              "error_code": "card_declined",
+              "error_detail": "The card was declined during capture. The authorization may have expired or been revoked by the issuer."
+            },
+            {
+              "operation_id": "PostPaymentIntentsIntentConfirm",
+              "response_status": 402,
+              "error_code": "card_declined",
+              "error_detail": "The card was declined when confirming the PaymentIntent. The customer should try a different payment method or contact their card issuer."
+            },
+            {
+              "operation_id": "PostPaymentIntentsIntentCapture",
+              "response_status": 402,
+              "error_code": "card_declined",
+              "error_detail": "The card was declined during capture. The authorization may have expired or been revoked by the issuer."
+            }
+          ]
+        },
+        "insufficient_funds": {
+          "description": "Payment confirmation and capture fail due to insufficient funds on the customer's payment method.",
+          "auth_enabled": true,
+          "webhook_retry_count": null,
+          "webhook_signed": null,
+          "webhook_mutate_body_after_sign": null,
+          "overrides": [
+            {
+              "operation_id": "createCharge",
+              "response_status": 402,
+              "error_code": "insufficient_funds",
+              "error_detail": "The card has insufficient funds to complete the purchase. The customer should use an alternative payment method."
+            },
+            {
+              "operation_id": "captureCharge",
+              "response_status": 402,
+              "error_code": "insufficient_funds",
+              "error_detail": "The card has insufficient funds to complete the capture. The authorized amount may no longer be available."
+            },
+            {
+              "operation_id": "PostPaymentIntentsIntentConfirm",
+              "response_status": 402,
+              "error_code": "insufficient_funds",
+              "error_detail": "The card has insufficient funds to complete the payment. The customer should use an alternative payment method."
+            },
+            {
+              "operation_id": "PostPaymentIntentsIntentCapture",
+              "response_status": 402,
+              "error_code": "insufficient_funds",
+              "error_detail": "The card has insufficient funds to complete the capture. The authorized amount may no longer be available."
+            }
+          ]
+        },
+        "fraud_hold": {
+          "description": "Charges are flagged as high-risk by Stripe Radar and placed under review, with disputes auto-opened for fraud.",
+          "auth_enabled": true,
+          "webhook_retry_count": null,
+          "webhook_signed": null,
+          "webhook_mutate_body_after_sign": null,
+          "overrides": [
+            {
+              "operation_id": "createCharge",
+              "response_status": 402,
+              "error_code": "fraudulent",
+              "error_detail": "The charge has been flagged as potentially fraudulent by Stripe Radar. The payment has been blocked to protect against fraud."
+            },
+            {
+              "operation_id": "listDisputes",
+              "response_status": 200,
+              "error_code": null,
+              "error_detail": "Returns disputes with reason 'fraudulent' in an open state, simulating fraud-related chargebacks on flagged charges."
+            },
+            {
+              "operation_id": "updateDispute",
+              "response_status": 400,
+              "error_code": "dispute_not_eligible",
+              "error_detail": "This dispute is under fraud review and cannot be updated until the review is complete."
+            }
+          ]
+        },
+        "processing_error": {
+          "description": "Stripe's payment processor encounters an intermittent error, causing charge and account operations to fail with server-side issues.",
+          "auth_enabled": true,
+          "webhook_retry_count": null,
+          "webhook_signed": null,
+          "webhook_mutate_body_after_sign": null,
+          "overrides": [
+            {
+              "operation_id": "createCharge",
+              "response_status": 500,
+              "error_code": "processing_error",
+              "error_detail": "An error occurred while processing the card. The payment could not be completed due to a processing failure. Please try again."
+            },
+            {
+              "operation_id": "captureCharge",
+              "response_status": 500,
+              "error_code": "processing_error",
+              "error_detail": "An error occurred while capturing the charge. The processor did not respond in time. Please retry the capture."
+            },
+            {
+              "operation_id": "createAccount",
+              "response_status": 500,
+              "error_code": "processing_error",
+              "error_detail": "An internal error occurred while creating the connected account. Please retry the request."
+            },
+            {
+              "operation_id": "createExternalAccount",
+              "response_status": 500,
+              "error_code": "processing_error",
+              "error_detail": "An error occurred while linking the external account. The banking partner did not respond. Please retry."
+            }
+          ]
+        },
+        "account_onboarding_failure": {
+          "description": "Connected account creation and onboarding flows fail due to identity verification issues and restricted capabilities.",
+          "auth_enabled": true,
+          "webhook_retry_count": null,
+          "webhook_signed": null,
+          "webhook_mutate_body_after_sign": null,
+          "overrides": [
+            {
+              "operation_id": "createAccount",
+              "response_status": 400,
+              "error_code": "invalid_request_error",
+              "error_detail": "The account could not be created because the provided identity information could not be verified. Please check the submitted details."
+            },
+            {
+              "operation_id": "createAccountLink",
+              "response_status": 400,
+              "error_code": "account_invalid",
+              "error_detail": "The account referenced is in a restricted state and cannot generate an onboarding link at this time."
+            },
+            {
+              "operation_id": "createAccountSession",
+              "response_status": 400,
+              "error_code": "account_invalid",
+              "error_detail": "Cannot create an account session for an account that has not completed identity verification."
+            },
+            {
+              "operation_id": "updateCapability",
+              "response_status": 400,
+              "error_code": "capability_not_available",
+              "error_detail": "The requested capability cannot be enabled because the account has outstanding verification requirements."
+            },
+            {
+              "operation_id": "createPerson",
+              "response_status": 400,
+              "error_code": "invalid_request_error",
+              "error_detail": "The person could not be added because the account has reached its maximum number of representatives or the provided information is invalid."
+            }
+          ]
+        },
+        "dispute_escalation": {
+          "description": "All dispute-related operations simulate an escalated chargeback scenario where disputes are lost and refunds on application fees fail.",
+          "auth_enabled": true,
+          "webhook_retry_count": null,
+          "webhook_signed": null,
+          "webhook_mutate_body_after_sign": null,
+          "overrides": [
+            {
+              "operation_id": "updateDispute",
+              "response_status": 400,
+              "error_code": "dispute_already_closed",
+              "error_detail": "This dispute has already been closed with a status of 'lost'. No further evidence can be submitted."
+            },
+            {
+              "operation_id": "PostDisputesDispute",
+              "response_status": 400,
+              "error_code": "dispute_already_closed",
+              "error_detail": "This dispute has already been closed with a status of 'lost'. No further evidence can be submitted."
+            },
+            {
+              "operation_id": "closeDispute",
+              "response_status": 400,
+              "error_code": "dispute_already_closed",
+              "error_detail": "This dispute has already been resolved and cannot be closed again."
+            },
+            {
+              "operation_id": "PostDisputesDisputeClose",
+              "response_status": 400,
+              "error_code": "dispute_already_closed",
+              "error_detail": "This dispute has already been resolved and cannot be closed again."
+            },
+            {
+              "operation_id": "createApplicationFeeRefund",
+              "response_status": 400,
+              "error_code": "charge_disputed",
+              "error_detail": "The application fee cannot be refunded because the underlying charge is currently disputed. Resolve the dispute first."
+            },
+            {
+              "operation_id": "retrieveCharge",
+              "response_status": 200,
+              "error_code": null,
+              "error_detail": "Returns charge objects with disputed=true and a linked dispute in 'lost' status, reflecting funds withdrawn from the account."
+            }
+          ]
+        }
+      }
+    },
+    "surge": {
+      "provider": "surge",
+      "has_brain": true,
+      "scenario_count": 7,
+      "workflow_count": 4,
+      "scenarios": [
+        "carrier_campaign_rejected",
+        "default",
+        "flaky_webhooks",
+        "message_undeliverable",
+        "rate_limited",
+        "slow_network",
+        "webhook_retries"
+      ]
+    },
+    "twilio": {
+      "provider": "twilio",
+      "has_brain": true,
+      "scenario_count": 7,
+      "workflow_count": 2,
+      "scenarios": [
+        "auth_failure",
+        "default",
+        "international_blocked",
+        "invalid_number",
+        "message_undeliverable",
+        "queue_overflow",
+        "rate_limited"
+      ]
+    },
+    "twitter": {
+      "provider": "twitter",
+      "has_brain": true,
+      "scenario_count": 6,
+      "workflow_count": 4,
+      "scenarios": [
+        "auth_failure",
+        "default",
+        "invalid_request",
+        "rate_limited",
+        "resource_not_found",
+        "scope_not_enforced"
+      ]
+    },
+    "zendesk": {
+      "provider": "zendesk",
+      "has_brain": false,
+      "scenario_count": 5,
+      "workflow_count": 4,
+      "scenarios": [
+        "accepted_response_loss",
+        "auth_failure",
+        "default",
+        "rate_limited",
+        "ticket_update_unavailable"
+      ]
+    }
+  }
+}

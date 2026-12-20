@@ -16,6 +16,7 @@ Each result has a committed receipt:
 - Seven Docker tasks with an open-weight model at `k=4`: [`qwen4_35b_hard7_k4_rl_signal.json`](results/2026-12-18-hard-tier-7task/qwen4_35b_hard7_k4_rl_signal.json)
 - GRPO pilot on the 88-task environment: [`phase2_ab_grpo_audited_summary.json`](results/2026-12-18-phase2-ab-grpo/phase2_ab_grpo_audited_summary.json)
 - SaaS Twins calibration: [`saas_twins_k4_rl_signal_summary.json`](results/2026-12-19-saas-twins-rl-signal/saas_twins_k4_rl_signal_summary.json), plus the [manual rollout audit](results/2026-12-19-saas-twins-rl-signal/manual_rollout_audit.md)
+- Multi-turn MCP Workflows baseline: [`mcp_workflows_audited_comparison.json`](results/2026-12-19-mcp-workflows-rl-signal/mcp_workflows_audited_comparison.json), plus the [manual trajectory audit](results/2026-12-19-mcp-workflows-rl-signal/manual_trajectory_audit.md)
 
 ### Run locally
 
@@ -25,17 +26,19 @@ The core tests need Python 3.12+ and pytest:
 PYTHONPATH=. pytest -q tests/
 ```
 
-The scoring tests for the stateful faults and SaaS Twins environments need `verifiers>=0.5.0`:
+The scoring tests for the stateful faults, SaaS Twins, and multi-turn MCP Workflows environments need `verifiers>=0.5.0`:
 
 ```bash
 PYTHONPATH=environments/fs_grade_stateful_faults python3 environments/fs_grade_stateful_faults/tests/test_verifiers_scoring.py
 PYTHONPATH=environments/fs_grade_saas_twins python3 environments/fs_grade_saas_twins/tests/test_qualify_and_verifiers.py
+PYTHONPATH=environments/fs_grade_mcp_workflows python3 environments/fs_grade_mcp_workflows/tests/test_qualify_and_mcp_toolset.py
 ```
 
-The SaaS Twins environment is public on Prime Intellect Environments Hub as `fetchsandbox/fs-grade-saas-twins@0.1.0`. This is the maintained install command:
+Both SaaS environments are public on Prime Intellect Environments Hub (`fetchsandbox/fs-grade-saas-twins@0.1.0` and `fetchsandbox/fs-grade-mcp-workflows@0.1.0`). These are the maintained install commands:
 
 ```bash
 prime env install fetchsandbox/fs-grade-saas-twins@latest
+prime env install fetchsandbox/fs-grade-mcp-workflows@latest
 ```
 
 The Docker runner needs Docker running locally and the endpoint's API key set as an environment variable. Pass the variable's name with `--api-key-env`. The runner works with OpenAI-compatible endpoints such as Prime Intellect Inference, OpenRouter, Together or vLLM, and it also supports `--agent claude` and `--agent codex`. `--k N` sets `pass@k`, and `--export-trajectories` writes JSONL.
@@ -61,11 +64,12 @@ PYTHONPATH=. python3 benchmarks/run_docker_agent_benchmark.py \
 
 ## Scope
 
-There are three task sets. They are different kinds of work, so keep their results separate.
+There are four task sets. They are different kinds of work, so keep their results separate.
 
 - **[`tasks/`](tasks/): 7 Docker incident tasks.** These are multi-file tasks where the agent only sees symptoms. Faults are injected into real infrastructure: PostgreSQL 17, Redis 7, a Git release train, a SQLite plus PostgreSQL migrator, a dual-PostgreSQL saga, a binary WAL/MVCC storage engine and a multi-node Raft KV store. The agent and the verifier run in separate Docker images. In Harbor `0.28.0`, all seven score `oracle = 1.0` and `nop = 0.0`.
 - **[`environments/fs_grade_stateful_faults/`](environments/fs_grade_stateful_faults/): 88 lighter SQLite and API-twin tasks.** They cover four fault families, split into 64 training tasks and 24 unseen evaluation tasks. Grading runs in an isolated subprocess and takes about 180ms. The GRPO pilot ran here. The current version is `v0.1.2`.
-- **[`environments/fs_grade_saas_twins/`](environments/fs_grade_saas_twins/): a different environment with 100 tasks.** It has 80 training tasks and 20 unseen evaluation tasks, all certified with `qualify_contract`. The tasks are built from FetchSandbox SaaS twins for Stripe, Paddle, Slack, HubSpot and Resend. Grading takes about 65 to 77 ms.
+- **[`environments/fs_grade_saas_twins/`](environments/fs_grade_saas_twins/): a single-turn code-fix environment with 100 tasks.** It has 80 training tasks and 20 unseen evaluation tasks, all certified with `qualify_contract`. The tasks are built from FetchSandbox SaaS twins for Stripe, Paddle, Slack, HubSpot and Resend. Grading takes about 65 to 77 ms.
+- **[`environments/fs_grade_mcp_workflows/`](environments/fs_grade_mcp_workflows/): a multi-turn 13-tool MCP `Toolset` environment (20-task public showcase).** Agents chain real operational tool calls across Stripe, Paddle, HubSpot, Resend, Slack and a local ledger under blind injected faults, with zero production network calls and deterministic state-graph grading (~1.8 ms, zero verifier LLM tokens). Extended multi-service vaults remain private for design-partner pilots.
 
 ## Benchmark evidence
 
@@ -75,6 +79,7 @@ There are three task sets. They are different kinds of work, so keep their resul
 | Open-weight `k=4` | 7 Docker tasks, 28 rollouts | `pass@1` 10.7%, `pass@4` 28.6% | [`qwen4_35b_hard7_k4_rl_signal.json`](results/2026-12-18-hard-tier-7task/qwen4_35b_hard7_k4_rl_signal.json) |
 | GRPO A/B, reward mode only | 88 SQLite/API-twin tasks | Final 0/24 vs 2/24 strict passes on unseen tasks | [`phase2_ab_grpo_audited_summary.json`](results/2026-12-18-phase2-ab-grpo/phase2_ab_grpo_audited_summary.json) |
 | SaaS Twins calibration, `k=4` | 10 unseen eval tasks, 40 rollouts | `pass@1` 42.5%, `pass@4` 60.0% | [`saas_twins_k4_rl_signal_summary.json`](results/2026-12-19-saas-twins-rl-signal/saas_twins_k4_rl_signal_summary.json) |
+| Multi-turn MCP Workflows baseline | 8 blind showcase tasks, 2 models | `qwen3.5-9b` 25.0% (19/24 FG), `qwen4-35b-a3b` 100% (16/16) | [`mcp_workflows_audited_comparison.json`](results/2026-12-19-mcp-workflows-rl-signal/mcp_workflows_audited_comparison.json) |
 
 **Three-agent run.** Each agent worked blind in an isolated workspace. It had `instruction.md`, the buggy package and the visible smoke tests, with no MCP servers configured. All 13 failing Claude patches passed the visible smoke tests. Audits of Tasks 8 and 11 found and fixed unfair or underspecified verifier checks. Both tasks were re-certified, and the saved patches were re-graded before we reported these scores.
 
@@ -97,6 +102,8 @@ Pilot caveats:
 - The pilot used the lighter subprocess tasks, not the Docker tasks.
 
 **SaaS Twins calibration.** `qwen/qwen3.5-9b` ran on 10 unseen eval tasks at `k=4`. Of the 23 failing rollouts, 8 passed visible smoke. This run checks whether the environment gives a usable signal. It is not a training result. The [manual rollout audit](results/2026-12-19-saas-twins-rl-signal/manual_rollout_audit.md) shows individual rollouts.
+
+**Multi-turn MCP Workflows baseline.** On 8 blind multi-turn showcase tasks (~15–16 tool calls per episode, ~1.8 ms state-graph grading, zero verifier LLM tokens), `qwen/qwen3.5-9b` (32 episodes) passed 25.0% strictly, with 19 of 24 failures passing surface checks while rotating idempotency keys after 502s (double-refunding), abandoning Paddle on 429, or missing HubSpot read-back drift. `qwen/qwen4-35b-a3b` (16 episodes) passed 16/16 after an audit fix accepting authoritative `stripe_get_charge` read-back after 502. See the [manual trajectory audit](results/2026-12-19-mcp-workflows-rl-signal/manual_trajectory_audit.md).
 
 We don't know yet whether the GRPO gap holds with more seeds, longer runs or larger models. If you run it and get something different, please open an issue.
 
