@@ -4,7 +4,7 @@ A coding agent patches a stateful service, and the visible smoke test passes. Th
 
 The strongest result so far comes from a small pilot. We trained `Qwen/Qwen3.5-4B` with LoRA GRPO twice on the same setup and changed only the reward mode. At the final step, on 24 unseen tasks, the arm rewarded by visible smoke tests got **0/24** strict passes. The arm rewarded by fs-grade got **2/24**. At step 20, both arms were tied at 12.5% strict. This was one seed and 25 steps, so read it as a signal to check, not a general claim. The write-up is in the [benchmark article](https://fetchsandbox.com/blog/fs-grade-grpo-stateful-faults-benchmark).
 
-fs-grade is part of [FetchSandbox](https://fetchsandbox.com) ([MCP setup](https://fetchsandbox.com/mcp)).
+fs-grade is part of [FetchSandbox](https://fetchsandbox.com) ([MCP setup](https://fetchsandbox.com/mcp)) and mirrored on [Hugging Face Hub (`rnagulapalle/fs-grade-rl-environments`)](https://huggingface.co/datasets/rnagulapalle/fs-grade-rl-environments).
 
 ## Quick start
 
@@ -34,12 +34,15 @@ PYTHONPATH=environments/fs_grade_saas_twins python3 environments/fs_grade_saas_t
 PYTHONPATH=environments/fs_grade_mcp_workflows python3 environments/fs_grade_mcp_workflows/tests/test_qualify_and_mcp_toolset.py
 ```
 
-Both SaaS environments are public on Prime Intellect Environments Hub (`fetchsandbox/fs-grade-saas-twins@0.1.0` and `fetchsandbox/fs-grade-mcp-workflows@0.1.0`). These are the maintained install commands:
+All three `verifiers v1` environments are public on Prime Intellect Environments Hub ([`fs-grade-mcp-workflows@0.1.0`](https://app.primeintellect.ai/dashboard/environments/fetchsandbox/fs-grade-mcp-workflows), [`fs-grade-saas-twins@0.1.0`](https://app.primeintellect.ai/dashboard/environments/fetchsandbox/fs-grade-saas-twins), and [`fs-grade-stateful-faults@0.1.2`](https://app.primeintellect.ai/dashboard/environments/fetchsandbox/fs-grade-stateful-faults)). These are the maintained install commands:
 
 ```bash
-prime env install fetchsandbox/fs-grade-saas-twins@latest
 prime env install fetchsandbox/fs-grade-mcp-workflows@latest
+prime env install fetchsandbox/fs-grade-saas-twins@latest
+prime env install fetchsandbox/fs-grade-stateful-faults@latest
 ```
+
+Public showcase splits, the Harbor `0.28.0` manifest, and all audited receipts are also hosted on Hugging Face Hub (`rl-environment`, `harbor`, `verifiers`, `openenv`): https://huggingface.co/datasets/rnagulapalle/fs-grade-rl-environments
 
 The Docker runner needs Docker running locally and the endpoint's API key set as an environment variable. Pass the variable's name with `--api-key-env`. The runner works with OpenAI-compatible endpoints such as Prime Intellect Inference, OpenRouter, Together or vLLM, and it also supports `--agent claude` and `--agent codex`. `--k N` sets `pass@k`, and `--export-trajectories` writes JSONL.
 
