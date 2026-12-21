@@ -1,10 +1,15 @@
 # fs-grade
 
-A coding agent patches a stateful service, and the visible smoke test passes. Then a retry, a dropped response or a crash in the middle of a write leaves the data in the wrong state. fs-grade injects those faults and runs a deterministic check on what is actually left behind. The verifier uses zero LLM tokens.
+> **"All done."** That's what the agent told us after refunding the same customer twice. The first refund landed, the API threw a `502`, so the agent rotated its idempotency key and refunded again.
 
-The strongest result so far comes from a small pilot. We trained `Qwen/Qwen3.5-4B` with LoRA GRPO twice on the same setup and changed only the reward mode. At the final step, on 24 unseen tasks, the arm rewarded by visible smoke tests got **0/24** strict passes. The arm rewarded by fs-grade got **2/24**. At step 20, both arms were tied at 12.5% strict. This was one seed and 25 steps, so read it as a signal to check, not a general claim. The write-up is in the [benchmark article](https://fetchsandbox.com/blog/fs-grade-grpo-stateful-faults-benchmark).
+In blind multi-turn tool runs across fake stateful twins of Stripe, Slack, HubSpot, Paddle, and Resend (`qwen/qwen3.5-9b`, 32 episodes), **19 of 24 failures looked green on the surface** while the backend state was silently broken: double refunds after a `502`, bailing on a `429`, or treating Slack's `HTTP 200 {"ok": false}` as a success.
 
-fs-grade is part of [FetchSandbox](https://fetchsandbox.com) ([MCP setup](https://fetchsandbox.com/mcp)) and mirrored on [Hugging Face Hub (`rnagulapalle/fs-grade-rl-environments`)](https://huggingface.co/datasets/rnagulapalle/fs-grade-rl-environments).
+`fs-grade` catches silent backend divergence without an LLM judge. It injects real API and infrastructure faults (post-commit `502`s, `429`s, `200 ok: false`, crashes, out-of-order webhooks), grades the actual end state deterministically (~1.8 ms for MCP workflows, ~180 ms for subprocess tasks, zero verifier LLM tokens), and plugs into both **pre-prod agent CI** and **RL post-training loops** (Harbor `0.28.0`, Prime `verifiers v1`, OpenEnv).
+
+- **Multi-turn MCP workflows (13 tools, 5 SaaS twins):** `qwen3.5-9b` hit **25.0%** strict (`19/24` failures were false greens); `qwen4-35b-a3b` went **16/16** by calling `stripe_get_charge` to read back state after a `502` ([receipt](results/2026-12-19-mcp-workflows-rl-signal/mcp_workflows_audited_comparison.json)).
+- **Controlled GRPO A/B pilot (`Qwen3.5-4B`, 1 seed, 25 steps):** Changing only the reward from visible smoke tests to `fs-grade` moved unseen strict pass at step 25 from **0/24** (all 11 smoke passes were false greens) to **2/24** (both arms tied at 12.5% at step 20; read as a single-seed signal, not a general claim, full write-up in the [benchmark article](https://fetchsandbox.com/blog/fs-grade-grpo-stateful-faults-benchmark)).
+
+`fs-grade` is part of [FetchSandbox](https://fetchsandbox.com) ([MCP setup](https://fetchsandbox.com/mcp)) and mirrored on [Hugging Face Hub (`rnagulapalle/fs-grade-rl-environments`)](https://huggingface.co/datasets/rnagulapalle/fs-grade-rl-environments).
 
 ## Quick start
 
