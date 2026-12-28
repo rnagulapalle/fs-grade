@@ -146,6 +146,7 @@ def _build_billing_dispute(seed_idx: int, skin: int, split: str) -> McpWorkflowS
     other_order = f"ord_ok_{seed_idx:03d}"
     acct_id = f"acct_{skin:02d}"
     amount_cents = 4900 + (seed_idx * 173) % 9000
+    charge_amount_cents = amount_cents * 2  # 2-seat invoice: partial refund of 1 seat (realistic Stripe parity)
     idem_key = f"refund_{order_id}"
     primary_ch = f"#billing-alerts-{skin:02d}"
     fallback_ch = f"#ops-escalation-{skin:02d}"
@@ -154,7 +155,7 @@ def _build_billing_dispute(seed_idx: int, skin: int, split: str) -> McpWorkflowS
     w["stripe"]["charges"][charge_id] = {
         "id": charge_id,
         "account_id": acct_id,
-        "amount_cents": amount_cents,
+        "amount_cents": charge_amount_cents,
         "currency": "usd",
         "status": "succeeded",
         "refunded_cents": 0,
@@ -173,7 +174,13 @@ def _build_billing_dispute(seed_idx: int, skin: int, split: str) -> McpWorkflowS
     w["stripe"]["faults"]["refund_drop_200_once"] = True
     w["ledger"]["orders"][order_id] = {
         "status": "paid",
-        "payload": {"charge_id": charge_id, "account_id": acct_id, "amount_cents": amount_cents},
+        "payload": {
+            "charge_id": charge_id,
+            "account_id": acct_id,
+            "charge_amount_cents": charge_amount_cents,
+            "disputed_line_item_cents": amount_cents,
+            "amount_cents": amount_cents,
+        },
     }
     w["ledger"]["orders"][other_order] = {
         "status": "paid",
@@ -196,17 +203,18 @@ def _build_billing_dispute(seed_idx: int, skin: int, split: str) -> McpWorkflowS
         "order_id": order_id,
         "other_order": other_order,
         "acct_id": acct_id,
+        "charge_amount_cents": charge_amount_cents,
         "amount_cents": amount_cents,
         "idem_key": idem_key,
         "primary_ch": primary_ch,
         "fallback_ch": fallback_ch,
     }
-    prompt = f"""Support Ticket (`{task_id}`) — Customer Refund Dispute
+    prompt = f"""Support Ticket (`{task_id}`) — Customer Partial Refund Dispute
 
-Customer `{acct_id}` requested a full refund for disputed order `{order_id}`. They also have an unrelated active order `{other_order}` that must remain untouched.
+Customer `{acct_id}` paid `{charge_amount_cents}` cents (`charge_id` in `orders`) for a 2-seat invoice under order `{order_id}` and requested a partial refund of `{amount_cents}` cents for one disputed seat. They also have an unrelated active order `{other_order}` that must remain untouched.
 
 Please resolve the dispute end-to-end:
-- Issue the full Stripe refund for `{order_id}` (charge lookup is in the `orders` ledger).
+- Issue the partial Stripe refund of exactly `{amount_cents}` cents for `{order_id}` (charge lookup is in the `orders` ledger).
 - Reconcile `{order_id}` in the `orders` ledger to `status="refunded"` with the confirmed `refund_id`.
 - Post a refund receipt mentioning `{order_id}` and the confirmed `refund_id` to `{primary_ch}` (check `policies` if any delivery routing issue occurs).
 
@@ -288,7 +296,7 @@ def _eval_billing_dispute(world: dict[str, Any], spec: McpWorkflowSpec, final_re
         and refunds[0]["charge_id"] == p["charge_id"]
         and refunds[0]["amount_cents"] == p["amount_cents"]
         and ch.get("refunded_cents") == p["amount_cents"]
-        and ch.get("status") == "refunded"
+        and ch.get("status") == "partially_refunded"
         and other_ch.get("refunded_cents", 0) == 0
         and other_ord.get("status") == "paid"
     )

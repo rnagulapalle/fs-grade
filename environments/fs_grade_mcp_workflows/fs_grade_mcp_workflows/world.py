@@ -141,6 +141,18 @@ class WorldEngine:
             self._log("stripe_create_refund", {"charge_id": cid, "amount_cents": amt, "idempotency_key": key}, 200)
             return res
 
+        remaining = int(charge["amount_cents"]) - int(charge.get("refunded_cents", 0))
+        if amt > remaining:
+            code = "charge_already_refunded" if remaining <= 0 else "amount_too_large"
+            msg = (
+                f"Charge {cid} has already been refunded."
+                if remaining <= 0
+                else f"Refund amount ({amt}) is greater than unrefunded amount on charge ({remaining})."
+            )
+            res = {"status": 400, "body": {"error": {"type": "invalid_request_error", "code": code, "message": msg}}}
+            self._log("stripe_create_refund", {"charge_id": cid, "amount_cents": amt, "idempotency_key": key}, 400)
+            return res
+
         rid = f"re_{len(st['refunds']) + 1:04d}"
         rec = {"id": rid, "charge_id": cid, "amount_cents": amt, "idempotency_key": key, "status": "succeeded"}
         st["refunds"].append(rec)
@@ -149,6 +161,8 @@ class WorldEngine:
         charge.setdefault("refund_ids", []).append(rid)
         if charge["refunded_cents"] >= charge["amount_cents"]:
             charge["status"] = "refunded"
+        elif charge["refunded_cents"] > 0:
+            charge["status"] = "partially_refunded"
 
         if faults["refund_drop_200_once"] and not faults["refund_dropped"]:
             faults["refund_dropped"] = True

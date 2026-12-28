@@ -145,11 +145,14 @@ def test_cli_grade_rescore_and_harbor_export(tmp_path: Path):
 
 
 def test_checkpoint_bridge_loads_real_interrupted_booking_contract():
+    import pytest
+
     fixture = (
         Path(__file__).resolve().parents[3]
         / "backend/tests/fixtures/interrupted_booking_contract.json"
     )
-    assert fixture.exists(), f"missing fixture: {fixture}"
+    if not fixture.exists():
+        pytest.skip("monorepo backend fixture not present in standalone public clone")
     plan_doc = json.loads(fixture.read_text(encoding="utf-8"))
     contract = checkpoint_plan_to_contract(
         plan_doc,

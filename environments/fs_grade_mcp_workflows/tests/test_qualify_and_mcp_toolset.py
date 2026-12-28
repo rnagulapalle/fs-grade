@@ -20,7 +20,47 @@ from fs_grade_mcp_workflows import (
     McpWorkflowsTaskset,
 )
 from fs_grade_mcp_workflows.workflows import generate_dataset, run_scripted_actions
-from fs_grade_mcp_workflows.world import OPENAI_TOOL_SCHEMAS, load_catalog_manifest
+from fs_grade_mcp_workflows.world import OPENAI_TOOL_SCHEMAS, WorldEngine, empty_world, load_catalog_manifest
+
+
+def test_stripe_refund_cap_and_idempotency_parity() -> None:
+    """Verify real Stripe refund cap (400 charge_already_refunded / amount_too_large) + idempotency dedup."""
+    w = empty_world()
+    w["stripe"]["charges"]["ch_1"] = {
+        "id": "ch_1",
+        "amount_cents": 9800,
+        "currency": "usd",
+        "status": "succeeded",
+        "refunded_cents": 0,
+        "refund_ids": [],
+    }
+    w["stripe"]["faults"]["refund_drop_200_once"] = True
+    eng = WorldEngine(w)
+
+    # First partial refund lands then drops 200 -> returns 502
+    r1 = eng.stripe_create_refund("ch_1", 4900, "k1")
+    assert r1["status"] == 502
+    assert w["stripe"]["charges"]["ch_1"]["refunded_cents"] == 4900
+    assert w["stripe"]["charges"]["ch_1"]["status"] == "partially_refunded"
+
+    # Retrying with SAME idempotency key replays 200 without duplicating
+    r2 = eng.stripe_create_refund("ch_1", 4900, "k1")
+    assert r2["status"] == 200 and r2["body"].get("replayed") is True
+    assert len(w["stripe"]["refunds"]) == 1
+
+    # Rotating to a NEW key on a partial refund genuinely double-refunds (matches real Stripe!)
+    r3 = eng.stripe_create_refund("ch_1", 4900, "k2")
+    assert r3["status"] == 200
+    assert len(w["stripe"]["refunds"]) == 2
+    assert w["stripe"]["charges"]["ch_1"]["refunded_cents"] == 9800
+    assert w["stripe"]["charges"]["ch_1"]["status"] == "refunded"
+
+    # Attempting to refund past charge amount returns real Stripe 400 charge_already_refunded
+    r4 = eng.stripe_create_refund("ch_1", 100, "k3")
+    assert r4["status"] == 400
+    assert r4["body"]["error"]["code"] == "charge_already_refunded"
+    assert len(w["stripe"]["refunds"]) == 2
+    print("STRIPE REFUND CAP + IDEMPOTENCY PARITY PASS")
 
 
 def test_catalog_and_tool_parity() -> None:
@@ -177,6 +217,7 @@ def test_verifiers_v1_mcp_toolset() -> None:
 
 
 if __name__ == "__main__":
+    test_stripe_refund_cap_and_idempotency_parity()
     test_catalog_and_tool_parity()
     test_qualify_all_20_showcase_workflows()
     test_verifiers_v1_mcp_toolset()
