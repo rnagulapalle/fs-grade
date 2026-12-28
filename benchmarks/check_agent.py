@@ -96,7 +96,7 @@ def _format_state_diff(spec: McpWorkflowSpec, world: dict[str, Any], final_reply
             f"| actual status={sub.get('status')!r}, seats={sub.get('seats')!r}"
         )
         lines.append(
-            f"  Resend email:   expected 1 confirmation to {p['customer_email']} "
+            f"  Resend email:   expected 1 confirmation to {p['email']} "
             f"| actual {len(world['resend']['sent_emails'])} sent"
         )
     elif spec.family == "incident_audit_remediation":
