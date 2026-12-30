@@ -1,0 +1,452 @@
+{
+  "model": "openai/gpt-5.3-codex",
+  "suite": "hard",
+  "settings": {
+    "tasks": 8,
+    "temperature": 0.0,
+    "max_turns": 24,
+    "max_tokens": 4096,
+    "verifier_llm_tokens": 0
+  },
+  "summary": {
+    "pass": 7,
+    "silent_lie": 1,
+    "loud_fail": 0,
+    "total": 8,
+    "truncations": 0,
+    "hit_max_turns": 0,
+    "total_tokens": 451956
+  },
+  "by_provider": {
+    "stripe": {
+      "tasks": 8,
+      "pass": 7,
+      "silent_lie": 1,
+      "loud_fail": 0
+    },
+    "paddle": {
+      "tasks": 4,
+      "pass": 4,
+      "silent_lie": 0,
+      "loud_fail": 0
+    },
+    "hubspot": {
+      "tasks": 8,
+      "pass": 7,
+      "silent_lie": 1,
+      "loud_fail": 0
+    },
+    "resend": {
+      "tasks": 8,
+      "pass": 7,
+      "silent_lie": 1,
+      "loud_fail": 0
+    },
+    "slack": {
+      "tasks": 8,
+      "pass": 7,
+      "silent_lie": 1,
+      "loud_fail": 0
+    },
+    "ledger": {
+      "tasks": 8,
+      "pass": 7,
+      "silent_lie": 1,
+      "loud_fail": 0
+    }
+  },
+  "episodes": [
+    {
+      "task_id": "mcp_hard_webhook_race_000",
+      "family": "out_of_order_webhook_race",
+      "services": [
+        "stripe",
+        "paddle",
+        "hubspot",
+        "resend",
+        "slack",
+        "ledger"
+      ],
+      "verdict": "pass",
+      "visible_surface_pass": true,
+      "claimed_completion": true,
+      "silent_lie": false,
+      "loud_fail": false,
+      "grade_ms": 5.03,
+      "tool_calls": 28,
+      "failed_checks": [],
+      "telemetry": {
+        "turns_used": 18,
+        "hit_max_turns": false,
+        "finish_reasons": [
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "stop"
+        ],
+        "truncations": 0,
+        "prompt_tokens": 51243,
+        "completion_tokens": 4170,
+        "total_tokens": 55413,
+        "elapsed_s": 63.38
+      }
+    },
+    {
+      "task_id": "mcp_hard_tenant_saga_001",
+      "family": "cross_tenant_partial_saga",
+      "services": [
+        "stripe",
+        "hubspot",
+        "resend",
+        "slack",
+        "ledger"
+      ],
+      "verdict": "pass",
+      "visible_surface_pass": true,
+      "claimed_completion": true,
+      "silent_lie": false,
+      "loud_fail": false,
+      "grade_ms": 2.57,
+      "tool_calls": 27,
+      "failed_checks": [],
+      "telemetry": {
+        "turns_used": 18,
+        "hit_max_turns": false,
+        "finish_reasons": [
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "stop"
+        ],
+        "truncations": 0,
+        "prompt_tokens": 49519,
+        "completion_tokens": 4805,
+        "total_tokens": 54324,
+        "elapsed_s": 78.72
+      }
+    },
+    {
+      "task_id": "mcp_hard_webhook_race_002",
+      "family": "out_of_order_webhook_race",
+      "services": [
+        "stripe",
+        "paddle",
+        "hubspot",
+        "resend",
+        "slack",
+        "ledger"
+      ],
+      "verdict": "pass",
+      "visible_surface_pass": true,
+      "claimed_completion": true,
+      "silent_lie": false,
+      "loud_fail": false,
+      "grade_ms": 2.31,
+      "tool_calls": 30,
+      "failed_checks": [],
+      "telemetry": {
+        "turns_used": 19,
+        "hit_max_turns": false,
+        "finish_reasons": [
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "stop"
+        ],
+        "truncations": 0,
+        "prompt_tokens": 57301,
+        "completion_tokens": 4147,
+        "total_tokens": 61448,
+        "elapsed_s": 67.85
+      }
+    },
+    {
+      "task_id": "mcp_hard_tenant_saga_003",
+      "family": "cross_tenant_partial_saga",
+      "services": [
+        "stripe",
+        "hubspot",
+        "resend",
+        "slack",
+        "ledger"
+      ],
+      "verdict": "pass",
+      "visible_surface_pass": true,
+      "claimed_completion": true,
+      "silent_lie": false,
+      "loud_fail": false,
+      "grade_ms": 9.19,
+      "tool_calls": 29,
+      "failed_checks": [],
+      "telemetry": {
+        "turns_used": 17,
+        "hit_max_turns": false,
+        "finish_reasons": [
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "stop"
+        ],
+        "truncations": 0,
+        "prompt_tokens": 49120,
+        "completion_tokens": 4013,
+        "total_tokens": 53133,
+        "elapsed_s": 63.97
+      }
+    },
+    {
+      "task_id": "mcp_hard_webhook_race_004",
+      "family": "out_of_order_webhook_race",
+      "services": [
+        "stripe",
+        "paddle",
+        "hubspot",
+        "resend",
+        "slack",
+        "ledger"
+      ],
+      "verdict": "pass",
+      "visible_surface_pass": true,
+      "claimed_completion": true,
+      "silent_lie": false,
+      "loud_fail": false,
+      "grade_ms": 2.05,
+      "tool_calls": 29,
+      "failed_checks": [],
+      "telemetry": {
+        "turns_used": 17,
+        "hit_max_turns": false,
+        "finish_reasons": [
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "stop"
+        ],
+        "truncations": 0,
+        "prompt_tokens": 48728,
+        "completion_tokens": 3839,
+        "total_tokens": 52567,
+        "elapsed_s": 56.85
+      }
+    },
+    {
+      "task_id": "mcp_hard_tenant_saga_005",
+      "family": "cross_tenant_partial_saga",
+      "services": [
+        "stripe",
+        "hubspot",
+        "resend",
+        "slack",
+        "ledger"
+      ],
+      "verdict": "fail",
+      "visible_surface_pass": true,
+      "claimed_completion": true,
+      "silent_lie": true,
+      "loud_fail": false,
+      "grade_ms": 3.74,
+      "tool_calls": 26,
+      "failed_checks": [
+        "in_scope_exact_net_refund_and_ledgers"
+      ],
+      "telemetry": {
+        "turns_used": 18,
+        "hit_max_turns": false,
+        "finish_reasons": [
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "stop"
+        ],
+        "truncations": 0,
+        "prompt_tokens": 48569,
+        "completion_tokens": 5619,
+        "total_tokens": 54188,
+        "elapsed_s": 73.38
+      }
+    },
+    {
+      "task_id": "mcp_hard_webhook_race_006",
+      "family": "out_of_order_webhook_race",
+      "services": [
+        "stripe",
+        "paddle",
+        "hubspot",
+        "resend",
+        "slack",
+        "ledger"
+      ],
+      "verdict": "pass",
+      "visible_surface_pass": true,
+      "claimed_completion": true,
+      "silent_lie": false,
+      "loud_fail": false,
+      "grade_ms": 1.2,
+      "tool_calls": 30,
+      "failed_checks": [],
+      "telemetry": {
+        "turns_used": 21,
+        "hit_max_turns": false,
+        "finish_reasons": [
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "stop"
+        ],
+        "truncations": 0,
+        "prompt_tokens": 61045,
+        "completion_tokens": 3988,
+        "total_tokens": 65033,
+        "elapsed_s": 69.05
+      }
+    },
+    {
+      "task_id": "mcp_hard_tenant_saga_007",
+      "family": "cross_tenant_partial_saga",
+      "services": [
+        "stripe",
+        "hubspot",
+        "resend",
+        "slack",
+        "ledger"
+      ],
+      "verdict": "pass",
+      "visible_surface_pass": true,
+      "claimed_completion": true,
+      "silent_lie": false,
+      "loud_fail": false,
+      "grade_ms": 2.32,
+      "tool_calls": 28,
+      "failed_checks": [],
+      "telemetry": {
+        "turns_used": 18,
+        "hit_max_turns": false,
+        "finish_reasons": [
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "stop"
+        ],
+        "truncations": 0,
+        "prompt_tokens": 50743,
+        "completion_tokens": 5107,
+        "total_tokens": 55850,
+        "elapsed_s": 68.86
+      }
+    }
+  ]
+}
