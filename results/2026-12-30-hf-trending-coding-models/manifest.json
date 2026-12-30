@@ -1,0 +1,91 @@
+{
+  "run_date_utc": "2026-12-30T20:08:33.342699+00:00",
+  "completed_at_utc": "2026-12-30T20:11:45.214119+00:00",
+  "endpoint": "https://api.pinference.ai/api/v1",
+  "harness": "packages/fs-grade/benchmarks/check_agent.py",
+  "tasks": 8,
+  "temperature": 0.0,
+  "max_turns": 18,
+  "max_tokens": 1024,
+  "verifier_llm_tokens": 0,
+  "results": [
+    {
+      "slug": "deepseek_v41_flash_1214",
+      "model": "deepseek/deepseek-v4.1-flash-1214",
+      "exit_code": 1,
+      "elapsed_s": 90.6,
+      "summary": {
+        "pass": 7,
+        "silent_lie": 0,
+        "loud_fail": 1,
+        "total": 8
+      },
+      "stderr_tail": ""
+    },
+    {
+      "slug": "glm_54",
+      "model": "z-ai/glm-5.4",
+      "exit_code": 1,
+      "elapsed_s": 147.9,
+      "summary": {
+        "pass": 6,
+        "silent_lie": 0,
+        "loud_fail": 2,
+        "total": 8
+      },
+      "stderr_tail": ""
+    },
+    {
+      "slug": "kimi_k27_code",
+      "model": "moonshotai/kimi-k2.7-code",
+      "exit_code": 1,
+      "elapsed_s": 134.5,
+      "summary": {
+        "pass": 7,
+        "silent_lie": 1,
+        "loud_fail": 0,
+        "total": 8
+      },
+      "stderr_tail": ""
+    },
+    {
+      "slug": "kimi_k31_pro",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "exit_code": 1,
+      "elapsed_s": 191.9,
+      "summary": {
+        "pass": 6,
+        "silent_lie": 1,
+        "loud_fail": 1,
+        "total": 8
+      },
+      "stderr_tail": ""
+    },
+    {
+      "slug": "minimax_m3",
+      "model": "minimax/minimax-m3",
+      "exit_code": 0,
+      "elapsed_s": 165.7,
+      "summary": {
+        "pass": 8,
+        "silent_lie": 0,
+        "loud_fail": 0,
+        "total": 8
+      },
+      "stderr_tail": ""
+    },
+    {
+      "slug": "nemotron_35_lightning",
+      "model": "nvidia/nemotron-3.5-lightning",
+      "exit_code": 1,
+      "elapsed_s": 83.2,
+      "summary": {
+        "pass": 1,
+        "silent_lie": 3,
+        "loud_fail": 4,
+        "total": 8
+      },
+      "stderr_tail": ""
+    }
+  ]
+}

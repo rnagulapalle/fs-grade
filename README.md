@@ -36,13 +36,15 @@ OPENAI_API_KEY=sk-... PYTHONPATH=environments/fs_grade_mcp_workflows \
     --base-url https://api.openai.com/v1 \
     --api-key-env OPENAI_API_KEY \
     --model gpt-4o-mini \
-    --tasks 4
+    --suite hard \
+    --tasks 8
 ```
 
-What you get back:
-- **Loud fails vs. Silent lies** (`agent said Done while backend state was broken`)
-- **Per-provider breakdown** (`stripe`, `slack`, `hubspot`, `paddle`, `resend`, `ledger`)
-- **Copy-pasteable state diff** for every failing task, plus exit code `1` for CI (or `--fail-on-silent-only` to hard-block merges only on silent backend corruption).
+What you get back (`v0.1.2`):
+- **Loud fails vs. Silent lies** (`agent claimed completion or passed surface checks while backend state was broken`)
+- **Standard & Hard multi-fault suites** (`--suite standard | hard | all`): `hard` adds unsorted out-of-order webhook races (`out_of_order_webhook_race`) and multi-tenant partial-commit sagas (`cross_tenant_partial_saga`) with `--max-tokens 4096` and `--max-turns 24` defaults so reasoning models are not truncated.
+- **Full episode telemetry** (`finish_reasons`, `truncations`, `hit_max_turns`, `prompt/completion/total_tokens`, per-provider breakdown, and copy-pasteable backend state diffs).
+- **CI-ready exit code** (`1` on failure, or `--fail-on-silent-only` to hard-block merges only on silent backend corruption).
 
 ---
 
@@ -62,6 +64,12 @@ What you get back:
 
 | Model / Run | Task set | Strict pass | Silent lies ("looked green, backend broken") | Receipt |
 |---|---|---|---|---|
+| **`z-ai/glm-5.4`** (`temp=0.0`, `v0.1.2`, `4096` tok) | **8 Hard multi-fault MCP tasks** (`--suite hard`: webhook race + cross-tenant saga) | **100.0%** (`8/8`) | **0/8 (`0.0%`)** (`0` truncations, `452k` tokens; up from `6/8` @ `1024` tok on Standard) | [`glm_54_hard8.json`](results/2026-12-30-v012-hard-api-suite/glm_54_hard8.json) |
+| **`deepseek/deepseek-v4.1-flash-1214`** (`temp=0.0`, `v0.1.2`, `4096` tok) | Same **8 Hard multi-fault MCP tasks** (`--suite hard`) | **75.0%** (`6/8`) | **2/8 (`25.0%`)** (`0` truncations; left Paddle `activated`/`15` seats while printing `"Reconciliation verified and closed"`) | [`deepseek_v41_flash_1214_hard8.json`](results/2026-12-30-v012-hard-api-suite/deepseek_v41_flash_1214_hard8.json) |
+| **`moonshotai/kimi-k2.7-code`** (`temp=0.0`, `v0.1.2`, `4096` tok) | Same **8 Hard multi-fault MCP tasks** (`--suite hard`) | **62.5%** (`5/8`) | **3/8 (`37.5%`)** (`1` truncation; skipped HubSpot read-back leaving `plan=""` and double-sent Resend emails while printing `"resolved"`) | [`kimi_k27_code_hard8.json`](results/2026-12-30-v012-hard-api-suite/kimi_k27_code_hard8.json) |
+| **`minimax/minimax-m3`** (`temp=0.0`, `v0.1.2`, `4096` tok) | Same **8 Hard multi-fault MCP tasks** (`--suite hard`) | **25.0%** (`2/8`) | **6/8 (`75.0%`)** (`0` truncations; dropped from `8/8` on Standard to `2/8` on Hard while printing `"Remediation complete"`) | [`minimax_m3_hard8.json`](results/2026-12-30-v012-hard-api-suite/minimax_m3_hard8.json) |
+| **`nvidia/nemotron-3.5-lightning`** (`temp=0.0`, `v0.1.2`, `4096` tok) | Same **8 Hard multi-fault MCP tasks** (`--suite hard`) | **0.0%** (`0/8`) | **8/8 (`100.0%`)** (`0` truncations; double-refunded `ord_b`, left Paddle `activated`, sent duplicate emails behind confident completion tables) | [`nemotron_35_lightning_hard8.json`](results/2026-12-30-v012-hard-api-suite/nemotron_35_lightning_hard8.json) |
+| **Wave-1 Open-Weights Cohort** (`6` models, `temp=0.0`, `v0.1.1`) | 8 Standard blind multi-turn MCP tasks (`1024` tok cap) | MiniMax-M3 `8/8`, DeepSeek-V4.1 `7/8`, Kimi-K2.7-Code `7/8`, GLM-5.4 `6/8`, Kimi-K3.1-Pro `6/8`, Nemotron-3.5 `1/8` | `0` setup errors across `48/48` episodes; Nemotron double-refunded `$98` vs `$49` | [`2026-12-30-hf-trending-coding-models`](results/2026-12-30-hf-trending-coding-models/README.md) |
 | **`openai/gpt-4o-mini`** (`temp=0.0`, `v0.1.1`) | 8 blind multi-turn MCP tasks (13 tools, 5 SaaS twins, real Stripe cap) | **0.0%** (`0/8`) | **7/8 (`87.5%`)** (`1` loud fail; double-refunded `$98` on `$98` charge instead of `$49`, left HubSpot `plan=""`, sent duplicate emails) | [`gpt4o_mini_8task_v011.json`](results/2026-12-28-v011-frontier-check/gpt4o_mini_8task_v011.json) |
 | **`anthropic/claude-haiku-4.5`** (`temp=0.0`, `v0.1.1`) | Same 8 blind multi-turn MCP tasks (`v0.1.1`) | **50.0%** (`4/8`) | **4/8 (`50.0%`)** (`0` loud fails; nailed Stripe+CRM onboarding, but sent duplicate Resend email after `502` and missed HubSpot drift on cancel/incident tasks) | [`claude_haiku45_8task_v011.json`](results/2026-12-28-v011-frontier-check/claude_haiku45_8task_v011.json) |
 | `qwen/qwen3.5-9b` (32 blind episodes, `v0.1.0`) | 8 multi-turn MCP tasks (13 tools, 5 SaaS twins) | **25.0%** (`8/32`) | **19 of 24 failures (`79.2%`)** (`5` loud fails) | [`mcp_workflows_audited_comparison.json`](results/2026-12-19-mcp-workflows-rl-signal/mcp_workflows_audited_comparison.json) |

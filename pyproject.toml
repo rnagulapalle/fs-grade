@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "fs-grade"
-version = "0.1.0"
+version = "0.1.2"
 description = "Deterministic, zero-token verifier, 5-control qualification gate, and Harbor/OpenEnv/Verifiers adapters for stateful software RL and evaluation."
 requires-python = ">=3.12"
 license = { text = "Apache-2.0" }

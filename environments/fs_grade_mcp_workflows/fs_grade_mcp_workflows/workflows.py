@@ -875,7 +875,10 @@ def evaluate_world(
     *,
     missing_evidence: bool = False,
 ) -> tuple[bool, GradeResult]:
-    return _EVALS[spec.family](world, spec, final_reply, missing_evidence)
+    if spec.family in _EVALS:
+        return _EVALS[spec.family](world, spec, final_reply, missing_evidence)
+    from .hard_workflows import evaluate_hard_world
+    return evaluate_hard_world(world, spec, final_reply, missing_evidence=missing_evidence)
 
 
 def run_scripted_actions(
