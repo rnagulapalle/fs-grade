@@ -1,0 +1,4 @@
+version: 1
+providers:
+  - spec: stripe
+fs_grade: [python3, -m, benchmarks.ci_release_gate]
