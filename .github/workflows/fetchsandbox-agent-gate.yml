@@ -1,0 +1,28 @@
+name: FetchSandbox agent release gate
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: read
+  pull-requests: write
+concurrency:
+  group: fs-grade-ci-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: fetchsandbox/verify-action@v1
+        with:
+          api-key: ${{ secrets.FETCHSANDBOX_API_KEY }}
+          mode: agent-gate
+          fail-on-error: 'true'
+          comment-pr: 'true'

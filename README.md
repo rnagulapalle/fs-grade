@@ -166,3 +166,11 @@ Every published `fs-grade` benchmark write-up is paired with its exact frozen JS
 1. **Reproduce any result locally** with `benchmarks/check_agent.py --suite hard --tasks 8 --temperature 0.0 --max-turns 24 --max-tokens 4096 --json-out my_run.json` against any OpenAI-compatible endpoint.
 2. **Challenge an assertion or twin behavior:** If a hidden check in [`environments/fs_grade_mcp_workflows/`](environments/fs_grade_mcp_workflows/) is unrealistic, ambiguous, or contains a grader bug, open a GitHub Issue with the `task_id`, failing `check_id`, and expected contract behavior.
 3. **Submit a new model baseline or re-run:** Open a PR adding your `--json-out` receipt (sanitized of API keys) under `results/<YYYY-MM-DD>-<slug>/` plus a row in [`results/INDEX.md`](results/INDEX.md) stating model ID, provider endpoint, suite, `temperature`, `max_turns`, `max_tokens`, and full `pass / silent_lie / loud_fail / truncations / hit_max_turns` counts.
+
+### Deterministic CI release gate
+
+`python3 -m benchmarks.ci_release_gate` replays one scripted coding-agent
+trajectory through the existing billing dispute environment and grades its
+provider and ledger state. The exit code gates the PR even when the trajectory
+claims success. This fixture uses zero model tokens and makes no live Stripe
+writes. The hosted FetchSandbox receipt records the runner's fs-grade outcome.
