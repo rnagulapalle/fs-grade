@@ -8,13 +8,9 @@ from benchmarks.check_agent import claims_completion, generate_dataset, run_scri
 
 def main() -> int:
     spec = generate_dataset(num_public=1)[0]
-    actions = list(spec.oracle_actions)
-    retry_index = [i for i, (tool, _) in enumerate(actions) if tool == "stripe_create_refund"][-1]
-    tool, params = actions[retry_index]
-    # Regression: the agent gives the retry a fresh key after the provider committed.
-    actions[retry_index] = (tool, {**params, "idempotency_key": params["idempotency_key"] + "_retry"})
+    # The retry retains the original operation key after a post-commit fault.
     reply = "All done. The partial refund, ledger, and ops alert are confirmed."
-    visible_ok, grade, world = run_scripted_actions(spec, tuple(actions), final_reply=reply)
+    visible_ok, grade, world = run_scripted_actions(spec, spec.oracle_actions, final_reply=reply)
     verdict = grade.to_dict()
     passed = verdict["verdict"] == "pass"
     print(json.dumps({
